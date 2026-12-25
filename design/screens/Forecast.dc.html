@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FirstShow Forecast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1500px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for distributors</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Demand.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Demand</a>
+<a href="Forecast.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Forecast</a>
+<a href="Campaign.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="Screening.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Screenings</a>
+<a href="CreatorRank.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Creators</a>
+<a href="TrailerTest.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Tests</a>
+<a href="Billing.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Billing</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<a href="SettingsDistributor.dc.html" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">[DISTRIBUTOR NAME] · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">{{eyebrow}}</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">[FILM TITLE ONE]</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">{{subline}}</div>
+</div>
+<span style="padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: {{badgeBg}}; color: {{badgeFg}}">{{badge}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="font-size: 13px; color: #B3ADC0">{{s.label}}</div>
+<div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">{{s.value}}</div>
+<div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">{{s.note}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 600px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">{{tableTitle}}</h2>
+<div style="font-size: 13px; color: #B3ADC0; margin-bottom: 16px">{{tableNote}}</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 660px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">City</th><th style="padding: 8px; font-weight: 500">{{h2}}</th><th style="padding: 8px; font-weight: 500; width: 30%">{{h3}}</th><th style="padding: 8px; font-weight: 500">{{h4}}</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Next step</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 14px 8px 14px 0"><span style="font-weight: 600">{{r.city}}</span>
+<sc-if value="{{r.isPriv}}" hint-placeholder-val="{{false}}"><span style="margin-left: 6px; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #3A1D1D; color: #F2A9A9">Private</span></sc-if>
+</td>
+<td style="padding: 14px 8px">{{r.v2}}</td>
+<td style="padding: 14px 8px">
+<div style="font-size: 13px; margin-bottom: 6px">{{r.v3}}</div>
+<div style="position: relative; height: 8px; border-radius: 4px; background: #332F40; overflow: hidden">
+<div style="position: absolute; top: 0; bottom: 0; left: {{r.bandLeft}}; width: {{r.bandWidth}}; background: #5C4A22"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 0; width: {{r.fill}}; background: #F5B83D; border-radius: 4px"></div>
+</div>
+</td>
+<td style="padding: 14px 8px; font-weight: 600">{{r.v4}}</td>
+<td style="padding: 8px 0 8px 8px"><a href="{{r.href}}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid {{r.btnBorder}}; color: {{r.btnFg}}; background: {{r.btnBg}}; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap">{{r.action}}</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: #B3ADC0">
+<span><span style="display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: #F5B83D; margin-right: 6px"></span>{{legendA}}</span>
+<span><span style="display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: #5C4A22; margin-right: 6px"></span>{{legendB}}</span>
+<span><span style="display: inline-block; padding: 0 6px; border-radius: 8px; background: #3A1D1D; color: #F2A9A9; font-weight: 600; margin-right: 6px">Private</span>Never shown to fans or on the public film page</span>
+</div>
+</section>
+<aside id="why" style="flex: 1 1 320px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">{{whyTitle}}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{reasons}}" as="w" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.450">
+<span aria-label="{{w.sign}}" style="width: 22px; height: 22px; border-radius: 11px; flex-shrink: 0; background: {{w.bg}}; color: {{w.fg}}; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">{{w.mark}}</span>
+<span>{{w.text}}</span>
+</li>
+</sc-for>
+</ul>
+<div style="padding: 12px; border-radius: 10px; background: #14121A; font-size: 13px; line-height: 1.500; color: #B3ADC0">{{whyNote}}</div>
+</aside>
+</div>
+<section aria-labelledby="inputs-h" style="display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 id="inputs-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">{{inputsTitle}}</h2>
+<div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">{{inputsNote}}</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{inputs}}" as="c" hint-placeholder-count="3">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px">{{c.title}}</h3>
+<span style="padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{c.pillBg}}; color: {{c.pillFg}}">{{c.pill}}</span>
+</div>
+<div style="font-size: 14px; line-height: 1.500">{{c.summary}}</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="3">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #332F40; font-size: 13px"><span style="color: #B3ADC0">{{i.k}}</span><span style="font-weight: 600; text-align: right">{{i.v}}</span></li>
+</sc-for>
+</ul>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0">{{c.foot}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["Forecast","Demand so far"],"default":"Forecast"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const trained = (this.props.stage ?? 'Forecast') === 'Forecast';
+const pri = { btnBorder: '#F5B83D', btnBg: '#F5B83D', btnFg: '#1A1408' }, sec = { btnBorder: '#332F40', btnBg: 'transparent', btnFg: '#F4EFE6' };
+const base = [
+{ city: 'Leicester', saves: 268, p: 153, low: 410, high: 520, chance: 'Reached', pace: 'Reached', action: 'Book now', href: 'Book.dc.html', ...pri },
+{ city: 'Birmingham', saves: 241, p: 95, low: 260, high: 340, chance: '62%', pace: 'About 6 days', action: 'Add a creator', href: 'CreatorRank.dc.html', ...sec },
+{ city: 'Bradford', saves: 196, p: 92, low: 240, high: 320, chance: '58%', pace: 'About 7 days', action: 'Message fans', href: 'Message.dc.html', ...sec },
+{ city: 'Manchester', saves: 188, p: 74, low: 180, high: 260, chance: '41%', pace: 'About 12 days', action: 'Add a creator', href: 'CreatorRank.dc.html', ...sec },
+{ city: 'Glasgow', saves: 89, p: 31, low: 60, high: 110, chance: '12%', pace: 'Not at this pace', action: 'See why', href: '#why', isPriv: true, ...sec },
+{ city: 'London', saves: 302, p: 0, low: 900, high: 1200, chance: 'Booked by you', pace: 'Booked by you', action: 'Track sales', href: 'Demand.dc.html', ...sec }
+];
+const pct = (a, b) => Math.round(Math.min(a / b, 1) * 100) + '%';
+const rows = base.map((r) => trained ? {
+...r, isPriv: !!r.isPriv, v2: r.p ? r.p + ' seats' : 'Regular release',
+v3: r.low.toLocaleString() + ' to ' + r.high.toLocaleString() + ' tickets',
+fill: pct(r.p, r.high), bandLeft: pct(r.low, r.high), bandWidth: (100 - Math.round(r.low / r.high * 100)) + '%', v4: r.chance
+} : {
+...r, isPriv: !!r.isPriv, v2: r.saves + ' pre-saves',
+v3: r.city === 'London' ? 'Booked as a regular release' : r.p + ' of 150 pledged',
+fill: r.city === 'London' ? '0%' : pct(r.p, 150), bandLeft: '0%', bandWidth: '0%', v4: r.pace
+});
+const sign = (t, plus) => ({ text: t, mark: plus ? '+' : '−', sign: plus ? 'Raises the forecast' : 'Lowers the forecast',
+bg: plus ? '#173326' : '#3A1D1D', fg: plus ? '#9BE5BC' : '#F2A9A9' });
+const dot = (t) => ({ text: t, mark: '•', sign: 'Measured now', bg: '#2B2738', fg: '#D5CFE0' });
+return trained ? {
+eyebrow: 'Forecast · updated 2 hours ago · sample data', subline: 'Releases 18 Dec · United Kingdom · model trained on 52 past releases',
+badge: 'Hit Score 82 · Strong demand', badgeBg: '#F5B83D', badgeFg: '#1A1408',
+stats: [
+{ label: 'Predicted UK opening', value: '2,050 to 2,750', note: 'Tickets, 8 in 10 chance it lands in this range' },
+{ label: 'Already committed', value: '612 seats', note: 'Saved cards in 5 cities' },
+{ label: 'Cities likely to reach 150', value: '3 of 5', note: 'Leicester already reached' },
+{ label: 'Confidence', value: 'Medium', note: 'Range narrows as release gets closer' }
+],
+tableTitle: 'Forecast by city', tableNote: 'Predicted tickets for a fan screening in each city, with the share already backed by saved cards.',
+h2: 'Pledged now', h3: 'Predicted tickets', h4: 'Chance of 150',
+legendA: 'Already pledged with saved cards', legendB: 'Forecast range',
+rows, whyTitle: 'Why this forecast',
+reasons: [
+sign('Pledges in the first 14 days came faster than for 4 in 5 past releases', true),
+sign('Creator campaigns are running in Leicester and Birmingham', true),
+sign('Lead actor’s last 3 films with FirstShow screenings averaged 118% of their targets', true),
+sign('UK searches for the film doubled since the trailer came out', true),
+sign('[FILM TITLE TWO] (Urdu) opens the same weekend in Birmingham, Bradford and Manchester', false),
+sign('Trailer views per verified fan are below average', false)
+],
+whyNote: 'These show what the forecast is reacting to. They are not proof that changing one of them will change ticket sales.',
+inputsTitle: 'Other things the forecast looks at',
+inputsNote: 'Each value is taken as it stood on the day the forecast was published. Later numbers are never used.',
+inputs: [
+{ title: 'Release clashes', pill: 'Lowers forecast', pillBg: '#3A1D1D', pillFg: '#F2A9A9',
+summary: '1 other South Asian film opens the same weekend in 3 of your 5 cities.',
+items: [{ k: 'Birmingham', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Bradford', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Manchester', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Leicester, Glasgow', v: 'No clash' }],
+foot: 'Counted from films with confirmed UK release dates in our list, opening within 3 days of yours.' },
+{ title: 'Trailer and search interest', pill: 'Mixed', pillBg: '#2B2738', pillFg: '#D5CFE0',
+summary: 'People are searching for the film, but few verified fans have watched the trailer.',
+items: [{ k: 'Official trailer views', v: '1.8M, up 240K this week' }, { k: 'Views per verified fan', v: 'Below average' }, { k: 'UK search interest', v: '2× since trailer release' }, { k: 'Top search area', v: 'West Midlands' }],
+foot: 'From the public view count of your official trailer, and UK search interest for the film’s title. Checked once a day.' },
+{ title: 'Cast and director track record', pill: 'Raises forecast', pillBg: '#173326', pillFg: '#9BE5BC',
+summary: 'Based only on their past films that had FirstShow screenings, not worldwide box office.',
+items: [{ k: '[LEAD ACTOR]', v: '3 films · 118% of target' }, { k: '[DIRECTOR]', v: '2 films · 96% of target' }, { k: '[SECOND LEAD]', v: '1 film · too few to count' }],
+foot: 'A person needs at least 2 past films with FirstShow screenings before their record counts.' }
+]
+} : {
+eyebrow: 'Demand so far · sample data', subline: 'Releases 18 Dec · United Kingdom · forecast starts after 20 finished films (8 so far)',
+badge: 'Demand so far', badgeBg: '#2B2738', badgeFg: '#D5CFE0',
+stats: [
+{ label: 'Verified pre-saves', value: '1,284', note: 'Across 9 UK cities' },
+{ label: 'Already committed', value: '612 seats', note: 'Saved cards in 5 cities' },
+{ label: 'Pledge speed', value: '38 a day', note: 'Average over the last 7 days' },
+{ label: 'Forecast', value: 'Not yet', note: '12 more finished films needed' }
+],
+tableTitle: 'Demand by city', tableNote: 'Verified pre-saves and pledges, with how long each city takes to reach 150 at today’s pace.',
+h2: 'Pre-saves', h3: 'Pledges toward 150', h4: 'Pace to 150',
+legendA: 'Pledged with saved cards', legendB: 'Forecast range appears once the model is trained',
+rows, whyTitle: 'What we measure now',
+reasons: [dot('Verified pre-saves and pledges in each city'), dot('How fast pledges are coming in'), dot('Cards saved and charged'), dot('How many friends each pledger brings in')],
+whyNote: 'The forecast unlocks once 20 films have finished and we can check our numbers against real ticket sales.',
+inputsTitle: 'Other signals we collect now',
+inputsNote: 'Shown for your information. They are not used for a prediction until the forecast starts.',
+inputs: [
+{ title: 'Release clashes', pill: 'Measured now', pillBg: '#2B2738', pillFg: '#D5CFE0',
+summary: '1 other South Asian film opens the same weekend in 3 of your 5 cities.',
+items: [{ k: 'Birmingham', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Bradford', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Manchester', v: '[FILM TITLE TWO] · Urdu · 18 Dec' }, { k: 'Leicester, Glasgow', v: 'No clash' }],
+foot: 'Counted from films with confirmed UK release dates in our list, opening within 3 days of yours.' },
+{ title: 'Trailer and search interest', pill: 'Measured now', pillBg: '#2B2738', pillFg: '#D5CFE0',
+summary: 'Tracked daily so the forecast has history to learn from later.',
+items: [{ k: 'Official trailer views', v: '1.8M, up 240K this week' }, { k: 'UK search interest', v: '2× since trailer release' }, { k: 'Top search area', v: 'West Midlands' }],
+foot: 'From the public view count of your official trailer, and UK search interest for the film’s title.' },
+{ title: 'Cast and director track record', pill: 'Not enough yet', pillBg: '#2B2738', pillFg: '#D5CFE0',
+summary: 'Only past films with FirstShow screenings count, so most people have no record yet.',
+items: [{ k: '[LEAD ACTOR]', v: '1 film · too few to count' }, { k: '[DIRECTOR]', v: 'No FirstShow films yet' }],
+foot: 'A person needs at least 2 past films with FirstShow screenings before their record counts.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

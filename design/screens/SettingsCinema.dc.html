@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Team and settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1150px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for cinemas</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Requests</a>
+<a href="CinemaHire.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Private hire</a>
+<a href="CinemaRules.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Screening rules</a>
+<a href="CinemaBooked.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Booked and payouts</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a><a href="SettingsCinema.dc.html" aria-current="page" style="min-height: 44px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">[CINEMA NAME], Leicester · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div><div style="font-size: 13px; color: #B3ADC0">Settings · sample data</div><h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Team and settings</h1></div>
+<div role="tablist" aria-label="Settings sections" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{tabTeam}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 620px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Team members</h2>
+<div style="margin-top: 4px; margin-bottom: 12px; font-size: 13px; color: #B3ADC0">Everyone signs in with their own email and two-step code. Remove people as soon as they leave.</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Person</th><th style="padding: 8px; font-weight: 500">Role</th><th style="padding: 8px; font-weight: 500">Last active</th><th style="padding: 8px 0 8px 8px; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+<tbody>
+<sc-for list="{{team}}" as="m" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{m.name}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{m.email}}</span></td>
+<td style="padding: 8px"><select aria-label="{{m.roleLabel}}" style="min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 14px Inter, sans-serif"><sc-for list="{{m.opts}}" as="o" hint-placeholder-count="3"><option>{{o.label}}</option></sc-for></select></td>
+<td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{m.bg}}; color: {{m.fg}}">{{m.seen}}</span></td>
+<td style="padding: 8px 0 8px 8px; text-align: right"><button onClick="{{m.remove}}" aria-label="{{m.removeLabel}}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 13px Inter, sans-serif">{{m.action}}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Invite someone</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="inv-email" style="font-size: 14px; font-weight: 500">Work email</label><input id="inv-email" type="email" placeholder="name@company.com" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500">Role</legend>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{inviteRoles}}" as="r" hint-placeholder-count="3"><button aria-pressed="{{r.sel}}" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: 600 13px Inter, sans-serif">{{r.label}}</button></sc-for></div></fieldset>
+<button onClick="{{invite}}" style="min-height: 48px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif">Send invite</button>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">What each role can do</h2>
+<dl style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div><dt style="font-weight: 600">Owner</dt><dd style="margin: 2px 0 0; color: #B3ADC0; line-height: 1.450">Everything, including bank details and team</dd></div><div><dt style="font-weight: 600">Manager</dt><dd style="margin: 2px 0 0; color: #B3ADC0; line-height: 1.450">Offer times, set screening rules, see payouts</dd></div><div><dt style="font-weight: 600">Door staff</dt><dd style="margin: 2px 0 0; color: #B3ADC0; line-height: 1.450">Door check-in and guest lists only</dd></div>
+</dl>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{tabCompany}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 720px; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Cinema details</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="s1" style="font-size: 14px; font-weight: 500">Cinema name</label><input id="s1" type="text" value="[CINEMA NAME]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="s2" style="font-size: 14px; font-weight: 500">Address</label><input id="s2" type="text" value="[CINEMA ADDRESS], Leicester" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="s3" style="font-size: 14px; font-weight: 500">Screens</label><input id="s3" type="text" value="6" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="s4" style="font-size: 14px; font-weight: 500">VAT number</label><input id="s4" type="text" value="[VAT NUMBER]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">Shown to fans on tickets and used on payout statements.</div>
+<button onClick="{{saveCo}}" style="align-self: flex-start; min-height: 48px; padding: 0 24px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif">Save details</button>
+</section>
+</sc-if>
+<sc-if value="{{tabNotify}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 720px; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Emails we send you</h2>
+<div style="margin-top: 4px; margin-bottom: 8px; font-size: 13px; color: #B3ADC0">These go to every Owner and Manager. Each person can change their own copy.</div>
+<sc-for list="{{notify}}" as="n" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid {{n.line}}">
+<div><div style="font-size: 14px; font-weight: 600">{{n.title}}</div><div style="margin-top: 2px; font-size: 13px; color: #B3ADC0">{{n.sub}}</div></div>
+<button role="switch" aria-checked="{{n.on}}" aria-label="{{n.title}}" onClick="{{n.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{n.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{n.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{tabSecurity}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 420px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Sign-in rules</h2>
+<sc-for list="{{security}}" as="n" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid {{n.line}}">
+<div><div style="font-size: 14px; font-weight: 600">{{n.title}}</div><div style="margin-top: 2px; font-size: 13px; color: #B3ADC0">{{n.sub}}</div></div>
+<button role="switch" aria-checked="{{n.on}}" aria-label="{{n.title}}" onClick="{{n.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{n.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{n.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button>
+</div>
+</sc-for>
+</section>
+<section style="flex: 1 1 420px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Signed in now</h2>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{sessions}}" as="x" hint-placeholder-count="3">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid {{x.line}}"><span><span style="display: block; font-size: 14px; font-weight: 600">{{x.device}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{x.where}}</span></span><button onClick="{{x.out}}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 13px Inter, sans-serif">{{x.label}}</button></li>
+</sc-for>
+</ul>
+</section>
+</div>
+</sc-if>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', tab: 'team', role: 'Door staff', gone: {}, off: { 2: true }, sec: {}, out: {} }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state;
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const sw = (v) => ({ on: v ? 'true' : 'false', bg: v ? '#F5B83D' : '#332F40', knob: v ? '25px' : '3px' });
+const roles = ["Owner", "Manager", "Door staff"];
+const tabs = [['team', 'Team'], ['company', 'Cinema details'], ['notify', 'Emails'], ['security', 'Security']];
+const allTeam = [["Imran Q.", "imran@[cinema].co.uk", "Owner", "Today", true], ["Nadia P.", "nadia@[cinema].co.uk", "Manager", "Yesterday", true], ["Door team", "door@[cinema].co.uk", "Door staff", "18 Dec", true], ["Ali M.", "ali@[cinema].co.uk", "Door staff", "Invite sent", false]];
+const notify = [["New screening request", "When a distributor asks for a time"], ["Offer approved", "When fans are charged and ticketed"], ["Guest list ready", "Day before each show"], ["Payout sent", "After each show"], ["Monthly statement", "First of the month"]];
+const sec = [['Two-step code for everyone', 'Required for anyone who can see payouts', true], ['Sign out after 12 hours idle', 'Shared computers in the box office', true], ['Only allow company email addresses', 'Blocks invites to personal email', false]];
+return {
+tabs: tabs.map(([k, label]) => ({ label, sel: s.tab === k ? 'true' : 'false', ...(s.tab === k ? on : off), pick: () => this.setState({ tab: k }) })),
+tabTeam: s.tab === 'team', tabCompany: s.tab === 'company', tabNotify: s.tab === 'notify', tabSecurity: s.tab === 'security',
+team: allTeam.map((m, i) => [m, i]).filter(([m, i]) => !s.gone[i]).map(([[name, email, role, seen, active], i]) => ({
+name, email, seen, roleLabel: 'Role for ' + name, opts: [role, ...roles.filter((r) => r !== role)].map((r) => ({ label: r })),
+bg: active ? '#2B2738' : '#2A2314', fg: active ? '#D5CFE0' : '#F5B83D',
+action: role === 'Owner' ? 'You' : (active ? 'Remove' : 'Cancel invite'), removeLabel: 'Remove ' + name,
+remove: () => { if (role === 'Owner') return this.flash('There must always be an Owner'); this.setState({ gone: { ...s.gone, [i]: true } }); this.flash(active ? name + ' removed. They’re signed out everywhere' : 'Invite cancelled'); }
+})),
+inviteRoles: roles.filter((r) => r !== 'Owner').map((r) => ({ label: r, sel: s.role === r ? 'true' : 'false', ...(s.role === r ? on : off), pick: () => this.setState({ role: r }) })),
+invite: () => this.flash('Invite sent as ' + s.role + '. It expires in 7 days'),
+saveCo: () => this.flash('Details saved'),
+notify: notify.map(([title, sub], i) => ({ title, sub, line: i === 0 ? 'transparent' : '#332F40', ...sw(!s.off[i]), toggle: () => this.setState({ off: { ...s.off, [i]: !s.off[i] } }) })),
+security: sec.map(([title, sub, d], i) => { const v = s.sec[i] === undefined ? d : s.sec[i]; return { title, sub, line: i === 0 ? 'transparent' : '#332F40', ...sw(v), toggle: () => this.setState({ sec: { ...s.sec, [i]: !v } }) }; }),
+sessions: [['Chrome on Windows', 'This device · Leicester'], ['Safari on iPhone', 'Leicester · 2 hours ago'], ['Chrome on Mac', 'Manchester · 4 days ago']].map(([device, where], i) => ({ device, where, line: i === 0 ? 'transparent' : '#332F40', label: i === 0 ? 'This device' : (s.out[i] ? 'Signed out' : 'Sign out'), out: () => { if (i) { this.setState({ out: { ...s.out, [i]: true } }); this.flash('Signed out on ' + device); } } })),
+toast: s.toast, toastOn: !!s.toast
+};
+}
+}
+</script>
+</body>
+</html>

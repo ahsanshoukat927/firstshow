@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>फ़र्स्टशो</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: {{bodyFont}}">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 32px">
+<a href="HomeHindi.dc.html" dir="ltr" lang="en" aria-label="FirstShow home" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1; font-size: {{navSize}}">
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navFilms}}</a>
+<a href="Record.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navScore}}</a>
+<a href="#how" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navHow}}</a>
+</nav>
+<nav aria-label="Language" style="display: flex; gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid #332F40"><a href="Home.dc.html" lang="en" dir="ltr" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: Inter, sans-serif; font-size: 14px">English</a><a href="HomeUrdu.dc.html" lang="ur" dir="rtl" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: 'Noto Naskh Arabic', serif; font-size: 15px">اردو</a><a href="HomeHindi.dc.html" lang="hi" dir="ltr" aria-current="page" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; background: #F5B83D; color: #1A1408; font-weight: 600; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px">हिन्दी</a><a href="HomePunjabi.dc.html" lang="pnb" dir="rtl" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: 'Noto Naskh Arabic', serif; font-size: 15px">پنجابی</a></nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="padding-top: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 480px; min-width: 0">
+<h1 style="margin: 0; font-family: {{headFont}}; font-weight: 700; font-size: {{h1Size}}; line-height: {{h1Line}}">{{h1a}} <span style="color: #F5B83D">{{h1b}}</span></h1>
+<p style="margin: 16px 0 0; max-width: 560px; font-size: 20px; line-height: {{pLine}}; color: #B3ADC0">{{lead}}</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Main.dc.html" style="min-height: 52px; padding: 0 28px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 18px; text-decoration: none; display: flex; align-items: center">{{cta}}</a>
+<a href="#how" style="min-height: 52px; padding: 0 24px; border-radius: 26px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 18px; text-decoration: none; display: flex; align-items: center">{{navHow}}</a>
+</div>
+</div>
+<a href="Film.dc.html" style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 18px; background: #1F1C28; border: 1px solid #F5B83D; text-decoration: none; color: #F4EFE6; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 170px; border-radius: 12px; background: #2B2738; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #B3ADC0">{{trailer}}</div>
+<div dir="ltr" lang="en" style="text-align: {{titleAlign}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">[FILM TITLE ONE]</div>
+<div>
+<div style="height: 10px; border-radius: 5px; background: #332F40; overflow: hidden; transform: {{flip}}"><div style="width: 59%; height: 10px; border-radius: 5px; background: #F5B83D"></div></div>
+<div style="margin-top: 10px; font-size: 16px">{{progA}}<span style="font-weight: 600; color: #F5B83D">{{progN}}</span>{{progB}}</div>
+</div>
+</a>
+</section>
+<section id="how" style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: {{headFont}}; font-weight: 700; font-size: 32px; line-height: {{h2Line}}">{{navHow}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<div style="width: 40px; height: 40px; border-radius: 20px; background: #2A2314; color: #F5B83D; font-weight: 600; font-size: 18px; display: flex; align-items: center; justify-content: center">{{s.n}}</div>
+<div style="margin-top: 14px; font-weight: 600; font-size: 21px">{{s.title}}</div>
+<div style="margin-top: 8px; font-size: 17px; line-height: {{pLine}}; color: #B3ADC0">{{s.body}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+dir: 'ltr', lang: 'hi', bodyFont: "'Noto Sans Devanagari', sans-serif", headFont: "'Noto Sans Devanagari', sans-serif",
+navSize: '17px', h1Size: '48px', h1Line: '1.350', h2Line: '1.400', pLine: '1.750', titleAlign: 'left', flip: 'none',
+navFilms: 'आने वाली फ़िल्में', navScore: 'हिट स्कोर', navHow: 'यह कैसे काम करता है',
+h1a: 'फ़िल्म आ रही है।', h1b: 'इसे अपने शहर में लाइए।',
+lead: 'आने वाली पाकिस्तानी और भारतीय फ़िल्में सेव कीजिए और दूसरे फ़ैन्स के साथ सीटों का वादा कीजिए। जब आपका शहर लक्ष्य तक पहुँच जाएगा, हम शो का इंतज़ाम करेंगे।',
+cta: 'आने वाली फ़िल्में देखें', trailer: 'ट्रेलर',
+progA: 'बर्मिंघम में 190 में से ', progN: '112', progB: ' फ़ैन्स ने वादा किया',
+steps: [
+{ n: '1', title: 'फ़िल्म सेव करें', body: 'अपना शहर चुनें और व्हाट्सऐप नंबर की पुष्टि करें। टिकट खुलते ही हम आपको बताएँगे।' },
+{ n: '2', title: 'अपनी सीटों का वादा करें', body: 'आपका कार्ड सेव किया जाता है, और पैसे सिर्फ़ शो बुक होने पर लिए जाते हैं।' },
+{ n: '3', title: 'पहला शो देखें', body: 'लक्ष्य पूरा होने पर हम डिस्ट्रीब्यूटर और सिनेमा के साथ शो का इंतज़ाम करते हैं।' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

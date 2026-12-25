@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; padding: 16px 20px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 0">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="MyFilms.dc.html" aria-label="Back to my films" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Your account</h1>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; align-items: center; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">94</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 16px">Fan 94 · Day One Family</div><div style="margin-top: 2px; font-size: 13px; color: #B3ADC0">+44 •••• ••0123 · Birmingham</div></div>
+<a href="#edit" onClick="{{act0}}" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Edit</a>
+</div>
+<nav aria-label="Account" style="border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; overflow: hidden">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<a href="{{l.href}}" style="min-height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid {{l.line}}; color: #F4EFE6; text-decoration: none">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{l.title}}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #B3ADC0">{{l.sub}}</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3ADC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+</sc-for>
+</nav>
+<sc-if value="{{confirming}}" hint-placeholder-val="{{false}}">
+<div role="alertdialog" aria-label="Delete account" style="padding: 14px; border-radius: 14px; background: #3A1D1D; border: 1px solid #F2A9A9; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; line-height: 1.500; color: #F4EFE6">Deleting removes your number, saved card, pledges and badges. Open pledges are cancelled and never charged. This can't be undone.</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{cancel}}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 1px solid #F4EFE6; background: transparent; color: #F4EFE6; font: 600 14px Inter, sans-serif">Keep my account</button>
+<button onClick="{{confirm}}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 0; background: #F2A9A9; color: #3A1D1D; font: 600 14px Inter, sans-serif">Delete for good</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{deleted}}" hint-placeholder-val="{{false}}">
+<div role="status" style="padding: 14px; border-radius: 14px; background: #2B2738; color: #D5CFE0; font-size: 14px; line-height: 1.500">Your account is scheduled for deletion. We'll confirm on WhatsApp when it's done, within [DELETION TIME].</div>
+</sc-if>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+<a href="SignIn.dc.html" style="min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 600 15px Inter, sans-serif; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Sign out</a>
+<sc-if value="{{canDelete}}" hint-placeholder-val="{{true}}">
+<button onClick="{{ask}}" style="min-height: 48px; border-radius: 24px; border: 0; background: transparent; color: #F2A9A9; font: 600 15px Inter, sans-serif">Delete my account</button>
+</sc-if>
+</div>
+</div>
+<nav style="display: flex; border-top: 1px solid #332F40; background: #1F1C28">
+<a href="Main.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Discover</a>
+<a href="MyFilms.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; text-decoration: none; color: #F5B83D">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My films</a>
+<a href="Ticket.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/></svg>Tickets</a>
+</nav>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'idle' }; }
+baseVals() {
+const m = this.state.mode;
+const defs = [
+{ title: 'Invite friends', sub: 'They save on fees, you earn booking credit', href: 'Refer.dc.html' },
+{ title: 'Alerts', sub: 'Language, WhatsApp, quiet hours', href: 'AlertSettings.dc.html' },
+{ title: 'Saved card', sub: 'Visa ending 4417 · used only for booked screenings', href: '#card' },
+{ title: 'Prediction profile', sub: 'Rank 38 this month', href: 'Leaderboard.dc.html' },
+{ title: 'Download my data', sub: 'Everything we hold about you, as a file', href: '#export' },
+{ title: 'Help and contact', sub: 'Refunds, screenings, your account', href: 'Help.dc.html' },
+{ title: 'Privacy and terms', sub: 'Plain-words summaries', href: 'Legal.dc.html' }
+];
+return {
+links: defs.map((d, i) => ({ ...d, line: i === defs.length - 1 ? 'transparent' : '#332F40' })),
+confirming: m === 'confirm', deleted: m === 'deleted', canDelete: m === 'idle',
+ask: () => this.setState({ mode: 'confirm' }), cancel: () => this.setState({ mode: 'idle' }), confirm: () => this.setState({ mode: 'deleted' })
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Name and phone number are now editable') };
+}
+}
+</script>
+</body>
+</html>

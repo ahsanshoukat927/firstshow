@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screening moved</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 16px; overflow: hidden">
+<a href="MyFilms.dc.html" aria-label="Back to my films" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<div>
+<div style="font-size: 13px; font-weight: 600; color: #F5B83D">Change to your screening</div>
+<h1 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.150">Your Friday show has moved</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #B3ADC0">[CINEMA A] has a projector fault on Fri 18 Dec. We're sorry. Choose what works for you by Wed 16 Dec.</p>
+</div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #1F1C28; border: 1px solid #332F40; font-size: 14px; line-height: 1.500">
+<div style="color: #B3ADC0; text-decoration: line-through">Fri 18 Dec · 7:30 pm · [CINEMA A]</div>
+<div style="margin-top: 4px; font-weight: 600">New: Sat 19 Dec · 6:00 pm · [CINEMA A], Screen 4</div>
+</div>
+<div role="radiogroup" aria-label="Your choice" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: #F4EFE6; font: 400 14px Inter, sans-serif; display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 20px; height: 20px; border-radius: 10px; border: 2px solid {{o.border}}; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{o.dot}}"></span></span>
+<span><span style="display: block; font-weight: 600; font-size: 15px">{{o.title}}</span><span style="display: block; margin-top: 3px; line-height: 1.450; color: #B3ADC0">{{o.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">If you don't choose by Wed 16 Dec, we keep your seats for the new time. You can still ask for a refund until the day before.</div>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div role="status" style="padding: 14px 16px; border-radius: 12px; background: #173326; color: #9BE5BC; font-size: 14px; line-height: 1.500">{{doneText}}</div>
+</sc-if>
+<sc-if value="{{open}}" hint-placeholder-val="{{true}}">
+<button onClick="{{confirm}}" style="margin-top: auto; min-height: 52px; border-radius: 26px; border: 0; background: #F5B83D; color: #1A1408; font: 600 16px Inter, sans-serif">{{cta}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pick: 'keep', done: false }; }
+renderVals() {
+const s = this.state;
+const defs = [
+{ k: 'keep', title: 'Keep my 2 seats for Saturday', sub: 'Same seats area, same price. Your ticket updates automatically.' },
+{ k: 'refund', title: 'Refund me in full', sub: '[TOTAL] back to Visa ending 4417 within [REFUND TIME], booking fee included.' }
+];
+const opts = defs.map((o) => { const sel = s.pick === o.k; return { ...o, checked: sel ? 'true' : 'false', border: sel ? '#F5B83D' : '#332F40', bg: sel ? '#2A2314' : '#1F1C28', dot: sel ? '#F5B83D' : 'transparent', pick: () => { if (!s.done) this.setState({ pick: o.k }); } }; });
+return { opts, open: !s.done, done: s.done,
+cta: s.pick === 'keep' ? 'Keep my seats' : 'Refund me',
+doneText: s.pick === 'keep' ? 'Done. Your ticket now shows Sat 19 Dec, 6:00 pm.' : 'Refund started. We’ll message you on WhatsApp when it arrives.',
+confirm: () => this.setState({ done: true }) };
+}
+}
+</script>
+</body>
+</html>

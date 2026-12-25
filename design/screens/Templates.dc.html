@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin alert templates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Cinemas</a>
+</nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Alerts · draft wording</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Every message FirstShow sends</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">WhatsApp messages FirstShow sends first must use an approved template. Words in brackets are filled in for each person. <a href="Emails.dc.html">See the email layouts</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500; width: 17%">Alert</th><th style="padding: 8px; font-weight: 500; width: 21%">Sent when</th><th style="padding: 8px; font-weight: 500; width: 9%">Channel</th><th style="padding: 8px; font-weight: 500">Message</th><th style="padding: 8px; font-weight: 500; width: 10%">Type</th><th style="padding: 8px 0 8px 8px; font-weight: 500; width: 11%">Status</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #332F40; vertical-align: top">
+<td style="padding: 12px 8px 12px 0; font-weight: 600">{{r.name}}</td>
+<td style="padding: 12px 8px; color: #B3ADC0; line-height: 1.450">{{r.when}}</td>
+<td style="padding: 12px 8px">{{r.ch}}</td>
+<td style="padding: 12px 8px; line-height: 1.500">{{r.text}}</td>
+<td style="padding: 12px 8px; color: #B3ADC0">{{r.type}}</td>
+<td style="padding: 12px 0 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="padding: 16px 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; font-size: 14px; line-height: 1.500; color: #B3ADC0"><span style="color: #F4EFE6; font-weight: 600">Every message names the film.</span> Fans only hear about films they chose, and every alert ends with how to stop.</div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; font-size: 14px; line-height: 1.500; color: #B3ADC0"><span style="color: #F4EFE6; font-weight: 600">Sent in the fan's language.</span> Each template needs an approved version in English, Urdu, Hindi and Punjabi.</div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; font-size: 14px; line-height: 1.500; color: #B3ADC0"><span style="color: #F4EFE6; font-weight: 600">Quiet hours apply</span> to everything except codes and payment confirmations.</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'fans' }; }
+renderVals() {
+const ok = { status: 'Approved', bg: '#173326', fg: '#9BE5BC' }, wait = { status: 'Waiting', bg: '#2A2314', fg: '#F5B83D' }, draft = { status: 'Draft', bg: '#2B2738', fg: '#D5CFE0' };
+const all = {
+fans: [
+{ name: 'Sign-in code', when: 'Fan pre-saves or signs in', ch: 'WhatsApp', type: 'Code', text: 'Your FirstShow code is [code]. It expires in 10 minutes.', ...ok },
+{ name: 'Pre-save confirmed', when: 'Right after the code is entered', ch: 'WhatsApp', type: 'Service', text: 'You pre-saved [film] for [city]. We message you only about films you choose. Reply STOP to end.', ...ok },
+{ name: 'Pledge progress', when: 'City passes 75% and 90% of its target, at most twice a week', ch: 'WhatsApp', type: 'Service', text: '[city] is at [count] of [target] for [film], [show time]. [left] more and it is booked.', ...ok },
+{ name: 'Booked and charged', when: 'Target reached and the distributor approves', ch: 'WhatsApp', type: 'Service', text: '[city] reached [target]. [film] is booked: [show time] at [cinema]. We charged [amount] to your card ending [last4].', ...wait },
+{ name: 'Confirm with your bank', when: 'Card charge needs the fan to confirm', ch: 'WhatsApp', type: 'Service', text: 'Your bank needs you to confirm [amount] for [film]. Confirm by [deadline] to keep your seats: [link]', ...wait },
+{ name: 'Target missed', when: 'Pledge deadline passes below target', ch: 'WhatsApp', type: 'Service', text: '[city] did not reach [target] for [film]. Nothing was charged. Nearest booked show: [nearest].', ...ok },
+{ name: 'Show moved or cancelled', when: 'Cinema or distributor changes a booked show', ch: 'WhatsApp', type: 'Service', text: 'Your [film] show on [old time] has changed. Keep your seats for [new time] or get a full refund: [link]', ...draft },
+{ name: 'Reminder', when: 'Day before the show, 10 am', ch: 'WhatsApp', type: 'Service', text: 'Tomorrow: [film], [show time] at [cinema]. Your ticket: [link]', ...ok },
+{ name: 'Tickets on sale', when: 'A cinema near the fan opens sales', ch: 'WhatsApp', type: 'Promotional', text: 'Tickets for [film] are on sale at [cinema], [city]. As a pre-saver you get first pick: [link]', ...wait },
+{ name: 'Ticket sent to you', when: 'A fan transfers a ticket to this number', ch: 'WhatsApp', type: 'Service', text: '[sender] sent you a ticket for [film], [show time] at [cinema]. [price or free]. Accept by [deadline]: [link]', ...wait },
+{ name: 'Transfer accepted', when: 'The friend accepts the ticket', ch: 'WhatsApp', type: 'Service', text: '[friend] accepted your ticket for [film]. [refund line]', ...wait },
+{ name: 'Transfer expired', when: 'Not accepted in 24 hours or by 2 hours before the show', ch: 'WhatsApp', type: 'Service', text: 'Your ticket for [film] wasn’t accepted, so it’s back with you. Your QR code works again: [link]', ...wait },
+{ name: 'Creator screening ticket', when: 'A fan buys a ticket for a creator screening', ch: 'WhatsApp', type: 'Service', text: 'You’re in: [creator] presents [film], [show time] at [cinema]. [count] tickets. Your ticket: [link]', ...wait },
+{ name: 'Early bird ends soon', when: '24 hours before a creator’s early bird ends, fans who follow that creator', ch: 'WhatsApp', type: 'Promotional', text: 'Ad · [creator]’s early bird for [film] ends tomorrow: [seats] seats left at [price]: [link]', ...draft },
+{ name: 'Friend joined', when: 'A friend verifies with the fan’s link or code', ch: 'WhatsApp', type: 'Service', text: '[friend] joined FirstShow with your invite. You get [credit] when their screening is booked.', ...wait },
+{ name: 'Referral credit added', when: 'The friend’s screening is charged', ch: 'WhatsApp', type: 'Service', text: '[friend]’s screening is booked, so we added [credit] to your account. It pays booking fees until [expiry].', ...wait },
+{ name: 'Rate the film', when: 'Morning after the fan checked in', ch: 'WhatsApp', type: 'Promotional', text: 'How was [film]? Rate it in 10 seconds and get your First show badge: [link]', ...draft }
+],
+dist: [
+{ name: 'City reached target', when: 'A city hits its pledge target', ch: 'Email', type: 'Service', text: '[city] reached [target] for [film]. Ask cinemas for a screening: [link]', ...ok },
+{ name: 'Cinema offer received', when: 'A cinema replies to a request', ch: 'Email', type: 'Service', text: '[cinema] offered [show time] for [film] in [city]. Approve to charge fans: [link]', ...ok },
+{ name: 'Weekly demand summary', when: 'Every Monday, 9 am', ch: 'Email', type: 'Service', text: '[film] this week: [new fans] new verified fans, [cities] cities above 60%, Hit Score [score].', ...draft },
+{ name: 'Invoice ready', when: 'First of the month', ch: 'Email', type: 'Service', text: 'Your invoice for [month]: [verified fans] verified fans and [tickets] screening tickets. Flagged pledges are not billed.', ...draft }
+],
+cinema: [
+{ name: 'New screening request', when: 'A distributor sends a request', ch: 'Email and WhatsApp', type: 'Service', text: '[count] fans pledged [seats] seats for [film] in [city]. Offer a time by [deadline]: [link]', ...ok },
+{ name: 'Offer approved', when: 'Distributor approves the cinema’s offer', ch: 'Email', type: 'Service', text: '[film] is confirmed for [show time], [screen]. Fans have been charged and ticketed.', ...ok },
+{ name: 'New hire request', when: 'A creator requests a hire slot', ch: 'Email', type: 'Service', text: '[creator] wants to hire [screen] on [show time] for [film] at [hire price]. Accept or decline by [deadline]: [link]', ...ok },
+{ name: 'Guest list ready', when: 'Day before the show', ch: 'Email', type: 'Service', text: 'Guest list for [film], [show time]: [tickets] tickets. Open door check-in: [link]', ...draft },
+{ name: 'Payout sent', when: 'After the show, on the payout date', ch: 'Email', type: 'Service', text: 'We sent [amount] for [film], [show time] to your account ending [last4].', ...draft }
+]
+};
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const tabs = [['fans', 'Fans'], ['dist', 'Distributors'], ['cinema', 'Cinemas']].map(([k, label]) => { const st = this.state.tab === k ? on : off;
+return { label, pressed: this.state.tab === k ? 'true' : 'false', border: st.border, bg: st.bg, fg: st.fg, pick: () => this.setState({ tab: k }) }; });
+return { tabs, rows: all[this.state.tab] };
+}
+}
+</script>
+</body>
+</html>

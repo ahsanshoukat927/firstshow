@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 28px 20px 24px; gap: 20px; overflow: hidden">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></div>
+<div style="margin-top: 24px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.150">Welcome back</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #B3ADC0">Sign in with the WhatsApp number you used to pre-save. There is no password to remember.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="sphone" style="font-size: 14px; font-weight: 500">WhatsApp number</label>
+<input id="sphone" type="tel" value="+44 7700 900123" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+</div>
+<a href="Verify.dc.html" style="min-height: 48px; border-radius: 24px; border: 1px solid #F4EFE6; background: transparent; color: #F4EFE6; font: 600 15px Inter, sans-serif; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Send me a code</a>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="s1" style="font-size: 14px; font-weight: 500">Enter the 4-digit code</label>
+<div style="display: flex; gap: 10px">
+<input id="s1" aria-label="Digit 1" type="text" inputmode="numeric" value="" style="width: 56px; height: 56px; box-sizing: border-box; text-align: center; border-radius: 10px; border: 1px solid #F5B83D; background: #1F1C28; color: #F4EFE6; font: 600 22px 'Space Grotesk', sans-serif">
+<input aria-label="Digit 2" type="text" inputmode="numeric" value="" style="width: 56px; height: 56px; box-sizing: border-box; text-align: center; border-radius: 10px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 600 22px 'Space Grotesk', sans-serif">
+<input aria-label="Digit 3" type="text" inputmode="numeric" value="" style="width: 56px; height: 56px; box-sizing: border-box; text-align: center; border-radius: 10px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 600 22px 'Space Grotesk', sans-serif">
+<input aria-label="Digit 4" type="text" inputmode="numeric" value="" style="width: 56px; height: 56px; box-sizing: border-box; text-align: center; border-radius: 10px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 600 22px 'Space Grotesk', sans-serif">
+</div>
+<div style="font-size: 13px; color: #B3ADC0">The code lasts 10 minutes. <a href="#resend" onClick="{{act0}}">Send it again</a></div>
+</div>
+<a href="MyFilms.dc.html" style="min-height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Sign in</a>
+<div style="padding: 14px 16px; border-radius: 12px; background: #1F1C28; border: 1px solid #332F40; font-size: 13px; line-height: 1.500; color: #B3ADC0">Changed your number? <a href="Help.dc.html">Move your films to a new number</a></div>
+<div style="margin-top: auto; text-align: center; font-size: 14px; color: #B3ADC0">New here? <a href="Main.dc.html">Browse upcoming films</a><br>Distributor or creator? <a href="Signup.dc.html">Sign up here</a></div>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() { return {}; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('New code sent to your WhatsApp') };
+}
+}
+</script>
+</body>
+</html>

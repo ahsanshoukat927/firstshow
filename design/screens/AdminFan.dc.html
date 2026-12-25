@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Admin fan record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1100px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; background: #2A2314; color: #F5B83D; font-weight: 600">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Cinemas</a>
+</nav>
+
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0"><a href="AdminFans.dc.html">Fans</a> · fan no. 10482 · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Ahsan K.</h1>
+<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #173326; color: #9BE5BC">Phone verified</span><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #2B2738; color: #D5CFE0">Birmingham</span><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #2B2738; color: #D5CFE0">Urdu alerts</span><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #2A2314; color: #F5B83D">Day One Family · 3 films</span>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{note}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Add a note</button>
+<button onClick="{{pause}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F2A9A9; background: transparent; color: #F2A9A9; font: 600 14px Inter, sans-serif">{{pauseLabel}}</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px"><div style="font-size: 13px; color: #B3ADC0">Phone</div><div dir="ltr" style="margin-top: 4px; font-weight: 600">+44 7700 •••123</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">Full number hidden. Shown only with a reason.</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px"><div style="font-size: 13px; color: #B3ADC0">Saved card</div><div style="margin-top: 4px; font-weight: 600">Visa ending 4417</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">Held by the payment provider</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px"><div style="font-size: 13px; color: #B3ADC0">Booking credit</div><div style="margin-top: 4px; font-weight: 600">[CREDIT] × 1</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">From inviting Sara K.</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px"><div style="font-size: 13px; color: #B3ADC0">Joined</div><div style="margin-top: 4px; font-weight: 600">12 Aug 2026</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">Through creator code AYESHA</div></div>
+</div>
+<div role="tablist" aria-label="Fan record" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{tabTickets}}" hint-placeholder-val="{{true}}">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Pledges and tickets</h2>
+<div style="overflow-x: auto; margin-top: 12px">
+<table style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Film and show</th><th style="padding: 8px; font-weight: 500">Seats</th><th style="padding: 8px; font-weight: 500">Status</th><th style="padding: 8px; font-weight: 500">Paid</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Support actions</th></tr></thead>
+<tbody>
+<sc-for list="{{tickets}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{r.film}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{r.show}}</span></td>
+<td style="padding: 12px 8px">{{r.seats}}</td>
+<td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+<td style="padding: 12px 8px">{{r.paid}}</td>
+<td style="padding: 8px 0 8px 8px"><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{r.actions}}" as="a" hint-placeholder-count="2"><button onClick="{{a.go}}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid {{a.border}}; background: transparent; color: {{a.fg}}; font: 600 13px Inter, sans-serif">{{a.label}}</button></sc-for></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{confirming}}" hint-placeholder-val="{{false}}">
+<div role="alertdialog" aria-label="{{confirmTitle}}" style="margin-top: 16px; padding: 16px; border-radius: 12px; background: #14121A; border: 1px solid #F5B83D; display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{confirmTitle}}</div>
+<div style="font-size: 14px; line-height: 1.500; color: #B3ADC0">{{confirmText}}</div>
+<label for="reason" style="font-size: 13px; font-weight: 500">Reason (saved in the audit log)</label>
+<input id="reason" type="text" placeholder="For example: fan was ill, ticket not received" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%">
+<div style="display: flex; gap: 8px"><button onClick="{{doConfirm}}" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #F5B83D; color: #1A1408; font: 600 14px Inter, sans-serif">{{confirmBtn}}</button><button onClick="{{cancelConfirm}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Cancel</button></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{tabMessages}}" hint-placeholder-val="{{false}}">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Messages sent</h2>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="5">
+<li style="display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid {{m.line}}; font-size: 14px"><span style="width: 120px; flex-shrink: 0; color: #B3ADC0">{{m.when}}</span><span style="width: 90px; flex-shrink: 0">{{m.ch}}</span><span style="flex: 1">{{m.text}}</span><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #2B2738; color: #D5CFE0">{{m.state}}</span></li>
+</sc-for>
+</ul>
+<button onClick="{{resendCode}}" style="margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Send a new sign-in code</button>
+</section>
+</sc-if>
+<sc-if value="{{tabReferrals}}" hint-placeholder-val="{{false}}">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Referrals</h2>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Code AHSANK4 · 4 friends joined · 1 credit earned · 0 held for review</div>
+<a href="AdminReferrals.dc.html" style="margin-top: 12px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px">Open referral review</a>
+</section>
+</sc-if>
+<sc-if value="{{tabData}}" hint-placeholder-val="{{false}}">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Consent and data</h2>
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #332F40"><span>WhatsApp service messages</span><span style="color: #9BE5BC">Yes · 12 Aug 2026</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #332F40"><span>WhatsApp offers (tickets on sale)</span><span style="color: #9BE5BC">Yes · 12 Aug 2026</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #332F40"><span>Analytics cookies</span><span style="color: #F2A9A9">No</span></div>
+<div style="display: flex; gap: 8px; margin-top: 6px"><button onClick="{{exportData}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Export this fan’s data</button><button onClick="{{deleteData}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F2A9A9; background: transparent; color: #F2A9A9; font: 600 14px Inter, sans-serif">Start deletion request</button></div>
+</section>
+</sc-if>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', tab: 'tickets', confirm: null, done: {}, paused: false }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state;
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const green = { bg: '#173326', fg: '#9BE5BC' }, amber = { bg: '#2A2314', fg: '#F5B83D' }, grey = { bg: '#2B2738', fg: '#D5CFE0' };
+const acts = {
+refund: ['Refund this ticket', 'The fan gets [TOTAL] back on Visa ending 4417 in 5 to 10 days. Their seats are released and the cinema guest list updates.', 'Refund', 'Refund started. The fan has been messaged'],
+resend: ['Resend the ticket', 'Sends the ticket link again on WhatsApp. The QR code stays the same.', 'Resend', 'Ticket resent on WhatsApp'],
+undo: ['Undo this transfer', 'The ticket goes back to Ahsan K. and Sara K.’s QR stops working. If Sara paid, she is refunded in full.', 'Undo transfer', 'Transfer undone. Both fans have been messaged'],
+release: ['Remove this pledge', 'The pledge is cancelled and the saved card is not charged for this film.', 'Remove pledge', 'Pledge removed']
+};
+const btn = (k, danger) => ({ label: acts[k][2], border: danger ? '#F2A9A9' : '#332F40', fg: danger ? '#F2A9A9' : '#F4EFE6', go: () => this.setState({ confirm: k }) });
+const rows = [
+{ id: 't1', film: '[FILM TITLE ONE]', show: 'Birmingham · Fri 18 Dec, 7:30 pm', seats: '2', status: 'Booked, ticket sent', ...green, paid: '[TOTAL]', actions: [btn('resend'), btn('refund', true)] },
+{ id: 't2', film: '[FILM TITLE FIVE]', show: 'Leicester · Sat 9 Jan, 6 pm', seats: '1 of 2', status: 'Transferred to Sara K.', ...amber, paid: '[SEAT PRICE] · Sara paid', actions: [btn('undo', true)] },
+{ id: 't3', film: '[FILM TITLE TWO]', show: 'Birmingham · pledging, 42 of 150', seats: '2', status: 'Pledged, card saved', ...grey, paid: 'Not charged', actions: [btn('release', true)] },
+{ id: 't4', film: '[FILM TITLE FOUR]', show: 'Birmingham · target missed', seats: '2', status: 'Closed, nothing charged', ...grey, paid: 'Not charged', actions: [] }
+];
+const c = s.confirm;
+return {
+tabs: [['tickets', 'Pledges and tickets'], ['messages', 'Messages'], ['referrals', 'Referrals'], ['data', 'Consent and data']].map(([k, label]) => ({ label, sel: s.tab === k ? 'true' : 'false', ...(s.tab === k ? on : off), pick: () => this.setState({ tab: k }) })),
+tabTickets: s.tab === 'tickets', tabMessages: s.tab === 'messages', tabReferrals: s.tab === 'referrals', tabData: s.tab === 'data',
+tickets: rows,
+confirming: !!c, confirmTitle: c ? acts[c][0] : '', confirmText: c ? acts[c][1] : '', confirmBtn: c ? acts[c][2] : '',
+doConfirm: () => { if (!c) return; const m = acts[c][3]; this.setState({ confirm: null }); this.flash(m); },
+cancelConfirm: () => this.setState({ confirm: null }),
+messages: [
+['18 Nov, 10:02', 'WhatsApp', 'Booked and charged · [FILM TITLE ONE]', 'Read'],
+['17 Nov, 19:40', 'WhatsApp', 'Pledge progress · Birmingham at 90%', 'Read'],
+['15 Nov, 12:15', 'WhatsApp', 'Transfer accepted by Sara K.', 'Delivered'],
+['12 Aug, 09:31', 'WhatsApp', 'Sign-in code', 'Delivered'],
+['12 Aug, 09:32', 'WhatsApp', 'Pre-save confirmed', 'Read']
+].map(([when, ch, text, state], i) => ({ when, ch, text, state, line: i === 0 ? 'transparent' : '#332F40' })),
+pauseLabel: s.paused ? 'Unpause account' : 'Pause account',
+pause: () => { this.setState({ paused: !s.paused }); this.flash(s.paused ? 'Account active again' : 'Account paused. New pledges are blocked, tickets still work'); },
+note: () => this.flash('Note box opened. Notes are visible to admins only'),
+resendCode: () => this.flash('New sign-in code sent'),
+exportData: () => this.flash('Data export prepared. Send it to the fan within 30 days'),
+deleteData: () => this.flash('Deletion request logged. Open pledges will be cancelled'),
+toast: s.toast, toastOn: !!s.toast
+};
+}
+}
+</script>
+</body>
+</html>

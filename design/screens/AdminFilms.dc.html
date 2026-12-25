@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin films</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Cinemas</a>
+</nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Films · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Films and rights</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 600px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">Film</th><th style="padding: 8px; font-weight: 500">Release</th><th style="padding: 8px; font-weight: 500">Distributor</th><th style="padding: 8px; font-weight: 500">UK rights</th><th style="padding: 8px; font-weight: 500">Cities</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Page</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{films}}" as="f" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 14px 8px 14px 0"><span style="display: block; font-weight: 600">{{f.title}}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #B3ADC0">{{f.lang}}</span></td>
+<td style="padding: 14px 8px">{{f.release}}</td>
+<td style="padding: 14px 8px">{{f.dist}}</td>
+<td style="padding: 14px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{f.bg}}; color: {{f.fg}}">{{f.rights}}</span></td>
+<td style="padding: 14px 8px">{{f.cities}}</td>
+<td style="padding: 14px 0 14px 8px; color: #B3ADC0">{{f.page}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 16px; padding: 14px; border-radius: 10px; background: #14121A; font-size: 13px; line-height: 1.500; color: #B3ADC0">A film page stays hidden from fans until its distributor confirms rights for that country. Pledges open only in cities the distributor approved.</div>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; padding: 24px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Add a film</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af1" style="font-size: 14px; font-weight: 500">Title</label><input id="af1" type="text" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af2" style="font-size: 14px; font-weight: 500">Official trailer link</label><input id="af2" type="url" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="af3" style="font-size: 14px; font-weight: 500">Language</label><input id="af3" type="text" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="af4" style="font-size: 14px; font-weight: 500">Release date</label><input id="af4" type="text" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af6" style="font-size: 14px; font-weight: 500">Lead cast</label><input id="af6" type="text" placeholder="Separate names with commas" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af7" style="font-size: 14px; font-weight: 500">Director</label><input id="af7" type="text" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af8" style="font-size: 14px; font-weight: 500">Search term for interest tracking</label><input id="af8" type="text" placeholder="Usually the title plus “movie”" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0">The release date also feeds the clash check: other South Asian films opening within 3 days in the same city.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="af5" style="font-size: 14px; font-weight: 500">Distributor contact email</label><input id="af5" type="email" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"></div>
+<button style="min-height: 48px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif" onClick="{{act0}}">Save and ask for rights approval</button>
+</aside>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+const ok = { bg: '#173326', fg: '#9BE5BC' }, wait = { bg: '#2A2314', fg: '#F5B83D' }, no = { bg: '#3A1D1D', fg: '#F2A9A9' };
+return { films: [
+{ title: '[FILM TITLE ONE]', lang: 'Urdu · Drama', release: '18 Dec', dist: '[DISTRIBUTOR A]', rights: 'Approved', cities: '5 open', page: 'Live', ...ok },
+{ title: '[FILM TITLE TWO]', lang: 'Punjabi · Comedy', release: '9 Jan', dist: '[DISTRIBUTOR B]', rights: 'Approved', cities: '1 open, 1 waiting', page: 'Live', ...ok },
+{ title: '[FILM TITLE THREE]', lang: 'Hindi · Thriller', release: '23 Jan', dist: '[DISTRIBUTOR C]', rights: 'Approved', cities: 'Pre-save only', page: 'Live', ...ok },
+{ title: '[FILM TITLE FIVE]', lang: 'Hindi · Drama', release: '23 Jan', dist: '[DISTRIBUTOR A]', rights: 'Waiting', cities: 'None yet', page: 'Hidden', ...wait },
+{ title: '[FILM TITLE SIX]', lang: 'Urdu · Comedy', release: 'Not set', dist: 'Not found', rights: 'No UK rights holder', cities: 'None', page: 'Hidden', ...no }
+] };
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Film saved. Rights approval request sent to the distributor') };
+}
+}
+</script>
+</body>
+</html>

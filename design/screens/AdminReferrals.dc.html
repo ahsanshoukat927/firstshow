@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin referrals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1150px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; background: #2A2314; color: #F5B83D; font-weight: 600">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Cinemas</a>
+</nav>
+
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div style="font-size: 13px; color: #B3ADC0">Referrals · sample data</div><h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Referral rules and review</h1></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span>{{liveLabel}}</span><button role="switch" aria-checked="{{live.on}}" aria-label="Referral program live" onClick="{{live.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{live.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{live.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">New verified fans from referrals</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">412</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">This month, 18% of all new fans</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Rewards waiting</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">96</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Released when screenings are charged</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Held for review</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">{{heldCount}}</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Never paid until approved</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Cost per new verified fan</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">[AMOUNT]</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Discounts plus credit plus bonuses</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 380px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Rewards</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r1" style="font-size: 14px; font-weight: 500">Friend’s discount</label><input id="r1" type="text" value="[FRIEND DISCOUNT] off booking fee" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r2" style="font-size: 14px; font-weight: 500">Fan credit per friend</label><input id="r2" type="text" value="[CREDIT]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"><div style="font-size: 12px; color: #B3ADC0">Booking credit only, never cash</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r3" style="font-size: 14px; font-weight: 500">Creator invite bonus</label><input id="r3" type="text" value="[CREATOR BONUS] at 50 verified tickets" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r4" style="font-size: 14px; font-weight: 500">New creator welcome bonus</label><input id="r4" type="text" value="[WELCOME BONUS] on first campaign" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="r5" style="font-size: 14px; font-weight: 500">Friends per fan per month</label><input id="r5" type="text" value="10" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="r6" style="font-size: 14px; font-weight: 500">Credit expires after</label><input id="r6" type="text" value="12 months" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif; width: 100%"></div></div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500">Release rewards when</legend>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{whens}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 14px Inter, sans-serif">{{o.label}}</button></sc-for>
+</div>
+<div style="margin-top: 8px; font-size: 12px; line-height: 1.500; color: #B3ADC0">{{whenNote}}</div>
+</fieldset>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 8px">Fraud checks</h2>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid {{c.line}}">
+<div><div style="font-size: 14px; font-weight: 600">{{c.title}}</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">{{c.sub}}</div></div>
+<button role="switch" aria-checked="{{c.on}}" aria-label="{{c.title}}" onClick="{{c.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{c.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{c.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button>
+</div>
+</sc-for>
+<button onClick="{{save}}" style="margin-top: 12px; min-height: 48px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif">Save rules</button>
+</section>
+</div>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Held for review</h2>
+<div style="margin-top: 4px; margin-bottom: 12px; font-size: 13px; color: #B3ADC0">Rewards here are not paid and the referred pledges are left out of creator rankings until you decide.</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Referred by</th><th style="padding: 8px; font-weight: 500">New account</th><th style="padding: 8px; font-weight: 500">Why it was held</th><th style="padding: 8px; font-weight: 500">Reward</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Decision</th></tr></thead>
+<tbody>
+<sc-for list="{{held}}" as="h" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0; font-weight: 600">{{h.by}}</td>
+<td style="padding: 12px 8px">{{h.who}}</td>
+<td style="padding: 12px 8px; color: #B3ADC0">{{h.why}}</td>
+<td style="padding: 12px 8px">{{h.reward}}</td>
+<td style="padding: 8px 0 8px 8px">
+<sc-if value="{{h.open}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px"><button onClick="{{h.approve}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 600 13px Inter, sans-serif">Approve</button><button onClick="{{h.block}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #F2A9A9; background: transparent; color: #F2A9A9; font: 600 13px Inter, sans-serif">Block</button></div></sc-if>
+<sc-if value="{{h.closed}}" hint-placeholder-val="{{false}}"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{h.bg}}; color: {{h.fg}}">{{h.result}}</span> <button onClick="{{h.undo}}" style="min-height: 40px; padding: 0 10px; border: 0; background: transparent; color: #F5B83D; font: 600 13px Inter, sans-serif">Undo</button></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', live: true, when: 'charged', off: {}, dec: {} }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state;
+const sw = (on, toggle) => ({ on: on ? 'true' : 'false', bg: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px', toggle });
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const whenOpts = { charged: ['Screening is charged', 'Faster for fans. A refund after the show takes the credit back.'], checkin: ['Friend checks in at the door', 'Safest. Credit arrives after the show, so fans wait longer.'] };
+const checkDefs = [
+['Same phone or card as the referrer', 'Blocks self-referral'],
+['Same device as the referrer', 'Holds the reward for review'],
+['Many sign-ups from one link in 10 minutes', 'Holds rewards when more than 8 arrive'],
+['Account was already on FirstShow', 'No reward for existing fans'],
+['Pledge cancelled within 24 hours', 'Reward removed']
+];
+const heldDefs = [
+['Sara K.', 'New fan, Leicester', 'Same card as referrer', '[CREDIT]'],
+['@[creator_three]', '9 new fans, Bradford', '9 sign-ups in 6 minutes', '[CREATOR BONUS] progress'],
+['Bilal R.', 'New fan, Birmingham', 'Same device as referrer', '[CREDIT]'],
+['@[creator_four]', 'New fan, Glasgow', 'Account existed before', '[CREDIT]']
+];
+const held = heldDefs.map(([by, who, why, reward], i) => {
+const d = s.dec[i];
+const set = (v) => this.setState({ dec: { ...s.dec, [i]: v } });
+return { by, who, why, reward, open: !d, closed: !!d, result: d === 'ok' ? 'Approved' : 'Blocked',
+bg: d === 'ok' ? '#173326' : '#3A1D1D', fg: d === 'ok' ? '#9BE5BC' : '#F2A9A9',
+approve: () => { set('ok'); this.flash('Approved. The reward is released with the next payout'); },
+block: () => { set('no'); this.flash('Blocked. No reward, and the referrer is told why'); },
+undo: () => set(undefined) };
+});
+return {
+live: sw(s.live, () => { this.setState({ live: !s.live }); this.flash(s.live ? 'Program paused. Existing rewards still pay out' : 'Program is live'); }),
+liveLabel: s.live ? 'Program live' : 'Program paused',
+whens: Object.entries(whenOpts).map(([k, [label]]) => ({ label, sel: s.when === k ? 'true' : 'false', ...(s.when === k ? on : off), pick: () => this.setState({ when: k }) })),
+whenNote: whenOpts[s.when][1],
+checks: checkDefs.map(([title, sub], i) => ({ title, sub, line: i === 0 ? 'transparent' : '#332F40', ...sw(!s.off[i], () => this.setState({ off: { ...s.off, [i]: !s.off[i] } })) })),
+held, heldCount: String(held.filter((h) => h.open).length),
+save: () => this.flash('Referral rules saved. They apply to new referrals'),
+toast: s.toast, toastOn: !!s.toast
+};
+}
+}
+</script>
+</body>
+</html>

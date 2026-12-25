@@ -1,0 +1,784 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-16T12:40:00Z"
+  },
+  "title": "FirstShow screens",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1. Discover",
+      "is_interactive": true
+    },
+    "Film.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2. Film page with Hit Score",
+      "is_interactive": true
+    },
+    "Verify.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3. Pre-save and verify",
+      "is_interactive": true
+    },
+    "Pledge.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4. Pledge",
+      "is_interactive": true
+    },
+    "Confirmed.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5. Pledged and share",
+      "is_interactive": true
+    },
+    "Ticket.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6. Screening ticket",
+      "is_interactive": true
+    },
+    "MyFilms.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7. My films",
+      "is_interactive": true
+    },
+    "Missed.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "12. Target missed",
+      "is_interactive": true
+    },
+    "AfterShow.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "13. After the show",
+      "is_interactive": true
+    },
+    "SignIn.dc.html": {
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "19. Sign in",
+      "is_interactive": true
+    },
+    "Payment.dc.html": {
+      "x": 4700,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "20. Secure payment",
+      "is_interactive": true
+    },
+    "Demand.dc.html": {
+      "x": 0,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "8. Distributor demand map",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Campaign.dc.html": {
+      "x": 1360,
+      "y": 1270,
+      "w": 1280,
+      "h": 1000,
+      "title": "9. Create campaign",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Creator.dc.html": {
+      "x": 2720,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "10. Creator dashboard",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Admin.dc.html": {
+      "x": 4080,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "11. Admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Screening.dc.html": {
+      "x": 5440,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "14. Approve screening",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Message.dc.html": {
+      "x": 6800,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "15. Message fans",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CheckIn.dc.html": {
+      "x": 8160,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "16. Door check-in (cinema staff)"
+    },
+    "Cinema.dc.html": {
+      "x": 8630,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "21. Cinema portal",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminFilms.dc.html": {
+      "x": 9990,
+      "y": 1270,
+      "w": 1280,
+      "h": 1000,
+      "title": "22. Admin: films",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminFans.dc.html": {
+      "x": 11350,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "23. Admin: fans",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminFlags.dc.html": {
+      "x": 12710,
+      "y": 1270,
+      "w": 1280,
+      "h": 900,
+      "title": "24. Admin: flagged pledges",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Predict.dc.html": {
+      "x": 0,
+      "y": 3180,
+      "w": 390,
+      "h": 844,
+      "title": "28. Call it: prediction game",
+      "is_interactive": true
+    },
+    "Leaderboard.dc.html": {
+      "x": 470,
+      "y": 3180,
+      "w": 390,
+      "h": 844,
+      "title": "29. Predictor leaderboard",
+      "is_interactive": true
+    },
+    "Alerts.dc.html": {
+      "x": 940,
+      "y": 3180,
+      "w": 390,
+      "h": 1000,
+      "title": "30. WhatsApp alerts and assistant",
+      "is_interactive": true
+    },
+    "Forecast.dc.html": {
+      "x": 1410,
+      "y": 3180,
+      "w": 1280,
+      "h": 1500,
+      "title": "31. FirstShow Forecast",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Book.dc.html": {
+      "x": 2770,
+      "y": 3180,
+      "w": 1280,
+      "h": 900,
+      "title": "32. Book a screening from the forecast",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorRank.dc.html": {
+      "x": 4130,
+      "y": 3180,
+      "w": 1280,
+      "h": 900,
+      "title": "33. Creator rankings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ForecastAdmin.dc.html": {
+      "x": 5490,
+      "y": 3180,
+      "w": 1280,
+      "h": 1600,
+      "title": "34. Admin: forecast accuracy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Record.dc.html": {
+      "x": 6850,
+      "y": 3180,
+      "w": 1280,
+      "h": 1500,
+      "title": "35. Website: forecast record",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Index.dc.html": {
+      "x": 8210,
+      "y": 3180,
+      "w": 1280,
+      "h": 1500,
+      "title": "36. Website: Diaspora Demand Index",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Logo.dc.html": {
+      "x": 0,
+      "y": -3300,
+      "w": 1200,
+      "h": 760,
+      "title": "27. Logo"
+    },
+    "Home.dc.html": {
+      "x": 1280,
+      "y": -3300,
+      "w": 1280,
+      "h": 2900,
+      "title": "17. Website landing page",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Business.dc.html": {
+      "x": 2640,
+      "y": -3300,
+      "w": 1280,
+      "h": 1400,
+      "title": "18. Website: for distributors",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Signup.dc.html": {
+      "x": 4000,
+      "y": -3300,
+      "w": 1280,
+      "h": 1000,
+      "title": "25. Sign up (distributor, creator, cinema)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Legal.dc.html": {
+      "x": 5360,
+      "y": -3300,
+      "w": 1280,
+      "h": 1200,
+      "title": "26. Legal pages",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ShowTimes.dc.html": {
+      "x": 5170,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "37. Choose a show time",
+      "is_interactive": true
+    },
+    "CinemaRules.dc.html": {
+      "x": 14070,
+      "y": 1270,
+      "w": 1280,
+      "h": 1000,
+      "title": "38. Cinema screening rules",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AlertSettings.dc.html": {
+      "x": 5640,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "39. Alert settings",
+      "is_interactive": true
+    },
+    "Account.dc.html": {
+      "x": 6110,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "40. Your account",
+      "is_interactive": true
+    },
+    "Cancelled.dc.html": {
+      "x": 6580,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "41. Screening moved",
+      "is_interactive": true
+    },
+    "Problems.dc.html": {
+      "x": 7050,
+      "y": 0,
+      "w": 1720,
+      "h": 940,
+      "title": "42. Problem and empty states"
+    },
+    "Templates.dc.html": {
+      "x": 15430,
+      "y": 1270,
+      "w": 1280,
+      "h": 1000,
+      "title": "43. Admin: alert templates",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SharePreview.dc.html": {
+      "x": 6720,
+      "y": -3300,
+      "w": 1280,
+      "h": 900,
+      "title": "44. Share previews"
+    },
+    "Cookies.dc.html": {
+      "x": 8080,
+      "y": -3300,
+      "w": 1280,
+      "h": 900,
+      "title": "45. Cookie choices",
+      "is_interactive": true
+    },
+    "GroupPlan.dc.html": {
+      "x": 8850,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "46. Go with friends",
+      "is_interactive": true
+    },
+    "Calendar.dc.html": {
+      "x": 9320,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "47. Release calendar",
+      "is_interactive": true
+    },
+    "Billing.dc.html": {
+      "x": 0,
+      "y": 5300,
+      "w": 1280,
+      "h": 1000,
+      "title": "48. Distributor billing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CinemaBooked.dc.html": {
+      "x": 1360,
+      "y": 5300,
+      "w": 1280,
+      "h": 900,
+      "title": "49. Cinema booked screenings and payouts",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorPayouts.dc.html": {
+      "x": 2720,
+      "y": 5300,
+      "w": 1280,
+      "h": 900,
+      "title": "50. Creator payouts",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Inbox.dc.html": {
+      "x": 4080,
+      "y": 5300,
+      "w": 1280,
+      "h": 900,
+      "title": "51. Notification inbox",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TrailerTest.dc.html": {
+      "x": 5440,
+      "y": 5300,
+      "w": 1280,
+      "h": 1000,
+      "title": "52. Trailer and poster tests",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Emails.dc.html": {
+      "x": 6800,
+      "y": 5300,
+      "w": 1960,
+      "h": 1000,
+      "title": "53. Email layouts"
+    },
+    "Help.dc.html": {
+      "x": 9440,
+      "y": -3300,
+      "w": 1280,
+      "h": 1300,
+      "title": "54. Help centre",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeUrdu.dc.html": {
+      "x": 10800,
+      "y": -3300,
+      "w": 1280,
+      "h": 1000,
+      "title": "55. Landing page in Urdu",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeHindi.dc.html": {
+      "x": 12160,
+      "y": -3300,
+      "w": 1280,
+      "h": 1000,
+      "title": "56. Landing page in Hindi",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomePunjabi.dc.html": {
+      "x": 13520,
+      "y": -3300,
+      "w": 1280,
+      "h": 1000,
+      "title": "57. Landing page in Punjabi (Shahmukhi and Gurmukhi)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Refer.dc.html": {
+      "x": 9790,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "58. Invite friends (fan referrals)",
+      "is_interactive": true
+    },
+    "CreatorReferrals.dc.html": {
+      "x": 16790,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "59. Creator codes and referrals",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminReferrals.dc.html": {
+      "x": 18150,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "60. Admin: referral rules and review",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Transfer.dc.html": {
+      "x": 10260,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "61. Transfer a ticket (sender)",
+      "is_interactive": true
+    },
+    "AcceptTicket.dc.html": {
+      "x": 10730,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "62. Accept a transferred ticket (friend)",
+      "is_interactive": true
+    },
+    "FilmUrdu.dc.html": {
+      "x": 11200,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "63. Film page in Urdu",
+      "is_interactive": true
+    },
+    "PledgeUrdu.dc.html": {
+      "x": 11670,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "64. Pledge in Urdu",
+      "is_interactive": true
+    },
+    "TicketUrdu.dc.html": {
+      "x": 12140,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "65. Ticket in Urdu",
+      "is_interactive": true
+    },
+    "MyFilmsUrdu.dc.html": {
+      "x": 12610,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "66. My films in Urdu",
+      "is_interactive": true
+    },
+    "SystemStates.dc.html": {
+      "x": 13080,
+      "y": 0,
+      "w": 2170,
+      "h": 940,
+      "title": "67. System states: loading, not found, error, offline, signed out",
+      "is_interactive": true
+    },
+    "SettingsDistributor.dc.html": {
+      "x": 19510,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "68. Distributor team and settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsCinema.dc.html": {
+      "x": 20870,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "69. Cinema team and settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminFan.dc.html": {
+      "x": 22230,
+      "y": 1270,
+      "w": 1280,
+      "h": 1100,
+      "title": "70. Admin: fan record and support actions",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminPrices.dc.html": {
+      "x": 23590,
+      "y": 1270,
+      "w": 1280,
+      "h": 1450,
+      "title": "71. Admin: prices and fees",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "LaunchChecklist.dc.html": {
+      "x": 14880,
+      "y": -3300,
+      "w": 1280,
+      "h": 1900,
+      "title": "72. Launch checklist: placeholders, translations, legal",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CinemaHire.dc.html": {
+      "x": 24950,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "73. Cinema: private hire slots",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorBook.dc.html": {
+      "x": 26310,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "74. Creator: hire a screen",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorPricing.dc.html": {
+      "x": 27670,
+      "y": 1270,
+      "w": 1280,
+      "h": 1350,
+      "title": "75. Creator: prices, codes and promotion",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorSales.dc.html": {
+      "x": 29030,
+      "y": 1270,
+      "w": 1280,
+      "h": 1150,
+      "title": "76. Creator: screening sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CreatorScreeningFan.dc.html": {
+      "x": 15330,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "77. Fan: creator screening tickets",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Film.dc.html",
+    "Verify.dc.html",
+    "ShowTimes.dc.html",
+    "Pledge.dc.html",
+    "Confirmed.dc.html",
+    "Ticket.dc.html",
+    "MyFilms.dc.html",
+    "Missed.dc.html",
+    "AfterShow.dc.html",
+    "SignIn.dc.html",
+    "Payment.dc.html",
+    "AlertSettings.dc.html",
+    "Account.dc.html",
+    "Cancelled.dc.html",
+    "Problems.dc.html",
+    "GroupPlan.dc.html",
+    "Calendar.dc.html",
+    "Demand.dc.html",
+    "Campaign.dc.html",
+    "Creator.dc.html",
+    "Admin.dc.html",
+    "Screening.dc.html",
+    "Message.dc.html",
+    "CheckIn.dc.html",
+    "Cinema.dc.html",
+    "CinemaRules.dc.html",
+    "Templates.dc.html",
+    "AdminFilms.dc.html",
+    "AdminFans.dc.html",
+    "AdminFlags.dc.html",
+    "Predict.dc.html",
+    "Leaderboard.dc.html",
+    "Alerts.dc.html",
+    "Forecast.dc.html",
+    "Book.dc.html",
+    "CreatorRank.dc.html",
+    "ForecastAdmin.dc.html",
+    "Record.dc.html",
+    "Index.dc.html",
+    "Logo.dc.html",
+    "Home.dc.html",
+    "Business.dc.html",
+    "Signup.dc.html",
+    "Legal.dc.html",
+    "SharePreview.dc.html",
+    "Cookies.dc.html",
+    "Billing.dc.html",
+    "CinemaBooked.dc.html",
+    "CreatorPayouts.dc.html",
+    "Inbox.dc.html",
+    "TrailerTest.dc.html",
+    "Emails.dc.html",
+    "Help.dc.html",
+    "HomeUrdu.dc.html",
+    "HomeHindi.dc.html",
+    "HomePunjabi.dc.html",
+    "Refer.dc.html",
+    "CreatorReferrals.dc.html",
+    "AdminReferrals.dc.html",
+    "Transfer.dc.html",
+    "AcceptTicket.dc.html",
+    "FilmUrdu.dc.html",
+    "PledgeUrdu.dc.html",
+    "TicketUrdu.dc.html",
+    "MyFilmsUrdu.dc.html",
+    "SystemStates.dc.html",
+    "SettingsDistributor.dc.html",
+    "SettingsCinema.dc.html",
+    "AdminFan.dc.html",
+    "AdminPrices.dc.html",
+    "LaunchChecklist.dc.html",
+    "CinemaHire.dc.html",
+    "CreatorBook.dc.html",
+    "CreatorPricing.dc.html",
+    "CreatorSales.dc.html",
+    "CreatorScreeningFan.dc.html"
+  ],
+  "notes": {
+    "fans": {
+      "x": 0,
+      "y": -300,
+      "text": "Fan screens (mobile web)",
+      "kind": "title1",
+      "maxW": 15720
+    },
+    "biz": {
+      "x": 0,
+      "y": 970,
+      "text": "Distributor, creator, admin and cinema screens",
+      "kind": "title1",
+      "maxW": 24870
+    },
+    "ai": {
+      "x": 0,
+      "y": 2880,
+      "text": "Hit Score, FirstShow Forecast and prediction game",
+      "kind": "title1",
+      "maxW": 9490
+    },
+    "web": {
+      "x": 0,
+      "y": -3600,
+      "text": "Logo and public website (desktop)",
+      "kind": "title1",
+      "maxW": 16160
+    },
+    "ops": {
+      "x": 0,
+      "y": 5000,
+      "text": "Money, messages and tests",
+      "kind": "title1",
+      "maxW": 8760
+    }
+  },
+  "designSystems": []
+}

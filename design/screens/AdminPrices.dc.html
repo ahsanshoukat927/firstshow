@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Prices and fees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1450px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; background: #2A2314; color: #F5B83D; font-weight: 600">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Cinemas</a>
+</nav>
+
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div style="font-size: 13px; color: #B3ADC0">Prices and fees · United Kingdom · GBP</div><h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Prices and fees</h1></div>
+<a href="LaunchChecklist.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; color: #F4EFE6; font-size: 14px; text-decoration: none; display: flex; align-items: center">Launch checklist</a>
+</div>
+<div style="padding: 12px 16px; border-radius: 12px; background: #2A2314; border: 1px solid #F5B83D; font-size: 14px; line-height: 1.500">The numbers filled in below are examples to show how the maths works, not decided prices. Changes apply to new campaigns only; live campaigns keep the prices fans agreed to.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; grid-column: 1 / -1">Fans</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p1" style="font-size: 14px; font-weight: 500">Booking fee per seat</label><div style="display: flex; align-items: center; gap: 8px"><input id="p1" type="number" inputmode="decimal" value="{{fee}}" onInput="{{set_fee}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">£</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Shown on pledge and payment. Refunded if a show is cancelled.</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p2" style="font-size: 14px; font-weight: 500">Most seats per pledge</label><div style="display: flex; align-items: center; gap: 8px"><input id="p2" type="number" inputmode="decimal" value="{{maxSeats}}" onInput="{{set_maxSeats}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">seats</span></div></div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; grid-column: 1 / -1">Distributors</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p3" style="font-size: 14px; font-weight: 500">Price per verified fan, once per film</label><div style="display: flex; align-items: center; gap: 8px"><input id="p3" type="number" inputmode="decimal" value="{{perFan}}" onInput="{{set_perFan}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">£</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Flagged pledges are never billed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p4" style="font-size: 14px; font-weight: 500">FirstShow fee per fan-screening ticket</label><div style="display: flex; align-items: center; gap: 8px"><input id="p4" type="number" inputmode="decimal" value="{{firstshowPct}}" onInput="{{set_firstshowPct}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">% of ticket</span></div></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px"><div><div style="font-size: 14px; font-weight: 600">First film free as a pilot</div><div style="font-size: 12px; color: #B3ADC0">No per-fan charge on a distributor’s first campaign</div></div><button role="switch" aria-checked="{{pilot.on}}" aria-label="First film free as a pilot" onClick="{{pilot.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{pilot.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{pilot.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; grid-column: 1 / -1">Ticket money split (default, can change per film)</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p5" style="font-size: 14px; font-weight: 500">Cinema share</label><div style="display: flex; align-items: center; gap: 8px"><input id="p5" type="number" inputmode="decimal" value="{{cinemaPct}}" onInput="{{set_cinemaPct}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">% of ticket</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p6" style="font-size: 14px; font-weight: 500">Creator earnings per ticket sold with their code</label><div style="display: flex; align-items: center; gap: 8px"><input id="p6" type="number" inputmode="decimal" value="{{creator}}" onInput="{{set_creator}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">£</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Paid from FirstShow’s fee, not the cinema’s or distributor’s share.</div></div>
+<div style="grid-column: 1 / -1; font-size: 13px; color: #B3ADC0">The distributor gets what is left after the cinema share and FirstShow fee.</div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; grid-column: 1 / -1">Creator screenings</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p10" style="font-size: 14px; font-weight: 500">Deposit when a creator hires a screen</label><div style="display: flex; align-items: center; gap: 8px"><input id="p10" type="number" inputmode="decimal" value="{{csDeposit}}" onInput="{{set_csDeposit}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">% of hire</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Kept by the cinema if the creator misses the final payment.</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p11" style="font-size: 14px; font-weight: 500">Final payment due before the show</label><div style="display: flex; align-items: center; gap: 8px"><input id="p11" type="number" inputmode="decimal" value="{{csFinal}}" onInput="{{set_csFinal}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">days</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p12" style="font-size: 14px; font-weight: 500">Highest ticket price over the cinema’s normal price</label><div style="display: flex; align-items: center; gap: 8px"><input id="p12" type="number" inputmode="decimal" value="{{csCap}}" onInput="{{set_csCap}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">%</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Stops creators overcharging fans. Discounts are always allowed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p13" style="font-size: 14px; font-weight: 500">Unsold seats can be handed back until</label><div style="display: flex; align-items: center; gap: 8px"><input id="p13" type="number" inputmode="decimal" value="{{csHand}}" onInput="{{set_csHand}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">hours before</span></div></div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; grid-column: 1 / -1">Payout timing</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p7" style="font-size: 14px; font-weight: 500">Cinemas are paid</label><div style="display: flex; align-items: center; gap: 8px"><input id="p7" type="number" inputmode="decimal" value="{{cinemaDays}}" onInput="{{set_cinemaDays}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">days after</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="p8" style="font-size: 14px; font-weight: 500">Creators are paid</label><div style="display: flex; align-items: center; gap: 8px"><input id="p8" type="number" inputmode="decimal" value="{{creatorDays}}" onInput="{{set_creatorDays}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 52px">days after</span></div></div>
+<div style="grid-column: 1 / -1; font-size: 13px; color: #B3ADC0">Counted from the show date. Referral rewards are set on <a href="AdminReferrals.dc.html">Referrals</a>.</div>
+</section>
+</div>
+<aside style="flex: 1 1 340px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Example: one ticket</h2>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 6px"><label for="p9" style="font-size: 13px; color: #B3ADC0">Seat price set by the cinema</label><div style="display: flex; align-items: center; gap: 8px"><input id="p9" type="number" inputmode="decimal" value="{{seat}}" onInput="{{set_seat}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0">£</span></div></div>
+<dl style="margin: 14px 0 0; display: flex; flex-direction: column; font-size: 14px">
+<sc-for list="{{split}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #332F40; font-weight: {{r.weight}}"><dt style="color: {{r.label}}">{{r.k}}</dt><dd style="margin: 0; color: {{r.color}}">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+<sc-if value="{{bad}}" hint-placeholder-val="{{false}}"><div role="alert" style="margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #3A1D1D; color: #F2A9A9; font-size: 13px">The cinema share and FirstShow fee add up to more than the ticket. Lower one of them.</div></sc-if>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Example: 150-fan screening</h2>
+<dl style="margin: 12px 0 0; display: flex; flex-direction: column; font-size: 14px">
+<sc-for list="{{show}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #332F40"><dt style="color: #B3ADC0">{{r.k}}</dt><dd style="margin: 0; font-weight: 600">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+</section>
+<button onClick="{{save}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #F5B83D; color: #1A1408; font: 600 16px Inter, sans-serif">Save prices</button>
+</aside>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1450}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', fee: '1.00', maxSeats: '6', perFan: '0.40', firstshowPct: '8', cinemaPct: '55', creator: '0.50', cinemaDays: '7', creatorDays: '14', seat: '12', pilot: true, csDeposit: '30', csFinal: '7', csCap: '50', csHand: '48' }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state, n = (k) => Math.max(0, parseFloat(s[k]) || 0);
+const gbp = (x) => '£' + x.toFixed(2);
+const seat = n('seat'), cin = seat * n('cinemaPct') / 100, fs = seat * n('firstshowPct') / 100, dist = seat - cin - fs, cr = Math.min(n('creator'), fs);
+const set = {};
+['fee', 'maxSeats', 'perFan', 'firstshowPct', 'cinemaPct', 'creator', 'cinemaDays', 'creatorDays', 'seat', 'csDeposit', 'csFinal', 'csCap', 'csHand'].forEach((k) => { set['set_' + k] = (e) => this.setState({ [k]: e.target.value }); });
+const sw = s.pilot;
+return {
+...set, fee: s.fee, maxSeats: s.maxSeats, perFan: s.perFan, firstshowPct: s.firstshowPct, cinemaPct: s.cinemaPct, creator: s.creator, cinemaDays: s.cinemaDays, creatorDays: s.creatorDays, seat: s.seat, csDeposit: s.csDeposit, csFinal: s.csFinal, csCap: s.csCap, csHand: s.csHand,
+pilot: { on: sw ? 'true' : 'false', bg: sw ? '#F5B83D' : '#332F40', knob: sw ? '25px' : '3px', toggle: () => this.setState({ pilot: !sw }) },
+bad: dist < 0,
+split: [
+{ k: 'Fan pays', v: gbp(seat + n('fee')) + ' (seat + booking fee)', weight: '600', color: '#F4EFE6', label: '#F4EFE6' },
+{ k: 'Cinema', v: gbp(cin), weight: '400', color: '#F4EFE6', label: '#B3ADC0' },
+{ k: 'Distributor', v: gbp(Math.max(dist, 0)), weight: '400', color: dist < 0 ? '#F2A9A9' : '#F4EFE6', label: '#B3ADC0' },
+{ k: 'FirstShow fee + booking fee', v: gbp(fs + n('fee')), weight: '400', color: '#F4EFE6', label: '#B3ADC0' },
+{ k: 'Of which creator, if code used', v: gbp(cr), weight: '400', color: '#F4EFE6', label: '#B3ADC0' }
+],
+show: [
+{ k: 'Ticket sales', v: gbp(seat * 150) },
+{ k: 'Cinema gets', v: gbp(cin * 150) },
+{ k: 'Distributor gets', v: gbp(Math.max(dist, 0) * 150) + (s.pilot ? '' : ' minus ' + gbp(n('perFan') * 150) + ' fan fees') },
+{ k: 'FirstShow keeps', v: gbp((fs + n('fee')) * 150) }
+],
+save: () => this.flash(dist < 0 ? 'Not saved: the split adds up to more than the ticket' : 'Prices saved. New campaigns will use them'),
+toast: s.toast, toastOn: !!s.toast
+};
+}
+}
+</script>
+</body>
+</html>

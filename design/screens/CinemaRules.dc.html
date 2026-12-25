@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinema screening rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for cinemas</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Requests</a>
+<a href="CinemaHire.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Private hire</a>
+<a href="CinemaRules.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Screening rules</a>
+<a href="CinemaBooked.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Booked and payouts</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="SettingsCinema.dc.html" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">[CINEMA NAME], Birmingham · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Screening rules · example figures</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">When fan screenings pay off for you</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Set your costs once. FirstShow works out the minimum tickets for each show time, and fans only see times that meet it.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 340px; min-width: 0; padding: 24px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Your numbers</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="price" style="font-size: 14px; font-weight: 500">Ticket price (£)</label>
+<input id="price" type="number" min="1" step="0.5" value="{{price}}" onInput="{{setPrice}}" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="share" style="font-size: 14px; font-weight: 500">Your share of ticket sales (%)</label>
+<input id="share" type="number" min="1" max="100" step="1" value="{{share}}" onInput="{{setShare}}" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+<div style="font-size: 12px; color: #B3ADC0">Agreed with the distributor for each film.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="run" style="font-size: 14px; font-weight: 500">Cost to run one show (£)</label>
+<input id="run" type="number" min="0" step="10" value="{{run}}" onInput="{{setRun}}" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+<div style="font-size: 12px; color: #B3ADC0">Staff, energy, cleaning and projection for one show.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="snacks" style="font-size: 14px; font-weight: 500">Food and drink per guest (£, optional)</label>
+<input id="snacks" type="number" min="0" step="0.5" value="{{snacks}}" onInput="{{setSnacks}}" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+<div style="font-size: 12px; color: #B3ADC0">Your average profit per guest. It lowers the minimum.</div>
+</div>
+<sc-if value="{{bad}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="font-size: 13px; color: #F2A9A9">Enter a ticket price and a share above 0.</div>
+</sc-if>
+<div style="padding: 14px; border-radius: 10px; background: #2A2314; font-size: 14px; line-height: 1.500">You earn <span style="font-weight: 600; color: #F5B83D">£{{perGuest}}</span> per guest. Minimum tickets = (cost to run the show + what that time normally earns you) ÷ £{{perGuest}}.</div>
+</section>
+<section style="flex: 999 1 600px; min-width: 0; padding: 24px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Show times you offer</h2>
+<div style="font-size: 13px; color: #B3ADC0; margin-bottom: 16px">Busy times need more tickets because a fan screening replaces a show that would have sold anyway.</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">Show time</th><th style="padding: 8px; font-weight: 500">Screen</th><th style="padding: 8px; font-weight: 500">Normally earns you</th><th style="padding: 8px; font-weight: 500">Minimum tickets</th><th style="padding: 8px; font-weight: 500">Fit</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Offer to fans</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{s.time}}</span><span style="display: block; font-size: 12px; color: #B3ADC0">{{s.busy}}</span></td>
+<td style="padding: 12px 8px">{{s.screen}}</td>
+<td style="padding: 12px 8px">£{{s.lost}}</td>
+<td style="padding: 12px 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">{{s.min}}</td>
+<td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{s.bg}}; color: {{s.fg}}">{{s.fit}}</span></td>
+<td style="padding: 6px 0 6px 8px"><button role="switch" aria-checked="{{s.checked}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{s.track}}; position: relative"><span style="position: absolute; top: 3px; left: {{s.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="padding: 14px; border-radius: 10px; background: #14121A; font-size: 13px; line-height: 1.500; color: #B3ADC0"><span style="color: #F4EFE6; font-weight: 600">What fans see.</span> The target for each time is the higher of your minimum and the distributor's. Times you switch off are never shown.</div>
+<div style="padding: 14px; border-radius: 10px; background: #14121A; font-size: 13px; line-height: 1.500; color: #B3ADC0"><span style="color: #F4EFE6; font-weight: 600">Blocked dates.</span> Big release weekends and private bookings: <a href="#blocked" onClick="{{act0}}">add dates you never offer</a>.</div>
+</div>
+</section>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { price: 12, share: 50, run: 250, snacks: 2, off: { 1: true, 2: true } }; }
+baseVals() {
+const s = this.state;
+const num = (v) => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+const setter = (k) => (e) => this.setState({ [k]: e.target.value });
+const per = num(s.price) * num(s.share) / 100 + num(s.snacks);
+const bad = !(num(s.price) > 0 && num(s.share) > 0) || per <= 0;
+const list = [
+{ time: 'Tue to Thu, 8:30 pm', busy: 'Quiet', screen: 'Screen 2 · 210 seats', seats: 210, lost: 60 },
+{ time: 'Fri, 7:30 pm', busy: 'Busiest', screen: 'Screen 4 · 320 seats', seats: 320, lost: 900 },
+{ time: 'Sat, 6:00 pm', busy: 'Busiest', screen: 'Screen 4 · 320 seats', seats: 320, lost: 1100 },
+{ time: 'Sat, 10:00 pm', busy: 'Medium', screen: 'Screen 2 · 210 seats', seats: 210, lost: 300 },
+{ time: 'Sun, 3:00 pm', busy: 'Quiet', screen: 'Screen 4 · 320 seats', seats: 320, lost: 150 },
+{ time: 'Sun, 11:00 am', busy: 'Empty most weeks', screen: 'Screen 2 · 210 seats', seats: 210, lost: 0 }
+];
+const slots = list.map((x, i) => {
+const min = bad ? 0 : Math.ceil((num(s.run) + x.lost) / per);
+const ratio = bad ? 2 : min / x.seats;
+const fit = bad ? 'Check numbers' : ratio > 1 ? 'Not workable' : ratio > 0.7 ? 'Hard to fill' : 'Good fit';
+const col = bad || ratio > 1 ? { bg: '#3A1D1D', fg: '#F2A9A9' } : ratio > 0.7 ? { bg: '#2A2314', fg: '#F5B83D' } : { bg: '#173326', fg: '#9BE5BC' };
+const on = !s.off[i];
+return { ...x, min: bad ? '—' : min.toLocaleString(), fit, bg: col.bg, fg: col.fg,
+checked: on ? 'true' : 'false', label: 'Offer ' + x.time + ' to fans', track: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px',
+toggle: () => this.setState({ off: { ...s.off, [i]: on } }) };
+});
+return { price: s.price, share: s.share, run: s.run, snacks: s.snacks, bad, perGuest: bad ? '0' : per.toFixed(2),
+setPrice: setter('price'), setShare: setter('share'), setRun: setter('run'), setSnacks: setter('snacks'), slots };
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Blocked dates calendar opened') };
+}
+}
+</script>
+</body>
+</html>

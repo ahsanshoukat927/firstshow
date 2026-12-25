@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html,body{margin:0;background:var(--night)}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--night)}
+.cover svg{position:absolute;inset:0}
+.amber{fill:var(--amber)}.paper{fill:var(--paper)}.surface{fill:var(--surface)}.ok{fill:var(--success-bg)}.ground{fill:var(--night)}
+.r-xl{rx:var(--radius-xl)}.r-2xl{rx:var(--radius-2xl)}.r-lg{rx:var(--radius-lg)}
+.name{position:absolute;left:40px;bottom:36px;max-width:440px}
+.name h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:80px;line-height:.92;letter-spacing:-1px;color:var(--text)}
+.name p{margin:12px 0 0;font-family:var(--font-sans);font-size:14px;color:var(--text-muted)}
+</style></head>
+<body>
+<div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!--
+blocks: amber slab 200x260 (radius-xl), paper ticket 244x150 (radius-2xl), surface 120x110 (radius-xl), success-bg 88x60 (radius-lg) on the night ground
+arrangement: one tall amber slab bleeding off the top, with a paper ticket bleeding off the right and two small satellites below it
+pattern: literal motif (ticket) - a perforation column of 8 night discs (space-1 radius) down the amber slab and one night notch cut into the ticket's left edge, because FirstShow's mark is a cinema ticket
+steps and radii: discs r=4 (space-1) at a 28px pitch (space-6 + space-1), gaps 16px (space-4); radius-xl, radius-2xl, radius-lg
+-->
+<rect class="amber r-xl" x="520" y="-20" width="200" height="260"/>
+<g class="ground"><circle cx="620" cy="20" r="4"/><circle cx="620" cy="48" r="4"/><circle cx="620" cy="76" r="4"/><circle cx="620" cy="104" r="4"/><circle cx="620" cy="132" r="4"/><circle cx="620" cy="160" r="4"/><circle cx="620" cy="188" r="4"/><circle cx="620" cy="216" r="4"/></g>
+<rect class="paper r-2xl" x="736" y="40" width="244" height="150"/>
+<circle class="ground" cx="736" cy="115" r="16"/>
+<rect class="surface r-xl" x="736" y="206" width="120" height="110"/>
+<rect class="ok r-lg" x="872" y="206" width="88" height="60"/>
+</svg>
+<div class="name"><h1>FirstShow</h1><p>Pre-release demand for South Asian cinema, wherever fans live.</p></div>
+</div>
+</body></html>

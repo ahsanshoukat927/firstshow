@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diaspora Demand Index</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Noto+Naskh+Arabic:wght@400&family=Noto+Sans+Devanagari:wght@500&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1500px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 18px 32px">
+<a href="Home.dc.html" aria-label="FirstShow home" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">Upcoming films</a>
+<a href="Record.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">Hit Score</a>
+<a href="Index.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F5B83D; font-size: 15px; font-weight: 600; text-decoration: none">Demand Index</a>
+<a href="Business.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">For distributors</a>
+</nav>
+<nav aria-label="Language" style="display: flex; gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid #332F40"><a href="Home.dc.html" aria-current="true" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; background: #F5B83D; color: #1A1408; font-size: 14px; font-weight: 600; text-decoration: none">English</a><a href="HomeUrdu.dc.html" lang="ur" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; color: #F4EFE6; font-family: 'Noto Naskh Arabic', serif; font-size: 15px; text-decoration: none">اردو</a><a href="HomeHindi.dc.html" lang="hi" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; color: #F4EFE6; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px; text-decoration: none">हिन्दी</a><a href="HomePunjabi.dc.html" lang="pnb" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; color: #F4EFE6; font-family: 'Noto Naskh Arabic', serif; font-size: 15px; text-decoration: none">پنجابی</a></nav>
+<a href="SignIn.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #F4EFE6; color: #F4EFE6; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center">My films</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-direction: column; gap: 48px">
+<section style="padding-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; color: #F5B83D">November 2026 · sample data</div>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.050; letter-spacing: -1px">Diaspora Demand Index</h1>
+<p style="margin: 16px 0 0; max-width: 620px; font-size: 18px; line-height: 1.550; color: #B3ADC0">Where fans of Pakistani and Indian cinema are waiting for films, counted from verified pre-saves and pledges. Published on the first Monday of every month.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="min-height: 48px; padding: 0 22px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif" onClick="{{act0}}">Download the report</button>
+<a href="Record.dc.html" style="min-height: 48px; padding: 0 20px; border-radius: 24px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center">How we count</a>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="padding: 20px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Verified fans</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">3,412</div><div style="font-size: 13px; color: #B3ADC0">Up 38% on October</div></div>
+<div style="padding: 20px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Cities with demand</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">31</div><div style="font-size: 13px; color: #B3ADC0">In 6 countries</div></div>
+<div style="padding: 20px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Upcoming films tracked</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">14</div><div style="font-size: 13px; color: #B3ADC0">Urdu, Hindi, Punjabi</div></div>
+<div style="padding: 20px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Screenings fans brought</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">7</div><div style="font-size: 13px; color: #B3ADC0">Cities that reached 150</div></div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Where the fans are</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{countries}}" as="c" hint-placeholder-count="6">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px"><span style="font-weight: 600">{{c.name}}</span><span><span style="font-weight: 600">{{c.fans}}</span> <span style="color: #B3ADC0">· {{c.top}}</span></span></div>
+<div style="height: 12px; border-radius: 6px; background: #332F40; overflow: hidden"><div style="height: 12px; border-radius: 6px; background: #F5B83D; width: {{c.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Fastest-growing cities</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{growth}}" as="g" hint-placeholder-count="5">
+<li style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding-bottom: 12px; border-bottom: 1px solid #332F40"><span>{{g.city}}</span><span style="font-weight: 600; color: #9BE5BC">{{g.up}}</span></li>
+</sc-for>
+</ol>
+</div>
+</section>
+<section style="padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Most-wanted upcoming films</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 13px"><th style="padding: 8px 8px 8px 0; font-weight: 500">#</th><th style="padding: 8px; font-weight: 500">Film</th><th style="padding: 8px; font-weight: 500">Language</th><th style="padding: 8px; font-weight: 500">Verified fans</th><th style="padding: 8px; font-weight: 500">Countries</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Strongest city</th></tr></thead>
+<tbody>
+<sc-for list="{{films}}" as="f" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #332F40"><td style="padding: 14px 8px 14px 0; color: #B3ADC0">{{f.rank}}</td><td style="padding: 14px 8px; font-weight: 600"><a href="Film.dc.html" style="color: #F4EFE6">{{f.title}}</a></td><td style="padding: 14px 8px">{{f.lang}}</td><td style="padding: 14px 8px; font-weight: 600">{{f.fans}}</td><td style="padding: 14px 8px">{{f.countries}}</td><td style="padding: 14px 0 14px 8px">{{f.city}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section style="padding: 28px 32px; border-radius: 18px; background: #F5B83D; color: #1A1408; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">For journalists and researchers</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.550">Free to quote with credit: "FirstShow Diaspora Demand Index, November 2026." Counts include only phone-verified fans, and no personal data is ever published.</p>
+</div>
+<a href="Help.dc.html" style="min-height: 48px; padding: 0 24px; border-radius: 24px; background: #1A1408; color: #F5B83D; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center">Ask for the full data</a>
+</section>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+const c = [['United Kingdom', 2180, 'Birmingham, Leicester, London'], ['United Arab Emirates', 520, 'Dubai, Sharjah'], ['Canada', 340, 'Toronto, Mississauga'], ['United States', 250, 'Houston, New Jersey'], ['Australia', 82, 'Sydney, Melbourne'], ['Germany', 40, 'Frankfurt']];
+const max = c[0][1];
+return {
+countries: c.map(([name, n, top]) => ({ name, fans: n.toLocaleString(), top, pct: Math.max(2, Math.round(n / max * 100)) + '%' })),
+growth: [{ city: 'Dubai', up: '+71%' }, { city: 'Toronto', up: '+64%' }, { city: 'Bradford', up: '+52%' }, { city: 'Glasgow', up: '+40%' }, { city: 'Houston', up: '+33%' }],
+films: [
+{ rank: 1, title: '[FILM TITLE ONE]', lang: 'Urdu', fans: '1,284', countries: '4', city: 'Leicester' },
+{ rank: 2, title: '[FILM TITLE THREE]', lang: 'Hindi', fans: '702', countries: '5', city: 'Dubai' },
+{ rank: 3, title: '[FILM TITLE TWO]', lang: 'Punjabi', fans: '541', countries: '3', city: 'Birmingham' },
+{ rank: 4, title: '[FILM TITLE FIVE]', lang: 'Hindi', fans: '388', countries: '4', city: 'Toronto' },
+{ rank: 5, title: '[FILM TITLE SIX]', lang: 'Urdu', fans: '207', countries: '2', city: 'Bradford' }
+]
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Report downloaded as a PDF') };
+}
+}
+</script>
+</body>
+</html>

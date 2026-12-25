@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creator codes and referrals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1150px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for creators</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Creator.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">My campaigns</a>
+<a href="CreatorSales.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Screenings</a>
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Find films</a>
+<a href="CreatorReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; background: #2A2314; color: #F5B83D; font-weight: 600">Codes and referrals</a>
+<a href="CreatorPayouts.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Payouts</a>
+</nav>
+<div style="font-size: 14px; color: #B3ADC0">@[creator_handle]</div>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Codes and referrals · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Give your fans a discount, earn on every ticket</h1>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="font-size: 13px; color: #B3ADC0">{{s.label}}</div>
+<div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">{{s.value}}</div>
+<div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">{{s.note}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 520px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Your fan code</h2><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Fans type it at pledge or open your link. Every ticket bought with it counts as yours.</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="padding: 10px 18px; border-radius: 12px; border: 2px dashed #F5B83D; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 2px">AYESHA</div>
+<button onClick="{{copyCode}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Copy code</button>
+<button onClick="{{copyLink}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F5B83D; background: transparent; color: #F5B83D; font: 600 14px Inter, sans-serif">Copy firstshow.live/@ayesha</button>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600">How much of your earnings goes to fans as a discount?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{splits}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 14px Inter, sans-serif">{{o.label}}</button></sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="padding: 14px; border-radius: 12px; background: #14121A"><div style="font-size: 12px; color: #B3ADC0">Each fan saves</div><div style="margin-top: 4px; font-weight: 600; font-size: 16px">{{fanGets}}</div></div>
+<div style="padding: 14px; border-radius: 12px; background: #14121A"><div style="font-size: 12px; color: #B3ADC0">You earn per ticket</div><div style="margin-top: 4px; font-weight: 600; font-size: 16px">{{youKeep}}</div></div>
+</div>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">{{splitNote}} You can change this any time; it applies to new pledges only.</div>
+</section>
+<section style="flex: 1 1 520px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Invite other creators</h2><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">You earn [CREATOR BONUS] once a creator you invite sells 50 verified tickets. They get [WELCOME BONUS] extra on their first campaign.</div></div>
+<div style="display: flex; gap: 8px">
+<input id="crlink" aria-label="Creator invite link" type="text" readonly value="firstshow.live/creators/join/ayesha" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif">
+<button onClick="{{copyInvite}}" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #F5B83D; color: #1A1408; font: 600 14px Inter, sans-serif">Copy invite</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 460px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Creator</th><th style="padding: 8px; font-weight: 500; width: 40%">Verified tickets toward 50</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Your bonus</th></tr></thead>
+<tbody>
+<sc-for list="{{invited}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{r.handle}}</span><span style="display: block; font-size: 12px; color: #B3ADC0">{{r.joined}}</span></td>
+<td style="padding: 12px 8px"><div style="font-size: 13px; margin-bottom: 6px">{{r.count}}</div><div style="height: 8px; border-radius: 4px; background: #332F40"><div style="height: 8px; border-radius: 4px; background: #F5B83D; width: {{r.pct}}"></div></div></td>
+<td style="padding: 12px 0 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-wrap: wrap; gap: 20px 40px">
+<div style="flex: 1 1 300px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Label every post</h2><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #B3ADC0">You earn from tickets, so posts with your code are ads. Start the caption with “Ad” or #ad, as UK advertising rules expect.</p></div>
+<div style="flex: 1 1 300px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">What doesn’t count</h2><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #B3ADC0">Your own tickets, flagged pledges and cancelled seats. Bonuses are counted after door check-in and paid with your normal <a href="CreatorPayouts.dc.html">payouts</a>.</p></div>
+</section>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', split: 'half' }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const sp = this.state.split;
+const opts = {
+none: { label: 'None', fanGets: 'Normal price', youKeep: 'All of [PER TICKET]', note: 'Best when fans already love you and would come anyway.' },
+half: { label: 'Half', fanGets: 'Half of [PER TICKET] off', youKeep: 'Half of [PER TICKET]', note: 'Most creators pick this: fans feel the code is worth using.' },
+all: { label: 'All of it', fanGets: '[PER TICKET] off', youKeep: 'Nothing per ticket, bonuses still apply', note: 'Good for growing your audience on your first films.' }
+};
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const paid = { bg: '#173326', fg: '#9BE5BC' }, wait = { bg: '#2A2314', fg: '#F5B83D' }, idle = { bg: '#2B2738', fg: '#D5CFE0' };
+const inv = [['@[creator_two]', 'Joined 2 Oct', 50, 'Bonus paid 6 Nov', paid], ['@[creator_three]', 'Joined 19 Oct', 31, 'Waiting', wait], ['@[creator_four]', 'Joined 9 Nov', 4, 'Waiting', wait], ['@[creator_five]', 'Invite sent 15 Nov', 0, 'Not joined yet', idle]];
+return {
+stats: [
+{ label: 'Tickets with your code', value: '116', note: 'Across 2 films' },
+{ label: 'Fans who used it', value: '74', note: '41 were new to FirstShow' },
+{ label: 'Earned this month', value: '[AMOUNT]', note: 'Tickets plus bonuses' },
+{ label: 'Creators you invited', value: '4', note: '1 bonus paid' }
+],
+splits: Object.entries(opts).map(([k, o]) => ({ label: o.label, sel: sp === k ? 'true' : 'false', ...(sp === k ? on : off), pick: () => this.setState({ split: k }) })),
+fanGets: opts[sp].fanGets, youKeep: opts[sp].youKeep, splitNote: opts[sp].note,
+invited: inv.map(([handle, joined, n, status, st]) => ({ handle, joined, count: n + ' of 50', pct: Math.min(n / 50 * 100, 100) + '%', status, ...st })),
+copyCode: () => this.flash('Code AYESHA copied'), copyLink: () => this.flash('Your fan link copied'), copyInvite: () => this.flash('Creator invite link copied'),
+toast: this.state.toast, toastOn: !!this.state.toast
+};
+}
+}
+</script>
+</body>
+</html>

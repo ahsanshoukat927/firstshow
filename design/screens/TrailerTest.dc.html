@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trailer and poster tests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for distributors</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Demand.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Demand</a>
+<a href="Forecast.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Forecast</a>
+<a href="Campaign.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="Screening.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Screenings</a>
+<a href="CreatorRank.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Creators</a>
+<a href="TrailerTest.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Tests</a>
+<a href="Billing.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Billing</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<a href="SettingsDistributor.dc.html" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">[DISTRIBUTOR NAME] · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Tests · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Which trailer makes more fans pre-save?</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">[FILM TITLE ONE] · each version shown to a random half of verified fans · finished 16 Nov</div>
+</div>
+<button style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #F5B83D; color: #1A1408; font: 600 14px Inter, sans-serif" onClick="{{act0}}">Start a new test</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="2">
+<section style="padding: 20px; border-radius: 16px; background: #1F1C28; border: {{v.frame}}; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">{{v.name}}</h2>
+<sc-if value="{{v.win}}" hint-placeholder-val="{{false}}"><span style="padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; background: #F5B83D; color: #1A1408">Better</span></sc-if>
+</div>
+<div style="height: 180px; border-radius: 10px; background: #2B2738; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B3ADC0">{{v.desc}}</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{v.metrics}}" as="m" hint-placeholder-count="3">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span style="color: #B3ADC0">{{m.label}}</span><span style="font-weight: 600">{{m.value}}</span></div>
+<div style="height: 8px; border-radius: 4px; background: #332F40; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: {{m.color}}; width: {{m.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #B3ADC0">Shown to {{v.n}} verified fans</div>
+</section>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0; padding: 20px; border-radius: 14px; background: #2A2314; border: 1px solid #F5B83D">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">What this means</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.600">Trailer A led to 7 more pre-saves for every 100 fans who watched. With 400 fans per version, a gap this size is unlikely to be chance. Use trailer A in your posts and on the film page.</p>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.550; color: #D9CFB8">A test shows which version fans responded to more. It can't promise ticket sales, and results from FirstShow fans may differ from the wider audience.</p>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Past tests</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="padding-bottom: 10px; border-bottom: 1px solid #332F40"><span style="display: block; font-weight: 600">Poster: family image vs action image</span><span style="display: block; margin-top: 2px; color: #B3ADC0">[FILM TITLE TWO] · family image better</span></li>
+<li style="padding-bottom: 10px; border-bottom: 1px solid #332F40"><span style="display: block; font-weight: 600">Tagline: two versions</span><span style="display: block; margin-top: 2px; color: #B3ADC0">[FILM TITLE SEVEN] · no clear winner</span></li>
+</ul>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">You can test trailers, posters and taglines. Fans never see unreleased material without your approval.</div>
+</aside>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+const m = (label, v, pct, win) => ({ label, value: v, pct, color: win ? '#F5B83D' : '#8A8299' });
+return { versions: [
+{ name: 'Trailer A', desc: 'Opens on the family story · 2 min 10 s', win: true, frame: '2px solid #F5B83D', n: 400,
+metrics: [m('Pre-saved after watching', '31%', '31%', true), m('Watched to the end', '68%', '68%', true), m('Pledged within a week', '18%', '18%', true)] },
+{ name: 'Trailer B', desc: 'Opens on the song and dance · 1 min 45 s', win: false, frame: '1px solid #332F40', n: 400,
+metrics: [m('Pre-saved after watching', '24%', '24%', false), m('Watched to the end', '74%', '74%', false), m('Pledged within a week', '12%', '12%', false)] }
+] };
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('New test started. Upload 2 to 4 trailers or posters to compare') };
+}
+}
+</script>
+</body>
+</html>

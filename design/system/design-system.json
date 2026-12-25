@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-18T07:21:27Z"
+  },
+  "title": "FirstShow",
+  "namespace": "FirstShow",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "firstshow-mark.svg",
+        "firstshow-mark-ink.svg",
+        "firstshow-app-icon.svg"
+      ],
+      "files": {
+        "firstshow-mark.svg": {
+          "name": "firstshow-mark.svg",
+          "blob": "ec3abdaf1d1302e11fa459290256067d",
+          "size": 307,
+          "type": "image/svg+xml"
+        },
+        "firstshow-mark-ink.svg": {
+          "name": "firstshow-mark-ink.svg",
+          "blob": "0bf961523a719e1183f483a514219a43",
+          "size": 328,
+          "type": "image/svg+xml"
+        },
+        "firstshow-app-icon.svg": {
+          "name": "firstshow-app-icon.svg",
+          "blob": "8cb92d420825f8d192f08915090b8ea5",
+          "size": 422,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Ahsan",
+    "at": "2026-11-18T07:21:27Z",
+    "via": "Claude chat",
+    "note": "First version, built from the FirstShow screens design canvas"
+  }
+}

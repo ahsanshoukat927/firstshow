@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 18px 32px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center; flex: 1"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<div style="font-size: 14px; color: #B3ADC0">Already have an account? <a href="Demand.dc.html">Sign in</a></div>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<section style="flex: 1 1 360px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.080">{{headline}}</h1>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.550; color: #B3ADC0">{{sub}}</p>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{points}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.500">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l4.500 4.500L19 7"/></svg>
+<div>{{p}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="flex: 1 1 440px; min-width: 0; padding: 28px; border-radius: 18px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 18px">
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 500">I am a</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="3">
+<button aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="flex: 1 1 110px; min-height: 48px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: 600 15px Inter, sans-serif">{{r.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="su1" style="font-size: 14px; font-weight: 500">Your name</label><input id="su1" type="text" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="su2" style="font-size: 14px; font-weight: 500">{{orgLabel}}</label><input id="su2" type="text" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="su3" style="font-size: 14px; font-weight: 500">{{extraLabel}}</label><input id="su3" type="text" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="su4" style="font-size: 14px; font-weight: 500">Work email</label><input id="su4" type="email" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif"><div style="font-size: 13px; color: #B3ADC0">We send a sign-in link here. No password needed.</div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<input id="su5" type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0; accent-color: #F5B83D; flex-shrink: 0">
+<label for="su5" style="font-size: 13px; line-height: 1.500; color: #B3ADC0">{{agree}} I accept the <a href="Legal.dc.html">terms</a> and <a href="Legal.dc.html">privacy notice</a>.</label>
+</div>
+<a href="{{next}}" style="min-height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">{{review}}</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { role: 'dist' }; }
+renderVals() {
+const copy = {
+dist: { label: 'Distributor', headline: 'See your audience before you release', sub: 'Set up one film and watch verified demand arrive by city.', points: ['A pre-save link and QR code for every trailer and poster', 'Pledge-backed fan screenings in the cities you approve', 'Your first film is a free pilot'], orgLabel: 'Company', extraLabel: 'Territories where you hold rights', agree: 'I confirm I can act for this company.', cta: 'Create distributor account', next: 'Campaign.dc.html', review: 'We check rights ownership before any film page goes live, usually within [REVIEW TIME].' },
+creator: { label: 'Creator', headline: 'Bring films to the people who follow you', sub: 'Start a pledge campaign with your own link and earn on every ticket.', points: ['Your own tracked link and ready-made story cards', 'Screenings presented under your name', 'Paid per ticket sold, after each screening'], orgLabel: 'Channel or page name', extraLabel: 'Main profile link', agree: 'I will label posts with my link as ads.', cta: 'Create creator account', next: 'Creator.dc.html', review: 'We review each creator profile before links go live, usually within [REVIEW TIME].' },
+cinema: { label: 'Cinema', headline: 'Fill screens with seats already pledged', sub: 'Receive screening requests that come with a pledge count attached.', points: ['Offer the dates and screens that suit you', 'Scan fans in at the door with any phone', 'Paid your share after each screening'], orgLabel: 'Cinema name and city', extraLabel: 'Number of screens', agree: 'I confirm I can book screens for this cinema.', cta: 'Create cinema account', next: 'Cinema.dc.html', review: 'We confirm each cinema by phone before sending requests.' }
+};
+const role = this.state.role, c = copy[role];
+return { ...c, roles: Object.keys(copy).map((k) => ({ label: copy[k].label, pressed: k === role ? 'true' : 'false',
+border: k === role ? '#F5B83D' : '#332F40', bg: k === role ? '#2A2314' : '#14121A', fg: k === role ? '#F5B83D' : '#F4EFE6',
+pick: () => this.setState({ role: k }) })) };
+}
+}
+</script>
+</body>
+</html>

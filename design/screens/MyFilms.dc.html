@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My films</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">My films</h1><span style="display: flex; gap: 8px"><a href="Calendar.dc.html" aria-label="Release calendar" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; border: 1px solid #332F40; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a><a href="Account.dc.html" aria-label="Your account" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; border: 1px solid #332F40; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a></span></div>
+<div style="padding: 16px; border-radius: 14px; background: #2A2314; border: 1px solid #F5B83D; display: flex; align-items: center; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</div>
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Day One Family</div>
+<div style="margin-top: 2px; font-size: 13px; line-height: 1.450; color: #D9CFB8">3 films pre-saved, 1 screening attended. Early access to fan screenings is on.</div>
+</div>
+</div>
+</div>
+<div style="flex: 1; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<sc-for list="{{films}}" as="film" hint-placeholder-count="4">
+<a href="{{film.href}}" style="display: flex; gap: 14px; padding: 12px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; text-decoration: none; color: #F4EFE6">
+<div style="width: 64px; height: 90px; border-radius: 8px; background: #2B2738; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #B3ADC0; flex-shrink: 0">Poster</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{film.title}}</div>
+<div style="font-size: 13px; color: #B3ADC0">{{film.meta}}</div>
+<div style="margin-top: auto; align-self: flex-start; padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{film.bg}}; color: {{film.fg}}">{{film.state}}</div>
+</div>
+</a>
+</sc-for>
+<div style="padding: 14px 16px; border-radius: 12px; border: 1px dashed #332F40; font-size: 13px; line-height: 1.500; color: #B3ADC0">Alerts go to WhatsApp +44 7700 900123. <a href="AlertSettings.dc.html">Change number or stop alerts</a></div>
+</div>
+<nav style="display: flex; border-top: 1px solid #332F40; background: #1F1C28">
+<a href="Main.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Discover</a>
+<a href="MyFilms.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; text-decoration: none; color: #F5B83D">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My films</a>
+<a href="Ticket.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/></svg>Tickets</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { films: [
+{ title: '[FILM TITLE ONE]', href: 'Ticket.dc.html', meta: 'Birmingham · 2 seats · Fri 18 Dec, 7:30 pm', state: 'Screening booked', bg: '#173326', fg: '#9BE5BC' },
+{ title: '[FILM TITLE FIVE]', href: 'Transfer.dc.html', meta: 'Leicester · 1 seat sent to Sara K.', state: 'Transfer pending', bg: '#2A2314', fg: '#F5B83D' },
+{ title: '[FILM TITLE SIX]', href: 'Ticket.dc.html', meta: 'Bradford · 1 of 2 seats given to Bilal R.', state: 'Transferred · you keep 1 seat', bg: '#173326', fg: '#9BE5BC' },
+{ title: '[FILM TITLE FOUR]', href: 'Missed.dc.html', meta: 'Birmingham · 96 of 150 pledged', state: 'Target missed, nothing charged', bg: '#3A1D1D', fg: '#F2A9A9' }
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Predictor leaderboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Predict.dc.html" aria-label="Back to Call it" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Leaderboard</h1>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="font-size: 13px; color: #B3ADC0">Fans vs forecast · {{period}}</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 12px; border-radius: 10px; background: #2A2314">
+<div style="font-size: 12px; color: #D9CFB8">Fans' average call</div>
+<div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F5B83D">{{fans}}</div>
+<div style="font-size: 12px; color: #D9CFB8">cities right</div>
+</div>
+<div style="padding: 12px; border-radius: 10px; background: #2B2738">
+<div style="font-size: 12px; color: #D5CFE0">FirstShow Forecast</div>
+<div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">{{ai}}</div>
+<div style="font-size: 12px; color: #D5CFE0">cities right</div>
+</div>
+</div>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #F5B83D; color: #1A1408">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">You · Fan 94</div>
+<div style="font-size: 14px; font-weight: 600">Rank {{rank}}</div>
+</div>
+<div style="margin-top: 4px; font-size: 13px">{{mine}}</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 4px 10px; border-radius: 12px; background: #1A1408; color: #F5B83D; font-size: 12px; font-weight: 600">First call</span>
+<span style="padding: 4px 10px; border-radius: 12px; background: #1A1408; color: #F5B83D; font-size: 12px; font-weight: 600">3 right in a row</span>
+<span style="padding: 4px 10px; border-radius: 12px; background: #1A1408; color: #F5B83D; font-size: 12px; font-weight: 600">Day One Family</span>
+</div>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Top predictors</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{top}}" as="p" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #1F1C28; border: 1px solid #332F40">
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #2A2314; color: #F5B83D; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{p.rank}}</div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{p.name}}</div><div style="font-size: 12px; color: #B3ADC0">{{p.city}}</div></div>
+<div style="text-align: right"><div style="font-size: 14px; font-weight: 600">{{p.acc}}</div><div style="font-size: 12px; color: #B3ADC0">{{p.calls}}</div></div>
+</li>
+</sc-for>
+</ol>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0">Top 20 each month get first access to fan screening tickets. No money or cash prizes.</div>
+</div>
+<nav style="display: flex; border-top: 1px solid #332F40; background: #1F1C28">
+<a href="Main.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Discover</a>
+<a href="MyFilms.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My films</a>
+<a href="Ticket.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: #B3ADC0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/></svg>Tickets</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'month' }; }
+renderVals() {
+const month = this.state.tab === 'month';
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const tabs = [['month', 'This month'], ['all', 'All time']].map(([k, label]) => {
+const st = this.state.tab === k ? on : off;
+return { label, pressed: this.state.tab === k ? 'true' : 'false', border: st.border, bg: st.bg, fg: st.fg, pick: () => this.setState({ tab: k }) };
+});
+return month ? {
+tabs, period: 'November releases', fans: '7 of 10', ai: '8 of 10', rank: '38 of 1,206', mine: '5 of 7 calls right this month (71%)',
+top: [
+{ rank: 1, name: 'Fan 1182', city: 'Leicester', acc: '100%', calls: '9 calls' },
+{ rank: 2, name: 'Fan 640', city: 'Bradford', acc: '90%', calls: '10 calls' },
+{ rank: 3, name: 'Fan 2051', city: 'Toronto', acc: '89%', calls: '9 calls' },
+{ rank: 4, name: 'Fan 377', city: 'Birmingham', acc: '88%', calls: '8 calls' },
+{ rank: 5, name: 'Fan 913', city: 'Dubai', acc: '86%', calls: '7 calls' }
+]
+} : {
+tabs, period: 'since launch', fans: '31 of 46', ai: '35 of 46', rank: '112 of 3,048', mine: '19 of 28 calls right since launch (68%)',
+top: [
+{ rank: 1, name: 'Fan 640', city: 'Bradford', acc: '84%', calls: '43 calls' },
+{ rank: 2, name: 'Fan 1182', city: 'Leicester', acc: '82%', calls: '38 calls' },
+{ rank: 3, name: 'Fan 88', city: 'Manchester', acc: '80%', calls: '51 calls' },
+{ rank: 4, name: 'Fan 2051', city: 'Toronto', acc: '79%', calls: '33 calls' },
+{ rank: 5, name: 'Fan 377', city: 'Birmingham', acc: '77%', calls: '40 calls' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alert settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Noto+Naskh+Arabic:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 20px; gap: 14px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Account.dc.html" aria-label="Back to account" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Alerts</h1>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500">Language</legend>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="4">
+<button lang="{{l.code}}" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}" style="flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; font-family: {{l.font}}; font-size: 15px; font-weight: 500">{{l.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="padding: 4px 14px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid {{r.line}}">
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{r.title}}</div><div style="margin-top: 2px; font-size: 12px; line-height: 1.400; color: #B3ADC0">{{r.sub}}</div></div>
+<button role="switch" aria-checked="{{r.checked}}" aria-label="{{r.title}}" onClick="{{r.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{r.track}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 24px; height: 24px; border-radius: 12px; background: {{r.dot}}"></span></span></button>
+</div>
+</sc-for>
+</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div><div style="font-size: 14px; font-weight: 600">Quiet hours</div><div style="margin-top: 2px; font-size: 12px; color: #B3ADC0">No messages 10 pm to 9 am, your time</div></div>
+<a href="#quiet" onClick="{{act0}}" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Change</a>
+</div>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0">Ticket and payment messages for screenings you pledged for always arrive, even with other alerts off.</div>
+<sc-if value="{{stopped}}" hint-placeholder-val="{{false}}">
+<div role="status" style="padding: 12px 14px; border-radius: 12px; background: #3A1D1D; color: #F2A9A9; font-size: 13px; line-height: 1.500">All film alerts are off. You can turn them back on at any time.</div>
+</sc-if>
+<button onClick="{{stopAll}}" style="margin-top: auto; min-height: 48px; border-radius: 24px; border: 1px solid #F2A9A9; background: transparent; color: #F2A9A9; font: 600 15px Inter, sans-serif">{{stopLabel}}</button>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { lang: 'en', on: { wa: true, email: false, tickets: true, progress: true, stream: true, trailer: false, newcity: false } }; }
+baseVals() {
+const s = this.state;
+const langs = [
+{ k: 'en', code: 'en', label: 'English', font: 'Inter, sans-serif' },
+{ k: 'ur', code: 'ur', label: 'اردو', font: "'Noto Naskh Arabic', serif" },
+{ k: 'hi', code: 'hi', label: 'हिन्दी', font: "'Noto Sans Devanagari', sans-serif" },
+{ k: 'pa', code: 'pa', label: 'پنجابی', font: "'Noto Naskh Arabic', serif" }
+].map((l) => { const sel = s.lang === l.k; return { ...l, pressed: sel ? 'true' : 'false', border: sel ? '#F5B83D' : '#332F40', bg: sel ? '#2A2314' : '#1F1C28', fg: sel ? '#F5B83D' : '#F4EFE6', pick: () => this.setState({ lang: l.k }) }; });
+const defs = [
+['wa', 'WhatsApp', '+44 7700 900123'],
+['email', 'Email', 'Add an email address'],
+['tickets', 'Tickets on sale near me', 'For films you pre-saved'],
+['progress', 'Pledge progress', 'At most twice a week per film'],
+['stream', 'Streaming dates', 'When a film arrives in your country'],
+['trailer', 'New trailers', 'For films you pre-saved'],
+['newcity', 'New films for my city', 'Up to once a week']
+];
+const rows = defs.map(([k, title, sub], i) => { const on = !!s.on[k]; return { title, sub, checked: on ? 'true' : 'false',
+track: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px', dot: on ? '#1A1408' : '#F4EFE6', line: i === defs.length - 1 ? 'transparent' : '#332F40',
+toggle: () => this.setState({ on: { ...s.on, [k]: !on } }) }; });
+const keys = ['tickets', 'progress', 'stream', 'trailer', 'newcity'];
+const stopped = keys.every((k) => !s.on[k]);
+return { langs, rows, stopped, stopLabel: stopped ? 'Turn alerts back on' : 'Stop all film alerts',
+stopAll: () => { const n = { ...s.on }; keys.forEach((k) => { n[k] = stopped ? (k === 'tickets' || k === 'progress' || k === 'stream') : false; }); this.setState({ on: n }); } };
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Quiet hours set: no messages 10pm to 8am') };
+}
+}
+</script>
+</body>
+</html>

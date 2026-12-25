@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legal pages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1200px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 18px 32px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center; flex: 1"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600">Upcoming films</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<nav aria-label="Legal pages" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="text-align: left; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 15px Inter, sans-serif">{{t.label}}</button>
+</sc-for>
+</nav>
+<article style="flex: 999 1 560px; min-width: 0; max-width: 760px">
+<div style="font-size: 13px; color: #B3ADC0">Last updated [DATE] · Draft layout, legal text to be written with a lawyer</div>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.100">{{title}}</h1>
+<div style="margin-top: 24px; padding: 20px; border-radius: 14px; background: #2A2314; border: 1px solid #F5B83D">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">In plain words</div>
+<ul style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.550; color: #F4EFE6">
+<sc-for list="{{summary}}" as="s" hint-placeholder-count="4">
+<li>{{s}}</li>
+</sc-for>
+</ul>
+</div>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="5">
+<section>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{sec.h}}</h2>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.650; color: #B3ADC0">{{sec.p}}</p>
+</section>
+</sc-for>
+</div>
+<div style="margin-top: 32px; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; font-size: 15px; line-height: 1.550">Questions about this page? Write to <a href="Help.dc.html">[CONTACT EMAIL]</a>.</div>
+</article>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'privacy' }; }
+renderVals() {
+const L = '[LEGAL TEXT TO BE WRITTEN]';
+const pages = {
+privacy: { label: 'Privacy notice', title: 'Privacy notice',
+summary: ['We collect your WhatsApp number, city and the films you pre-save or pledge for.', 'We message you only about films you chose, and you can stop at any time.', 'Distributors and cinemas see counts by city. They never see your number.', 'You can ask to see or delete your data.'],
+sections: [{ h: 'Who we are', p: '[COMPANY NAME AND ADDRESS] ' + L }, { h: 'What we collect and why', p: L }, { h: 'Who we share it with', p: L }, { h: 'How long we keep it', p: L }, { h: 'Your rights and how to use them', p: L }] },
+pledge: { label: 'Pledge terms and refunds', title: 'Pledge terms and refunds',
+summary: ['A pledge saves your card. It is not a charge.', 'You are charged only when a screening is booked for your city.', 'If the city misses its target, nothing is charged.', 'If a booked screening is cancelled, you are refunded in full.'],
+sections: [{ h: 'How a pledge works', p: L }, { h: 'When you are charged', p: L }, { h: 'Cancelling a pledge before the deadline', p: L }, { h: 'Cancelled or changed screenings', p: L }, { h: 'Booking fees', p: '[FEE POLICY] ' + L }] },
+partner: { label: 'Distributor and creator terms', title: 'Distributor and creator terms',
+summary: ['Distributors confirm they hold rights before a film page goes live.', 'Billing is per phone-verified fan and per fan-screening ticket.', 'Flagged pledges are never billed.', 'Creators must label posts with their link as ads.'],
+sections: [{ h: 'Rights and approvals', p: L }, { h: 'Fees and billing', p: '[PRICING] ' + L }, { h: 'Use of fan data', p: L }, { h: 'Creator payments and ad labelling', p: L }, { h: 'Ending the agreement', p: L }] }
+};
+const tab = this.state.tab, p = pages[tab];
+return { title: p.title, summary: p.summary, sections: p.sections,
+tabs: Object.keys(pages).map((k) => ({ label: pages[k].label, pressed: k === tab ? 'true' : 'false',
+border: k === tab ? '#F5B83D' : '#332F40', bg: k === tab ? '#2A2314' : 'transparent', fg: k === tab ? '#F5B83D' : '#F4EFE6',
+pick: () => this.setState({ tab: k }) })) };
+}
+}
+</script>
+</body>
+</html>

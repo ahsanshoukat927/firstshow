@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Target missed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 16px; overflow: hidden">
+<a href="MyFilms.dc.html" aria-label="Back to my films" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.150">Birmingham did not reach its target</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #B3ADC0">[FILM TITLE FOUR] closed at 96 of 150 pledges, so no screening is booked this time.</p>
+</div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #173326; color: #9BE5BC; font-size: 14px; line-height: 1.450; display: flex; gap: 10px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12l4.500 4.500L19 7"/></svg>
+<div>Nothing was charged, and your saved card has been removed.</div>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">You can still watch it</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600">Leicester reached its target</div>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">Fan screening on Fri 18 Dec, 7:30 pm at [CINEMA NAME]. Seats are still open.</div>
+<a href="Pledge.dc.html" style="min-height: 48px; border-radius: 24px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Get seats in Leicester</a>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<div style="font-size: 15px; font-weight: 600">Streaming alert</div>
+<div style="margin-top: 2px; font-size: 13px; line-height: 1.450; color: #B3ADC0">We message you when it reaches a UK streaming service.</div>
+</div>
+<button role="switch" aria-checked="{{swOn}}" onClick="{{swToggle}}" aria-label="Streaming alert" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{swBg}}; position: relative"><span style="position: absolute; top: 3px; left: {{swKnob}}; width: 24px; height: 24px; border-radius: 12px; background: #1A1408"></span></span></button>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600">Try again in Birmingham</div>
+<div style="font-size: 13px; line-height: 1.500; color: #B3ADC0">Your pledge still counts in the demand we show the distributor. If they reopen the city, you are first to know.</div>
+<button style="min-height: 48px; border-radius: 24px; border: 1px solid #F4EFE6; background: transparent; color: #F4EFE6; font: 600 15px Inter, sans-serif" onClick="{{act0}}">Tell me if it reopens</button>
+</div>
+<a href="Main.dc.html" style="margin-top: auto; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">Browse other upcoming films</a>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', sw: true }; }
+baseVals() { const on = this.state.sw; return { swOn: on ? 'true' : 'false', swBg: on ? '#F5B83D' : '#332F40', swKnob: on ? '25px' : '3px', swToggle: () => this.setState({ sw: !on }) }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Done. We’ll message you if pledges reopen in Birmingham') };
+}
+}
+</script>
+</body>
+</html>

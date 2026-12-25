@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FirstShow for distributors</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1400px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 18px 32px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">Upcoming films</a>
+<a href="Record.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">Hit Score</a>
+<a href="Business.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F5B83D; font-size: 15px; font-weight: 600; text-decoration: none">For distributors</a>
+<a href="Creator.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; color: #F4EFE6; font-size: 15px; text-decoration: none">For creators</a>
+</nav>
+<a href="Demand.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #F4EFE6; color: #F4EFE6; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Distributor sign in</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-direction: column; gap: 64px">
+<section style="padding-top: 48px; max-width: 860px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 54px; line-height: 1.050; letter-spacing: -1px">Know where your audience is <span style="color: #F5B83D">before you book a single screen.</span></h1>
+<p style="margin: 20px 0 0; max-width: 640px; font-size: 18px; line-height: 1.550; color: #B3ADC0">FirstShow shows you verified fans in each city who have pre-saved your film or pledged for seats, and lets you reach them the day tickets open.</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Signup.dc.html" style="min-height: 52px; padding: 0 28px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center">Run a free pilot on one film</a>
+<a href="Demand.dc.html" style="min-height: 52px; padding: 0 24px; border-radius: 26px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center">See a sample dashboard</a>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="4">
+<div style="padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">{{b.title}}</div>
+<div style="margin-top: 8px; font-size: 15px; line-height: 1.550; color: #B3ADC0">{{b.body}}</div>
+</div>
+</sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px">Who it is for</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="3">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; color: #F5B83D">{{r.who}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.200">{{r.line}}</div>
+<div style="font-size: 15px; line-height: 1.550; color: #B3ADC0">{{r.body}}</div>
+<a href="{{r.href}}" style="margin-top: auto; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600">{{r.cta}}</a>
+</div>
+</sc-for>
+</div>
+</section>
+<section id="pilot" style="padding: 32px; border-radius: 18px; background: #1F1C28; border: 1px solid #F5B83D; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.150">Run one film with us, free</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.550; color: #B3ADC0">We set up the pre-save link and city pledges. You see how many pledges turn into tickets for your own release. After the pilot, pricing is [PRICE] per verified fan plus [FEE] per fan-screening ticket.</p>
+</div>
+<form style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="bname" style="font-size: 14px; font-weight: 500">Your name</label>
+<input id="bname" type="text" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="bco" style="font-size: 14px; font-weight: 500">Company and upcoming film</label>
+<input id="bco" type="text" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="bmail" style="font-size: 14px; font-weight: 500">Work email</label>
+<input id="bmail" type="email" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 16px Inter, sans-serif">
+</div>
+<a href="Campaign.dc.html" style="min-height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Request a pilot</a>
+</form>
+</section>
+</main>
+<footer style="border-top: 1px solid #332F40">
+<div style="max-width: 1216px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; font-size: 14px; color: #B3ADC0">
+<div style="flex: 1 1 200px">FirstShow · firstshow.live</div>
+<a href="Legal.dc.html" style="min-height: 44px; display: flex; align-items: center">Privacy notice</a>
+<a href="Legal.dc.html" style="min-height: 44px; display: flex; align-items: center">Distributor terms</a>
+<a href="Help.dc.html" style="min-height: 44px; display: flex; align-items: center">Contact</a>
+</div>
+</footer>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+return {
+benefits: [
+{ title: 'Demand by city', body: 'Phone-verified pre-saves and pledges on one table, so you choose cities on evidence.' },
+{ title: 'Screenings without the risk', body: 'A fan screening is booked only when a city reaches its pledge target, with every pledger’s card saved and ready to charge.' },
+{ title: 'A direct line to fans', body: 'Message everyone who pre-saved in a city on WhatsApp the day tickets open.' },
+{ title: 'A forecast for every city', body: 'FirstShow Forecast predicts tickets per city with a range, shows how much is already backed by saved cards, and explains why.' },
+{ title: 'Marketing you can measure', body: 'See how many verified fans each poster, trailer link or creator brought in.' }
+],
+roles: [
+{ who: 'Distributors', line: 'Release where the audience already is', body: 'One link and QR code for every trailer and poster. Demand arrives sorted by city.', cta: 'Create a campaign', href: 'Campaign.dc.html' },
+{ who: 'Cinemas', line: 'Screenings with the seats already pledged', body: 'Accept a request with a pledge count attached, and scan fans in at the door.', cta: 'Sign up your cinema', href: 'Signup.dc.html' },
+{ who: 'Creators', line: 'Bring a film to your audience', body: 'Start a pledge campaign with your own link and earn on every ticket sold through it.', cta: 'See the creator dashboard', href: 'Creator.dc.html' }
+]
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t };
+}
+}
+</script>
+</body>
+</html>

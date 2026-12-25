@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin flagged pledges</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Cinemas</a>
+</nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Flagged pledges · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">{{left}} pledges to review</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Flagged pledges are left out of city totals until you decide. Distributors are never billed for them.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{flags}}" as="f" hint-placeholder-count="5">
+<div style="padding: 18px 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center">
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-weight: 600; font-size: 15px">{{f.who}}</div>
+<div style="margin-top: 2px; font-size: 13px; color: #B3ADC0">{{f.where}}</div>
+</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<div style="font-size: 12px; color: #B3ADC0">Why it was flagged</div>
+<div style="margin-top: 2px; font-size: 14px; line-height: 1.450">{{f.reason}}</div>
+</div>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{f.keep}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #6FD39A; background: transparent; color: #9BE5BC; font: 600 14px Inter, sans-serif">Keep pledge</button>
+<button onClick="{{f.remove}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F2A9A9; background: transparent; color: #F2A9A9; font: 600 14px Inter, sans-serif">Remove pledge</button>
+</div>
+</sc-if>
+<sc-if value="{{f.done}}" hint-placeholder-val="{{false}}">
+<span style="padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; background: #2B2738; color: #D5CFE0">{{f.result}}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { done: {} }; }
+renderVals() {
+const rows = [
+{ who: 'Fan 512 and 3 others', where: '[FILM TITLE ONE] · Bradford · 4 pledges', reason: 'Four pledges from one device within two minutes, each with a different number.' },
+{ who: 'Fan 498', where: '[FILM TITLE ONE] · Leicester · 6 seats', reason: 'Card issued in a different country from the phone number and city.' },
+{ who: 'Fan 530', where: '[FILM TITLE ONE] · Leicester · 2 seats', reason: 'Number belongs to a virtual phone service often used for bulk sign-ups.' },
+{ who: 'Fan 541', where: '[FILM TITLE ONE] · Birmingham · 6 seats', reason: 'Second pledge of the maximum 6 seats from the same card.' },
+{ who: 'Fan 377', where: '[FILM TITLE TWO] · Birmingham · 2 seats', reason: 'Card was declined twice, then saved with a new card.' }
+];
+const done = this.state.done;
+const set = (i, v) => () => this.setState({ done: { ...done, [i]: v } });
+return {
+left: rows.filter((r, i) => !done[i]).length,
+flags: rows.map((r, i) => ({ ...r, open: !done[i], done: !!done[i], result: done[i] === 'keep' ? 'Kept, counted in total' : 'Removed, card not charged', keep: set(i, 'keep'), remove: set(i, 'remove') }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Forms" height=110 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>body{margin:0}</style></head>
+<body class="fs-root">
+<div style="padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div class="fs-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:340px"><div><div style="font-weight:600">Streaming alert</div><div style="font-size:13px;color:var(--text-muted)">We message you when it reaches a UK service.</div></div><button class="fs-switch" role="switch" aria-checked="true" aria-label="Streaming alert" data-toggle="aria-checked"><span><span></span></span></button></div>
+<div class="fs-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:340px"><div><div style="font-weight:600">Use booking credit</div><div style="font-size:13px;color:var(--text-muted)">Pays the booking fee</div></div><button class="fs-switch" role="switch" aria-checked="false" aria-label="Use booking credit" data-toggle="aria-checked"><span><span></span></span></button></div>
+</div>
+<script>
+document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute(b.dataset.toggle)==='true';b.setAttribute(b.dataset.toggle,a?'false':'true');});});
+</script>
+</body></html>

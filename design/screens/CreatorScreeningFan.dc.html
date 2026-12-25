@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Opening night with Ayesha</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 14px">
+<sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="28" height="21" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></div>
+<span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #2B2738; color: #D5CFE0">Ad · sold by @ayesha</span>
+</div>
+<div style="height: 150px; border-radius: 14px; background: #2B2738; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-size: 12px; color: #B3ADC0">Trailer</div>
+<div>
+<div style="font-size: 13px; font-weight: 600; color: #F5B83D">@ayesha presents</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.150">[FILM TITLE ONE]: opening night with Ayesha</h1>
+<div style="margin-top: 6px; font-size: 14px; color: #B3ADC0">Fri 18 Dec, 8:30 pm · [CINEMA NAME], Leicester · Screen 4</div>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; opacity: {{t.op}}"><span><span style="display: block; font-size: 15px; font-weight: 600; text-decoration: {{t.strike}}">{{t.name}} · {{t.price}}</span><span style="display: block; font-size: 12px; color: #B3ADC0">{{t.note}}</span></span><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{t.bg}}; color: {{t.fg}}">{{t.state}}</span></div>
+</sc-for>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; justify-content: space-between; align-items: center">
+<div><div style="font-size: 15px; font-weight: 600">Tickets</div><div style="font-size: 13px; color: #B3ADC0">£15.00 each, up to 6</div></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<button aria-label="Fewer tickets" onClick="{{minus}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{minB}}; background: #14121A; color: {{minB}}; font: 500 20px Inter, sans-serif">−</button>
+<output aria-live="polite" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; min-width: 16px; text-align: center">{{qty}}</output>
+<button aria-label="More tickets" onClick="{{plus}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{plusB}}; background: #14121A; color: {{plusB}}; font: 500 20px Inter, sans-serif">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="promo" style="font-size: 14px; font-weight: 600">Promo code</label>
+<div style="display: flex; gap: 8px"><input id="promo" type="text" autocomplete="off" value="{{code}}" onInput="{{setCode}}" aria-invalid="{{codeBad}}" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid {{codeBorder}}; background: #1F1C28; color: #F4EFE6; font: 600 16px Inter, sans-serif; text-transform: uppercase"><button onClick="{{apply}}" style="min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid #F5B83D; background: transparent; color: #F5B83D; font: 600 14px Inter, sans-serif">Apply</button></div>
+<div style="font-size: 13px; color: {{codeMsgColor}}">{{codeMsg}}</div>
+</div>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><dl style="margin: 0; display: flex; flex-direction: column; font-size: 14px"><sc-for list="{{total}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid {{r.line}}; font-weight: {{r.weight}}"><dt style="color: {{r.kc}}">{{r.k}}</dt><dd style="margin: 0; text-align: right; color: {{r.vc}}">{{r.v}}</dd></div></sc-for></dl></div>
+<button onClick="{{buy}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #F5B83D; color: #1A1408; font: 600 16px Inter, sans-serif">{{buyLabel}}</button>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0; text-align: center">You get your ticket straight away. If the screening is cancelled, you’re refunded in full automatically. Sold by @ayesha through FirstShow.</div>
+</div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 12px 14px; border-radius: 12px; background: #173326; color: #9BE5BC; font-size: 15px; font-weight: 600">You’re in. See you on opening night.</div>
+<div style="border-radius: 16px; background: #F4EFE6; color: #1A1408">
+<div style="padding: 16px 18px"><div style="font-size: 12px; font-weight: 600; color: #5C5340">@ayesha presents</div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">[FILM TITLE ONE]</div><div style="margin-top: 4px; font-size: 14px">Fri 18 Dec · 8:30 pm · Screen 4 · {{qtyText}}</div></div>
+<div style="border-top: 2px dashed #B8AE98; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px"><svg role="img" aria-label="Entry QR code placeholder" width="140" height="140" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#F4EFE6"/><path fill="#1A1408" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM9 1h1v2H9zM11 2h2v1h-2zM9 4h3v1H9zM8 8h2v2H8zM11 8h3v1h-3zM15 9h2v2h-2zM18 8h2v1h-2zM9 11h1v3H9zM12 12h2v2h-2zM16 13h3v1h-3zM8 16h2v1H8zM11 15h1v3h-1zM13 17h3v2h-3zM17 16h1v1h-1zM19 18h2v3h-2zM9 19h2v2H9z"/><path fill="#F4EFE6" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#1A1408" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"/></svg><div style="font-size: 13px; color: #5C5340">Show this at the door</div></div>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="Calendar.dc.html" style="flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Add to calendar</a>
+<a href="SharePreview.dc.html" style="flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Bring a friend</a>
+</div>
+<a href="MyFilms.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">See it in My films</a>
+</div>
+</sc-if>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', qty: 2, code: 'AYESHA10', applied: 'AYESHA10', done: false }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state;
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const gbp = (x) => '£' + (Math.round(x * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const row = (k, v, o) => ({ k, v, line: (o && o.first) ? 'transparent' : '#332F40', weight: (o && o.bold) ? '600' : '400', kc: (o && o.bold) ? '#F4EFE6' : '#B3ADC0', vc: (o && o.vc) || '#F4EFE6' });
+const PRICE = 15, FEE = 1, CODES = { AYESHA10: 0.10 };
+const disc = CODES[s.applied] ? PRICE * s.qty * CODES[s.applied] : 0;
+const total = PRICE * s.qty + FEE * s.qty - disc;
+const bad = s.applied && !CODES[s.applied];
+return {
+isBuy: !s.done, isDone: s.done,
+tiers: [
+{ name: 'Early bird', price: '£10.00', note: 'First 30 seats', state: 'Sold out', bg: '#2B2738', fg: '#D5CFE0', op: '0.6', strike: 'line-through' },
+{ name: 'Standard', price: '£15.00', note: '14 of 70 left · codes apply', state: 'On sale', bg: '#173326', fg: '#9BE5BC', op: '1', strike: 'none' },
+{ name: 'Last week', price: '£17.00', note: 'From Fri 11 Dec', state: 'Later', bg: '#2B2738', fg: '#D5CFE0', op: '1', strike: 'none' }
+],
+qty: String(s.qty), qtyText: s.qty + (s.qty === 1 ? ' ticket' : ' tickets'),
+minus: () => { if (s.qty > 1) this.setState({ qty: s.qty - 1 }); }, plus: () => { if (s.qty < 6) this.setState({ qty: s.qty + 1 }); else this.flash('Up to 6 tickets per order'); },
+minB: s.qty > 1 ? '#F5B83D' : '#6E6880', plusB: s.qty < 6 ? '#F5B83D' : '#6E6880',
+code: s.code, setCode: (e) => this.setState({ code: e.target.value }),
+apply: () => { const c = (s.code || '').trim().toUpperCase(); this.setState({ applied: c }); this.flash(CODES[c] ? 'Code applied: 10% off' : 'That code doesn’t work for this screening'); },
+codeBad: bad ? 'true' : 'false', codeBorder: bad ? '#F2A9A9' : '#332F40',
+codeMsg: bad ? 'That code doesn’t work for this screening.' : (disc ? 'AYESHA10 applied: 10% off tickets.' : 'Have a code from @ayesha? Add it here.'),
+codeMsgColor: bad ? '#F2A9A9' : (disc ? '#9BE5BC' : '#B3ADC0'),
+total: [row(s.qty + ' × Standard ticket', gbp(PRICE * s.qty), { first: true }), row('Booking fee', gbp(FEE * s.qty))].concat(disc ? [row('Code ' + s.applied, '−' + gbp(disc), { vc: '#9BE5BC' })] : []).concat([row('You pay now', gbp(total), { bold: true })]),
+buyLabel: 'Pay ' + gbp(total) + ' and get tickets',
+buy: () => { this.setState({ done: true }); this.flash('Payment done. Your tickets are ready'); },
+toast: s.toast, toastOn: !!s.toast
+};
+}
+}
+</script>
+</body>
+</html>

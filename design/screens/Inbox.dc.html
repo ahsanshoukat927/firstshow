@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">{{forWho}}</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">{{n.label}}</a>
+</sc-for>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 22px; background: #2A2314; display: flex; align-items: center; justify-content: center; color: #F5B83D"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg></a>
+<a href="{{settingsHref}}" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">{{who}} · Settings</a>
+</header>
+<main style="max-width: 960px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Notifications · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">{{unread}} new</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="2">
+<button aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 14px Inter, sans-serif">{{f.label}}</button>
+</sc-for>
+<button onClick="{{readAll}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: transparent; color: #F4EFE6; font: 500 14px Inter, sans-serif">Mark all as read</button>
+</div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<li style="padding: 16px 18px; border-radius: 14px; background: {{it.bg}}; border: 1px solid {{it.border}}; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">
+<span style="width: 10px; height: 10px; border-radius: 5px; background: {{it.dot}}; flex-shrink: 0" aria-hidden="true"></span>
+<span style="flex: 1 1 360px; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{it.title}}</span><span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.450; color: #B3ADC0">{{it.body}}</span></span>
+<span style="font-size: 12px; color: #B3ADC0; white-space: nowrap">{{it.when}}</span>
+<a href="{{it.href}}" onClick="{{it.read}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{it.btnBorder}}; background: {{it.btnBg}}; color: {{it.btnFg}}; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; white-space: nowrap">{{it.action}}</a>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="padding: 32px; border-radius: 14px; border: 1px dashed #4A4458; text-align: center; font-size: 15px; color: #B3ADC0">Nothing needs your action right now.</div>
+</sc-if>
+<div style="font-size: 13px; color: #B3ADC0">The same alerts arrive by email. <a href="#email-settings" onClick="{{act0}}">Choose which ones</a></div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["Distributor","Cinema"],"default":"Distributor"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { filter: 'all', read: {} }; }
+baseVals() {
+const cinema = (this.props.role ?? 'Distributor') === 'Cinema';
+const s = this.state;
+const dist = [
+{ id: 'd1', act: true, title: 'Leicester reached 150 for [FILM TITLE ONE]', body: 'Ask cinemas for a screening while demand is high.', when: '12 min ago', action: 'Book screening', href: 'Book.dc.html' },
+{ id: 'd2', act: true, title: '[CINEMA A] sent an offer', body: 'Fri 18 Dec, 7:30 pm, 320 seats. Approve it to charge fans.', when: '1 hour ago', action: 'Review offer', href: 'Screening.dc.html' },
+{ id: 'd3', act: true, title: 'Glasgow is unlikely to reach its target', body: '12% chance at today’s pace. This is private to you.', when: 'Today, 9:00 am', action: 'See forecast', href: 'Forecast.dc.html' },
+{ id: 'd4', act: false, title: 'Trailer test finished', body: 'Trailer A led to more pre-saves than trailer B.', when: 'Yesterday', action: 'See results', href: 'TrailerTest.dc.html' },
+{ id: 'd5', act: false, title: '[CREATOR ONE] joined your Birmingham campaign', body: 'Their link has brought 14 pledges so far.', when: 'Yesterday', action: 'View creators', href: 'CreatorRank.dc.html' },
+{ id: 'd6', act: false, title: 'October invoice paid', body: 'Thank you. Receipt is ready to download.', when: '3 Nov', action: 'Open billing', href: 'Billing.dc.html' }
+];
+const cin = [
+{ id: 'c1', act: true, title: 'New request: [FILM TITLE TWO]', body: '97 fans pledged 164 seats in Leicester for 9 to 11 Jan.', when: '20 min ago', action: 'Offer a time', href: 'Cinema.dc.html' },
+{ id: 'c2', act: true, title: 'Guest list ready for Fri 18 Dec', body: '271 tickets for [FILM TITLE ONE], Screen 4.', when: '2 hours ago', action: 'Open check-in', href: 'CheckIn.dc.html' },
+{ id: 'c3', act: false, title: 'Offer approved', body: '[FILM TITLE ONE] is confirmed for Fri 18 Dec, 7:30 pm.', when: 'Yesterday', action: 'View booking', href: 'CinemaBooked.dc.html' },
+{ id: 'c4', act: false, title: 'Payout sent', body: '[AMOUNT] for [FILM TITLE SEVEN] to your account ending 2210.', when: '6 Nov', action: 'See payouts', href: 'CinemaBooked.dc.html' }
+];
+const list = cinema ? cin : dist;
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const filters = [['all', 'All'], ['act', 'Needs action']].map(([k, label]) => { const st = s.filter === k ? on : off; return { label, pressed: s.filter === k ? 'true' : 'false', border: st.border, bg: st.bg, fg: st.fg, pick: () => this.setState({ filter: k }) }; });
+const isNew = (it) => !s.read[it.id] && (it.act || it.id === 'd4' || it.id === 'c3');
+const items = list.filter((it) => s.filter === 'all' || (it.act && !s.read[it.id])).map((it) => {
+const n = isNew(it);
+return { ...it, bg: n ? '#1F1C28' : '#17151D', border: n ? '#4A4458' : '#262330', dot: n ? '#F5B83D' : 'transparent',
+btnBorder: it.act ? '#F5B83D' : '#332F40', btnBg: it.act ? '#F5B83D' : 'transparent', btnFg: it.act ? '#1A1408' : '#F4EFE6',
+read: () => this.setState({ read: { ...s.read, [it.id]: true } }) };
+});
+const all = {}; list.forEach((it) => { all[it.id] = true; });
+const navD = [['Demand', 'Demand.dc.html'], ['Forecast', 'Forecast.dc.html'], ['Campaigns', 'Campaign.dc.html'], ['Screenings', 'Screening.dc.html'], ['Creators', 'CreatorRank.dc.html'], ['Tests', 'TrailerTest.dc.html'], ['Billing', 'Billing.dc.html']];
+const navC = [['Requests', 'Cinema.dc.html'], ['Private hire', 'CinemaHire.dc.html'], ['Screening rules', 'CinemaRules.dc.html'], ['Booked screenings', 'CinemaBooked.dc.html'], ['Payouts', 'CinemaBooked.dc.html']];
+return {
+forWho: cinema ? 'for cinemas' : 'for distributors', who: cinema ? '[CINEMA NAME], Leicester' : '[DISTRIBUTOR NAME]', settingsHref: cinema ? 'SettingsCinema.dc.html' : 'SettingsDistributor.dc.html',
+nav: (cinema ? navC : navD).map(([label, href]) => ({ label, href })),
+filters, items, empty: items.length === 0, unread: list.filter(isNew).length,
+readAll: () => this.setState({ read: all })
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Email settings opened') };
+}
+}
+</script>
+</body>
+</html>

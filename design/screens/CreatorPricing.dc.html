@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Prices and promotion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1350px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for creators</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Creator.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">My campaigns</a>
+<a href="CreatorSales.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; background: #2A2314; color: #F5B83D; font-weight: 600">Screenings</a>
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Find films</a>
+<a href="CreatorReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Codes and referrals</a>
+<a href="CreatorPayouts.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Payouts</a>
+</nav>
+<div style="font-size: 14px; color: #B3ADC0">@[creator_handle]</div>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div style="font-size: 13px; color: #B3ADC0"><a href="CreatorSales.dc.html">Screenings</a> · step 2 of 2 · example figures</div><h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Prices, codes and promotion</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">[FILM TITLE ONE] · Fri 18 Dec, 8:30 pm · [CINEMA NAME], Screen 4 · 120 seats · hire £780.00</div></div>
+<a href="CreatorScreeningFan.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F5B83D; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Preview fan page</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Price tiers</h2>
+<div style="margin-top: 4px; margin-bottom: 14px; font-size: 13px; color: #B3ADC0">Tiers sell in order. Each moves to the next when its seats run out or its end date passes. Fans see the full price, fees included.</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="t1" style="font-size: 14px; font-weight: 500">Early bird price</label><div style="display: flex; align-items: center; gap: 8px"><input id="t1" type="number" inputmode="decimal" value="{{eb}}" onInput="{{set_eb}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 44px">£</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="t2" style="font-size: 14px; font-weight: 500">Early bird seats</label><div style="display: flex; align-items: center; gap: 8px"><input id="t2" type="number" inputmode="decimal" value="{{ebSeats}}" onInput="{{set_ebSeats}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 44px">seats</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">Ends Fri 4 Dec if not sold out</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="t3" style="font-size: 14px; font-weight: 500">Standard price</label><div style="display: flex; align-items: center; gap: 8px"><input id="t3" type="number" inputmode="decimal" value="{{std}}" onInput="{{set_std}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 44px">£</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="t4" style="font-size: 14px; font-weight: 500">Last week price</label><div style="display: flex; align-items: center; gap: 8px"><input id="t4" type="number" inputmode="decimal" value="{{last}}" onInput="{{set_last}}" style="min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif"><span style="font-size: 14px; color: #B3ADC0; min-width: 44px">£</span></div><div style="font-size: 12px; line-height: 1.450; color: #B3ADC0">From Fri 11 Dec</div></div>
+</div>
+<sc-if value="{{overCap}}" hint-placeholder-val="{{false}}"><div role="alert" style="margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #3A1D1D; color: #F2A9A9; font-size: 13px">{{capText}}</div></sc-if>
+<sc-if value="{{underCost}}" hint-placeholder-val="{{false}}"><div style="margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #2A2314; color: #F5B83D; font-size: 13px">Your early bird price is below your cost per seat. That’s fine for building buzz, but you lose a little on each one.</div></sc-if>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Promo codes</h2><button onClick="{{addCode}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #F5B83D; background: transparent; color: #F5B83D; font: 600 13px Inter, sans-serif">Add a code</button></div>
+<div style="overflow-x: auto; margin-top: 8px">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Code</th><th style="padding: 8px; font-weight: 500">Discount</th><th style="padding: 8px; font-weight: 500">Uses</th><th style="padding: 8px; font-weight: 500">Ends</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Live</th></tr></thead>
+<tbody>
+<sc-for list="{{codes}}" as="c" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 10px 8px 10px 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 1px">{{c.code}}</td><td style="padding: 10px 8px">{{c.off}}</td><td style="padding: 10px 8px">{{c.uses}}</td><td style="padding: 10px 8px; color: #B3ADC0">{{c.ends}}</td>
+<td style="padding: 4px 0 4px 8px"><button role="switch" aria-checked="{{c.on}}" aria-label="{{c.title}}" onClick="{{c.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; flex-shrink: 0"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{c.bg}}; position: relative"><span style="position: absolute; top: 3px; left: {{c.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 8px; font-size: 13px; color: #B3ADC0">Codes work on the standard and last week tiers, never on early bird. One code per order.</div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Promo kit</h2>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<button onClick="{{copyLink}}" style="min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 500 14px Inter, sans-serif">Copy firstshow.live/@ayesha/18dec</button>
+<a href="SharePreview.dc.html" style="min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font-size: 14px; text-decoration: none; display: flex; align-items: center; justify-content: center">Story card and post preview</a>
+<button onClick="{{qr}}" style="min-height: 48px; border-radius: 24px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 500 14px Inter, sans-serif">Download QR for posters</button>
+</div>
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #2B2738; color: #D5CFE0; font-size: 13px; line-height: 1.500">You profit from these tickets, so every post is an ad. Start captions with “Ad”. The story card already carries the label.</div>
+</section>
+</div>
+<aside style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Break-even</h2>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">{{beText}}</div>
+<div role="progressbar" aria-label="Seats needed to break even" aria-valuemin="0" aria-valuemax="120" aria-valuenow="{{beN}}" style="margin-top: 10px; height: 10px; border-radius: 5px; background: #332F40; position: relative"><div style="position: absolute; top: 0; bottom: 0; left: 0; width: {{bePct}}; border-radius: 5px; background: #F5B83D"></div></div>
+<div style="margin-top: 8px; font-size: 13px; color: #B3ADC0">Counted in tier order, after film fee and FirstShow fee.</div>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 8px">If you sell out</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; font-size: 14px"><sc-for list="{{sellout}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid {{r.line}}; font-weight: {{r.weight}}"><dt style="color: {{r.kc}}">{{r.k}}</dt><dd style="margin: 0; text-align: right; color: {{r.vc}}">{{r.v}}</dd></div></sc-for></dl>
+</section>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 8px">If you sell 75%</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; font-size: 14px"><sc-for list="{{three}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid {{r.line}}; font-weight: {{r.weight}}"><dt style="color: {{r.kc}}">{{r.k}}</dt><dd style="margin: 0; text-align: right; color: {{r.vc}}">{{r.v}}</dd></div></sc-for></dl>
+</section>
+<button onClick="{{publish}}" style="min-height: 52px; border-radius: 26px; border: 0; background: {{pubBg}}; color: #1A1408; font: 600 16px Inter, sans-serif">Pay deposit and open sales</button>
+</aside>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1350}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', eb: '10', ebSeats: '30', std: '15', last: '17', codeOff: {}, extra: 0 }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state, n = (k) => Math.max(0, parseFloat(s[k]) || 0);
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const gbp = (x) => '£' + (Math.round(x * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const row = (k, v, o) => ({ k, v, line: (o && o.first) ? 'transparent' : '#332F40', weight: (o && o.bold) ? '600' : '400', kc: (o && o.bold) ? '#F4EFE6' : '#B3ADC0', vc: (o && o.vc) || '#F4EFE6' });
+const SEATS = 120, HIRE = 780, FILM = 3, FS = 0.08, CINEMA_PRICE = 12, CAP = 0.5;
+const ebN = Math.min(Math.round(n('ebSeats')), SEATS), lastN = 20, stdN = Math.max(SEATS - ebN - lastN, 0);
+const priceAt = (i) => i < ebN ? n('eb') : (i < ebN + stdN ? n('std') : n('last'));
+const net = (p) => p * (1 - FS) - FILM;
+let cum = -HIRE, be = null;
+for (let i = 0; i < SEATS; i++) { cum += net(priceAt(i)); if (be === null && cum >= 0) be = i + 1; }
+const sumTo = (k) => { let r = 0, g = 0; for (let i = 0; i < k; i++) { g += priceAt(i); r += net(priceAt(i)); } return [g, r - HIRE]; };
+const [gAll, pAll] = sumTo(SEATS), [g75, p75] = sumTo(90);
+const maxP = CINEMA_PRICE * (1 + CAP), over = [n('eb'), n('std'), n('last')].some((p) => p > maxP);
+const set = {}; ['eb', 'ebSeats', 'std', 'last'].forEach((k) => { set['set_' + k] = (e) => this.setState({ [k]: e.target.value }); });
+const codeDefs = [['AYESHA10', '10% off', '23 of 50', '17 Dec'], ['SQUAD5', '£5 off orders of 4+', '6 of 20', '10 Dec'], ['LAUNCH', '£2 off', '41 of 40 · full', '1 Dec']].concat(s.extra ? [['NEW' + s.extra, '10% off', '0 of 25', '18 Dec']] : []);
+const pnl = (g, p, sold) => [row('Ticket sales, ' + sold + ' seats', gbp(g), { first: true }), row('Cinema hire', '−' + gbp(HIRE)), row('Film fee and FirstShow fee', '−' + gbp(g - (p + HIRE) - 0 > 0 ? g - p - HIRE : 0)), row(p >= 0 ? 'Your profit' : 'Your loss', gbp(Math.abs(p)), { bold: true, vc: p >= 0 ? '#9BE5BC' : '#F2A9A9' })];
+return { ...set, eb: s.eb, ebSeats: s.ebSeats, std: s.std, last: s.last,
+overCap: over, capText: 'Prices can be at most 50% above the cinema’s normal ticket (' + gbp(CINEMA_PRICE) + '), so ' + gbp(maxP) + ' is the highest allowed.',
+underCost: n('eb') > 0 && net(n('eb')) < HIRE / SEATS,
+beN: String(be || SEATS), bePct: Math.round((be || SEATS) / SEATS * 100) + '%',
+beText: be ? 'Sell ' + be + ' of ' + SEATS + ' seats to cover your costs' : 'These prices never cover the hire. Raise them.',
+sellout: pnl(gAll, pAll, SEATS), three: pnl(g75, p75, 90),
+codes: codeDefs.map(([code, offt, uses, ends], i) => { const live = !s.codeOff[i] && !uses.includes('full'); return { code, off: offt, uses, ends, title: code + ' live', on: live ? 'true' : 'false', bg: live ? '#F5B83D' : '#332F40', knob: live ? '25px' : '3px', toggle: () => this.setState({ codeOff: { ...s.codeOff, [i]: live } }) }; }),
+addCode: () => { this.setState({ extra: (s.extra || 0) + 1 }); this.flash('Code added. Edit its discount and limit in the row'); },
+copyLink: () => this.flash('Sales link copied'), qr: () => this.flash('QR downloaded as a print-ready PNG'),
+pubBg: over ? '#6E6880' : '#F5B83D',
+publish: () => this.flash(over ? 'Lower prices above the limit first' : 'Request sent to the cinema. Sales open when they accept and your deposit is paid'),
+toast: s.toast, toastOn: !!s.toast };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cookie choices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 1280px; height: 900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 60px 64px; display: flex; flex-direction: column; gap: 20px; opacity: {{dim}}">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="vertical-align: -5px; margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></div>
+<div style="margin-top: 40px; max-width: 700px; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.050; font-weight: 700">The film is coming. <span style="color: #F5B83D">Bring it to your city.</span></div>
+<div style="max-width: 520px; font-size: 18px; line-height: 1.550; color: #B3ADC0">Landing page behind the cookie choice.</div>
+</div>
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{true}}">
+<section aria-label="Cookie choices" style="margin: 0 32px 32px; padding: 24px 28px; border-radius: 18px; background: #1F1C28; border: 1px solid #F5B83D; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Cookies on FirstShow</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.550; color: #B3ADC0">We use essential cookies to keep you signed in and your pledges safe. With your OK, we'd also like analytics cookies to see which pages help fans find films. <a href="Legal.dc.html">Privacy notice</a></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button onClick="{{acceptAll}}" style="min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid #F4EFE6; background: #F4EFE6; color: #1A1408; font: 600 15px Inter, sans-serif">Accept analytics</button>
+<button onClick="{{rejectAll}}" style="min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid #F4EFE6; background: #F4EFE6; color: #1A1408; font: 600 15px Inter, sans-serif">Essential only</button>
+<button onClick="{{openPrefs}}" style="min-height: 48px; padding: 0 20px; border-radius: 24px; border: 1px solid #F4EFE6; background: transparent; color: #F4EFE6; font: 600 15px Inter, sans-serif">Choose</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{showPrefs}}" hint-placeholder-val="{{false}}">
+<section role="dialog" aria-label="Cookie settings" style="margin: 0 32px 32px; padding: 24px 28px; border-radius: 18px; background: #1F1C28; border: 1px solid #F5B83D; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Choose your cookies</h2>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid #332F40">
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{r.title}}</div><div style="margin-top: 2px; font-size: 13px; line-height: 1.450; color: #B3ADC0">{{r.sub}}</div></div>
+<sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3ADC0">Always on</span></sc-if>
+<sc-if value="{{r.free}}" hint-placeholder-val="{{true}}"><button role="switch" aria-checked="{{r.checked}}" aria-label="{{r.title}}" onClick="{{r.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{r.track}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></sc-if>
+</div>
+</sc-for>
+<div style="margin-top: 10px"><button onClick="{{save}}" style="min-height: 48px; padding: 0 24px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif">Save my choices</button></div>
+</section>
+</sc-if>
+<sc-if value="{{showSaved}}" hint-placeholder-val="{{false}}">
+<div role="status" style="margin: 0 32px 32px; padding: 16px 20px; border-radius: 14px; background: #173326; color: #9BE5BC; font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">{{savedText}}<button onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #9BE5BC; background: transparent; color: #9BE5BC; font: 600 14px Inter, sans-serif">Show the banner again</button></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { view: 'banner', analytics: false, marketing: false }; }
+renderVals() {
+const s = this.state;
+const sw = (k, title, sub) => { const on = !!s[k]; return { title, sub, locked: false, free: true, checked: on ? 'true' : 'false', track: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px', toggle: () => this.setState({ [k]: !on }) }; };
+return {
+dim: s.view === 'saved' ? '1' : '0.35',
+showBanner: s.view === 'banner', showPrefs: s.view === 'prefs', showSaved: s.view === 'saved',
+rows: [
+{ title: 'Essential', sub: 'Sign-in, security, your pledges and payments. The site does not work without these.', locked: true, free: false },
+sw('analytics', 'Analytics', 'Counts visits and clicks so we can see which pages help fans. No ads.'),
+sw('marketing', 'Marketing', 'Measures which of our own ads brought you here.')
+],
+savedText: s.analytics || s.marketing ? 'Saved. You can change this any time from the footer.' : 'Saved: essential cookies only. You can change this any time from the footer.',
+acceptAll: () => this.setState({ view: 'saved', analytics: true, marketing: false }),
+rejectAll: () => this.setState({ view: 'saved', analytics: false, marketing: false }),
+openPrefs: () => this.setState({ view: 'prefs' }),
+save: () => this.setState({ view: 'saved' }),
+reset: () => this.setState({ view: 'banner' })
+};
+}
+}
+</script>
+</body>
+</html>

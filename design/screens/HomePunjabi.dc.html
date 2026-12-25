@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pnb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فرسٹ شو</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div dir="{{dir}}" lang="{{lang}}" style="min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: {{bodyFont}}">
+<header style="max-width: 1216px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 32px">
+<a href="HomePunjabi.dc.html" dir="ltr" lang="en" aria-label="FirstShow home" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F4EFE6; text-decoration: none; min-height: 44px; display: flex; align-items: center"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 32 24" style="margin-right: 10px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1; font-size: {{navSize}}">
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navFilms}}</a>
+<a href="Record.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navScore}}</a>
+<a href="#how" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: #F4EFE6; text-decoration: none">{{navHow}}</a>
+</nav>
+<nav aria-label="Language" style="display: flex; gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid #332F40"><a href="Home.dc.html" lang="en" dir="ltr" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: Inter, sans-serif; font-size: 14px">English</a><a href="HomeUrdu.dc.html" lang="ur" dir="rtl" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: 'Noto Naskh Arabic', serif; font-size: 15px">اردو</a><a href="HomeHindi.dc.html" lang="hi" dir="ltr" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; color: #F4EFE6; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px">हिन्दी</a><a href="HomePunjabi.dc.html" lang="pnb" dir="rtl" aria-current="page" style="min-height: 40px; padding: 0 12px; border-radius: 20px; display: flex; align-items: center; text-decoration: none; background: #F5B83D; color: #1A1408; font-weight: 600; font-family: 'Noto Naskh Arabic', serif; font-size: 15px">پنجابی</a></nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-direction: column; gap: 56px">
+<div role="group" aria-label="{{switchLabel}}" style="margin-top: 24px; align-self: flex-start; display: flex; align-items: center; gap: 10px">
+<span style="font-size: 15px; color: #B3ADC0">{{switchLabel}}</span>
+<div style="display: flex; gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid #332F40">
+<button aria-pressed="{{shPressed}}" onClick="{{pickSh}}" lang="pnb" dir="rtl" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: {{shBg}}; color: {{shFg}}; font: 600 15px 'Noto Naskh Arabic', serif">شاہ مکھی</button>
+<button aria-pressed="{{guPressed}}" onClick="{{pickGu}}" lang="pa-Guru" dir="ltr" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: {{guBg}}; color: {{guFg}}; font: 600 15px 'Noto Sans Gurmukhi', sans-serif">ਗੁਰਮੁਖੀ</button>
+</div>
+</div>
+<section style="padding-top: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 480px; min-width: 0">
+<h1 style="margin: 0; font-family: {{headFont}}; font-weight: 700; font-size: {{h1Size}}; line-height: {{h1Line}}">{{h1a}} <span style="color: #F5B83D">{{h1b}}</span></h1>
+<p style="margin: 16px 0 0; max-width: 560px; font-size: 20px; line-height: {{pLine}}; color: #B3ADC0">{{lead}}</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Main.dc.html" style="min-height: 52px; padding: 0 28px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 18px; text-decoration: none; display: flex; align-items: center">{{cta}}</a>
+<a href="#how" style="min-height: 52px; padding: 0 24px; border-radius: 26px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 18px; text-decoration: none; display: flex; align-items: center">{{navHow}}</a>
+</div>
+</div>
+<a href="Film.dc.html" style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 18px; background: #1F1C28; border: 1px solid #F5B83D; text-decoration: none; color: #F4EFE6; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 170px; border-radius: 12px; background: #2B2738; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #B3ADC0">{{trailer}}</div>
+<div dir="ltr" lang="en" style="text-align: {{titleAlign}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">[FILM TITLE ONE]</div>
+<div>
+<div style="height: 10px; border-radius: 5px; background: #332F40; overflow: hidden; transform: {{flip}}"><div style="width: 59%; height: 10px; border-radius: 5px; background: #F5B83D"></div></div>
+<div style="margin-top: 10px; font-size: 16px">{{progA}}<span style="font-weight: 600; color: #F5B83D">{{progN}}</span>{{progB}}</div>
+</div>
+</a>
+</section>
+<section id="how" style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: {{headFont}}; font-weight: 700; font-size: 32px; line-height: {{h2Line}}">{{navHow}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="padding: 24px; border-radius: 16px; background: #1F1C28; border: 1px solid #332F40">
+<div style="width: 40px; height: 40px; border-radius: 20px; background: #2A2314; color: #F5B83D; font-weight: 600; font-size: 18px; display: flex; align-items: center; justify-content: center">{{s.n}}</div>
+<div style="margin-top: 14px; font-weight: 600; font-size: 21px">{{s.title}}</div>
+<div style="margin-top: 8px; font-size: 17px; line-height: {{pLine}}; color: #B3ADC0">{{s.body}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { script: 'shahmukhi' }; }
+renderVals() {
+const g = this.state.script === 'gurmukhi';
+const seg = (on) => on ? { bg: '#F5B83D', fg: '#1A1408' } : { bg: 'transparent', fg: '#F4EFE6' };
+const sh = seg(!g), gu = seg(g);
+const common = {
+shBg: sh.bg, shFg: sh.fg, guBg: gu.bg, guFg: gu.fg,
+shPressed: g ? 'false' : 'true', guPressed: g ? 'true' : 'false',
+pickSh: () => this.setState({ script: 'shahmukhi' }), pickGu: () => this.setState({ script: 'gurmukhi' })
+};
+if (g) return { ...common,
+dir: 'ltr', lang: 'pa-Guru', bodyFont: "'Noto Sans Gurmukhi', sans-serif", headFont: "'Noto Sans Gurmukhi', sans-serif",
+navSize: '17px', h1Size: '48px', h1Line: '1.350', h2Line: '1.400', pLine: '1.750', titleAlign: 'left', flip: 'none',
+switchLabel: 'ਲਿਪੀ', navFilms: 'ਆਉਣ ਵਾਲੀਆਂ ਫ਼ਿਲਮਾਂ', navScore: 'ਹਿੱਟ ਸਕੋਰ', navHow: 'ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ',
+h1a: 'ਫ਼ਿਲਮ ਆ ਰਹੀ ਹੈ।', h1b: 'ਇਸਨੂੰ ਆਪਣੇ ਸ਼ਹਿਰ ਲਿਆਓ।',
+lead: 'ਆਉਣ ਵਾਲੀਆਂ ਪਾਕਿਸਤਾਨੀ ਅਤੇ ਭਾਰਤੀ ਫ਼ਿਲਮਾਂ ਸੇਵ ਕਰੋ ਅਤੇ ਹੋਰ ਫ਼ੈਨਾਂ ਨਾਲ ਸੀਟਾਂ ਦਾ ਵਾਅਦਾ ਕਰੋ। ਜਦੋਂ ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਟੀਚੇ ਤੱਕ ਪਹੁੰਚ ਜਾਵੇਗਾ, ਅਸੀਂ ਸ਼ੋਅ ਦਾ ਪ੍ਰਬੰਧ ਕਰਾਂਗੇ।',
+cta: 'ਆਉਣ ਵਾਲੀਆਂ ਫ਼ਿਲਮਾਂ ਦੇਖੋ', trailer: 'ਟ੍ਰੇਲਰ',
+progA: 'ਬਰਮਿੰਘਮ ਵਿੱਚ 190 ਵਿੱਚੋਂ ', progN: '112', progB: ' ਫ਼ੈਨਾਂ ਨੇ ਵਾਅਦਾ ਕੀਤਾ',
+steps: [
+{ n: '1', title: 'ਫ਼ਿਲਮ ਸੇਵ ਕਰੋ', body: 'ਆਪਣਾ ਸ਼ਹਿਰ ਚੁਣੋ ਅਤੇ ਵਟਸਐਪ ਨੰਬਰ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ। ਟਿਕਟਾਂ ਖੁੱਲ੍ਹਦਿਆਂ ਹੀ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ।' },
+{ n: '2', title: 'ਆਪਣੀਆਂ ਸੀਟਾਂ ਦਾ ਵਾਅਦਾ ਕਰੋ', body: 'ਤੁਹਾਡਾ ਕਾਰਡ ਸੇਵ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਪੈਸੇ ਸਿਰਫ਼ ਸ਼ੋਅ ਬੁੱਕ ਹੋਣ ’ਤੇ ਲਏ ਜਾਂਦੇ ਹਨ।' },
+{ n: '3', title: 'ਪਹਿਲਾ ਸ਼ੋਅ ਦੇਖੋ', body: 'ਟੀਚਾ ਪੂਰਾ ਹੋਣ ’ਤੇ ਅਸੀਂ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਅਤੇ ਸਿਨੇਮਾ ਨਾਲ ਸ਼ੋਅ ਦਾ ਪ੍ਰਬੰਧ ਕਰਦੇ ਹਾਂ।' }
+] };
+return { ...common,
+dir: 'rtl', lang: 'pnb', bodyFont: "'Noto Naskh Arabic', serif", headFont: "'Noto Nastaliq Urdu', serif",
+navSize: '17px', h1Size: '50px', h1Line: '2', h2Line: '2', pLine: '1.900', titleAlign: 'right', flip: 'scaleX(-1)',
+switchLabel: 'لکھائی', navFilms: 'آؤن والیاں فلماں', navScore: 'ہٹ سکور', navHow: 'ایہہ کیویں کم کردا اے',
+h1a: 'فلم آ رہی اے۔', h1b: 'ایہنوں اپنے شہر لیاؤ۔',
+lead: 'آؤن والیاں پاکستانی تے بھارتی فلماں محفوظ کرو تے دوجے فیناں نال سیٹاں دا وعدہ کرو۔ جدوں تہاڈا شہر ہدف تک اپڑ جاوے گا، اسیں شو دا انتظام کراں گے۔',
+cta: 'آؤن والیاں فلماں ویکھو', trailer: 'ٹریلر',
+progA: 'برمنگھم وچ ۱۹۰ وچوں ', progN: '۱۱۲', progB: ' فیناں نے وعدہ کیتا',
+steps: [
+{ n: '۱', title: 'فلم محفوظ کرو', body: 'اپنا شہر دسو تے واٹس ایپ نمبر دی تصدیق کرو۔ ٹکٹ کھلدیاں ای اسیں تہانوں دس دیاں گے۔' },
+{ n: '۲', title: 'اپنیاں سیٹاں دا وعدہ کرو', body: 'تہاڈا کارڈ محفوظ کیتا جاندا اے، تے پیسے صرف شو بک ہون تے لئے جاندے نیں۔' },
+{ n: '۳', title: 'پہلا شو ویکھو', body: 'ہدف پورا ہون تے اسیں ڈسٹری بیوٹر تے سینما نال مل کے شو دا انتظام کردے آں۔' }
+] };
+}
+}
+</script>
+</body>
+</html>

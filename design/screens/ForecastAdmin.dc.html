@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin forecast accuracy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1600px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">admin</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Admin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="AdminFilms.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Films</a>
+<a href="AdminFans.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Fans</a>
+<a href="AdminFlags.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Flagged pledges</a>
+<a href="AdminReferrals.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Referrals</a>
+<a href="AdminPrices.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Prices and fees</a>
+<a href="ForecastAdmin.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Forecasts</a>
+<a href="Templates.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Alerts</a>
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Cinemas</a>
+</nav>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Forecasts · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">How good are our forecasts?</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Forecast v3 · trained on 52 releases · last updated 2 Nov</div>
+</div>
+<a href="Record.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; color: #F4EFE6; font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center">View public record</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Inside the forecast range</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">14 of 18</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Target is 8 in 10 (80%)</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Average miss</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">11%</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Of actual tickets sold</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Beats the simple rule</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">Yes, by 4 pts</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Pledges times past conversion rate</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Awaiting results</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">6 screenings</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Added automatically after check-in</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 600px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Forecast against result</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 700px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">Film and city</th><th style="padding: 8px; font-weight: 500">Published</th><th style="padding: 8px; font-weight: 500">Forecast</th><th style="padding: 8px; font-weight: 500">Actual</th><th style="padding: 8px; font-weight: 500">Result</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Use for training</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{r.film}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{r.city}}</span></td>
+<td style="padding: 12px 8px; color: #B3ADC0">{{r.pub}}</td>
+<td style="padding: 12px 8px">{{r.range}}</td>
+<td style="padding: 12px 8px; font-weight: 600">{{r.actual}}</td>
+<td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{r.bg}}; color: {{r.fg}}">{{r.result}}</span></td>
+<td style="padding: 6px 0 6px 8px"><button role="switch" aria-checked="{{r.checked}}" aria-label="{{r.label}}" onClick="{{r.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{r.trackBg}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">When we say a chance, does it happen?</h2>
+<div style="font-size: 13px; color: #B3ADC0; margin-bottom: 14px">Bar: how often cities actually reached 150. Line: what we predicted.</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{buckets}}" as="b" hint-placeholder-count="5">
+<div style="font-size: 13px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 4px"><span style="color: #B3ADC0">We said {{b.label}}</span><span style="font-weight: 600">{{b.obs}} happened</span></div>
+<div style="position: relative; height: 10px; border-radius: 5px; background: #332F40">
+<div style="height: 10px; border-radius: 5px; background: #F5B83D; width: {{b.obs}}"></div>
+<div style="position: absolute; top: -3px; left: {{b.mid}}; width: 2px; height: 16px; background: #F4EFE6"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Update the model</h2>
+<div style="font-size: 14px; line-height: 1.500; color: #B3ADC0">{{trainCount}} new results are switched on. Each forecast only learns from data that existed on the day it was published.</div>
+<button style="min-height: 48px; border-radius: 24px; border: 0; background: #F5B83D; color: #1A1408; font: 600 15px Inter, sans-serif" onClick="{{act0}}">Retrain and compare with v3</button>
+<div style="font-size: 12px; line-height: 1.500; color: #B3ADC0">The new version goes live only if it beats v3 on films it has never seen.</div>
+</div>
+</aside>
+</div>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px">
+<div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Forecast inputs</h2>
+<div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">Turn an input on to include it in the next retrain. An input is used only if its source allows commercial use.</div>
+</div>
+<div style="font-size: 13px; color: #B3ADC0">{{inputsOn}} of {{inputsTotal}} switched on</div>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">Input</th><th style="padding: 8px; font-weight: 500">Where it comes from</th><th style="padding: 8px; font-weight: 500">Terms of use</th><th style="padding: 8px; font-weight: 500">Collected since</th><th style="padding: 8px; font-weight: 500">Effect in last test</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Use</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{inputs}}" as="r" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{r.desc}}</span></td>
+<td style="padding: 12px 8px; color: #B3ADC0">{{r.source}}</td>
+<td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.tBg}}; color: {{r.tFg}}">{{r.terms}}</span></td>
+<td style="padding: 12px 8px; color: #B3ADC0">{{r.since}}</td>
+<td style="padding: 12px 8px">{{r.effect}}</td>
+<td style="padding: 6px 0 6px 8px"><button role="switch" aria-checked="{{r.checked}}" aria-label="{{r.label}}" aria-disabled="{{r.locked}}" onClick="{{r.toggle}}" style="width: 52px; height: 44px; padding: 7px 0; border: 0; background: transparent; opacity: {{r.op}}"><span style="display: block; width: 52px; height: 30px; border-radius: 15px; background: {{r.trackBg}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 24px; height: 24px; border-radius: 12px; background: #F4EFE6"></span></span></button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="margin-top: 14px; padding: 12px; border-radius: 10px; background: #14121A; font-size: 13px; line-height: 1.500; color: #B3ADC0">Release clashes and cast records only use FirstShow’s own film list and screenings. Trailer views and search interest stay switched off until their terms are checked for commercial use.</div>
+</section>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { off: { 5: true }, inOff: {} }; }
+baseVals() {
+const inR = { bg: '#173326', fg: '#9BE5BC' }, above = { bg: '#2A2314', fg: '#F5B83D' }, below = { bg: '#3A1D1D', fg: '#F2A9A9' };
+const data = [
+{ film: '[FILM TITLE SEVEN]', city: 'Leicester', pub: '28 Oct, 09:12', range: '300 to 380', actual: '342', result: 'Within range', ...inR },
+{ film: '[FILM TITLE SEVEN]', city: 'Birmingham', pub: '28 Oct, 09:12', range: '220 to 290', actual: '268', result: 'Within range', ...inR },
+{ film: '[FILM TITLE EIGHT]', city: 'Bradford', pub: '30 Oct, 14:40', range: '400 to 480', actual: '610', result: 'Above range', ...above },
+{ film: '[FILM TITLE EIGHT]', city: 'Manchester', pub: '30 Oct, 14:40', range: '220 to 290', actual: '151', result: 'Below range', ...below },
+{ film: '[FILM TITLE NINE]', city: 'Dubai', pub: '3 Nov, 11:05', range: '500 to 620', actual: '588', result: 'Within range', ...inR },
+{ film: '[FILM TITLE NINE]', city: 'Toronto', pub: '3 Nov, 11:05', range: '180 to 240', actual: '201', result: 'Within range · screen fault, show delayed', ...inR }
+];
+const off = this.state.off;
+const rows = data.map((r, i) => {
+const on = !off[i];
+return { ...r, checked: on ? 'true' : 'false', label: 'Use ' + r.city + ' result for training',
+trackBg: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px',
+toggle: () => this.setState({ off: { ...off, [i]: on } }) };
+});
+const ok = { tBg: '#173326', tFg: '#9BE5BC' }, wait = { tBg: '#2A2314', tFg: '#F5B83D' };
+const inData = [
+{ name: 'Pledges and pre-saves', desc: 'Verified, per city and show time', source: 'FirstShow', terms: 'Our own data', ...ok, since: 'Launch', effect: 'Largest effect' },
+{ name: 'Pledge speed', desc: 'Pledges per day, last 7 days', source: 'FirstShow', terms: 'Our own data', ...ok, since: 'Launch', effect: 'Large effect' },
+{ name: 'Release clashes', desc: 'South Asian films opening within 3 days, same city', source: 'FirstShow film list and distributor release dates', terms: 'Our own data', ...ok, since: 'Launch', effect: 'Lowers forecast 8 to 15% per clash' },
+{ name: 'Cast and director track record', desc: 'Share of target reached in their past FirstShow films, 2 films minimum', source: 'FirstShow screenings and check-ins', terms: 'Our own data', ...ok, since: 'Launch', effect: 'Small effect, 31 people with a record' },
+{ name: 'Creator campaigns', desc: 'Tracked creator links per city', source: 'FirstShow', terms: 'Our own data', ...ok, since: 'Launch', effect: 'Medium effect' },
+{ name: 'Trailer views', desc: 'Public view count of the official trailer, daily', source: 'YouTube', terms: 'Check before use', ...wait, since: '12 Aug', effect: 'Not tested yet', locked: true },
+{ name: 'Search interest', desc: 'UK search interest for the film’s search term, daily', source: 'Google Trends', terms: 'Check before use', ...wait, since: '12 Aug', effect: 'Not tested yet', locked: true }
+];
+const inOff = this.state.inOff ?? {};
+const inputs = inData.map((r, i) => {
+const on = !r.locked && !inOff[i];
+return { ...r, checked: on ? 'true' : 'false', locked: r.locked ? 'true' : 'false', op: r.locked ? '0.5' : '1',
+label: 'Use ' + r.name + ' in the next retrain', trackBg: on ? '#F5B83D' : '#332F40', knob: on ? '25px' : '3px',
+toggle: () => { if (!r.locked) this.setState({ inOff: { ...inOff, [i]: on } }); } };
+});
+return {
+inputs, inputsOn: inputs.filter((r) => r.checked === 'true').length, inputsTotal: inputs.length,
+rows, trainCount: rows.filter((r) => r.checked === 'true').length,
+buckets: [
+{ label: '10 to 30%', obs: '18%', mid: '20%' },
+{ label: '30 to 50%', obs: '44%', mid: '40%' },
+{ label: '50 to 70%', obs: '57%', mid: '60%' },
+{ label: '70 to 90%', obs: '81%', mid: '80%' },
+{ label: '90% or more', obs: '95%', mid: '95%' }
+]
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Training v4. Results against v3 on unseen films in about 10 minutes') };
+}
+}
+</script>
+</body>
+</html>

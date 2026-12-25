@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinema booked screenings and payouts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for cinemas</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Cinema.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Requests</a>
+<a href="CinemaHire.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; font-size: 14px; text-decoration: none; color: #F4EFE6">Private hire</a>
+<a href="CinemaRules.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Screening rules</a>
+<a href="CinemaBooked.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Booked and payouts</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="SettingsCinema.dc.html" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">[CINEMA NAME], Leicester · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">{{heading}}</h1>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{isBooked}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="3">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center">
+<div style="flex: 1 1 260px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">{{s.film}}</div><div style="margin-top: 2px; font-size: 14px; color: #B3ADC0">{{s.when}}</div></div>
+<div style="flex: 1 1 220px; min-width: 0">
+<div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px"><span style="color: #B3ADC0">{{s.label}}</span><span style="font-weight: 600">{{s.count}}</span></div>
+<div style="height: 8px; border-radius: 4px; background: #332F40; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #F5B83D; width: {{s.pct}}"></div></div>
+</div>
+<span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{s.bg}}; color: {{s.fg}}">{{s.status}}</span>
+<div style="display: flex; gap: 8px">
+<a href="{{s.href}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #F5B83D; color: #F5B83D; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center">{{s.action}}</a>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isPay}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Paid this year</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">[AMOUNT]</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">4 fan screenings</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Next payout</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">[DATE]</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">For Fri 18 Dec, after the show</div></div>
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40"><div style="font-size: 13px; color: #B3ADC0">Paid to</div><div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px">Ending 2210</div><div style="margin-top: 4px; font-size: 13px; color: #B3ADC0"><a href="#bank" onClick="{{act1}}">Change bank account</a></div></div>
+</div>
+<section style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 700px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px"><th style="padding: 8px 8px 8px 0; font-weight: 500">Screening</th><th style="padding: 8px; font-weight: 500">Tickets</th><th style="padding: 8px; font-weight: 500">Ticket sales</th><th style="padding: 8px; font-weight: 500">Your share</th><th style="padding: 8px; font-weight: 500">Status</th><th style="padding: 8px 0 8px 8px; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Statement</span></th></tr></thead>
+<tbody>
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #332F40"><td style="padding: 12px 8px 12px 0"><span style="display: block; font-weight: 600">{{p.film}}</span><span style="display: block; font-size: 13px; color: #B3ADC0">{{p.when}}</span></td><td style="padding: 12px 8px">{{p.tickets}}</td><td style="padding: 12px 8px">[GROSS]</td><td style="padding: 12px 8px; font-weight: 600">[SHARE]</td><td style="padding: 12px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{p.bg}}; color: {{p.fg}}">{{p.status}}</span></td><td style="padding: 6px 0 6px 8px"><a href="#statement" onClick="{{act0}}" style="min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 600">Statement</a></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</sc-if>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tab: 'booked' }; }
+baseVals() {
+const t = this.state.tab;
+const on = { border: '#F5B83D', bg: '#2A2314', fg: '#F5B83D' }, off = { border: '#332F40', bg: 'transparent', fg: '#F4EFE6' };
+const tabs = [['booked', 'Booked screenings'], ['pay', 'Payouts']].map(([k, label]) => { const st = t === k ? on : off; return { label, pressed: t === k ? 'true' : 'false', border: st.border, bg: st.bg, fg: st.fg, pick: () => this.setState({ tab: k }) }; });
+const up = { bg: '#2A2314', fg: '#F5B83D' }, done = { bg: '#173326', fg: '#9BE5BC' };
+return { tabs, isBooked: t === 'booked', isPay: t === 'pay', heading: t === 'booked' ? 'Booked screenings' : 'Payouts',
+shows: [
+{ film: '[FILM TITLE ONE]', when: 'Fri 18 Dec · 7:30 pm · Screen 4', label: 'Tickets sold', count: '271 of 320', pct: '85%', status: 'In 31 days', action: 'Guest list', href: 'CheckIn.dc.html', ...up },
+{ film: '[FILM TITLE TWO]', when: 'Sat 10 Jan · 6:00 pm · Screen 2', label: 'Tickets sold', count: '164 of 210', pct: '78%', status: 'Waiting for approval', action: 'View offer', href: 'Cinema.dc.html', ...up },
+{ film: '[FILM TITLE SEVEN]', when: 'Fri 30 Oct · 8:00 pm · Screen 4', label: 'Checked in', count: '331 of 342', pct: '97%', status: 'Done', action: 'Statement', href: '#statement', ...done }
+],
+pays: [
+{ film: '[FILM TITLE ONE]', when: 'Fri 18 Dec', tickets: 271, status: 'After the show', ...up },
+{ film: '[FILM TITLE SEVEN]', when: 'Fri 30 Oct', tickets: 342, status: 'Paid 6 Nov', ...done },
+{ film: '[FILM TITLE EIGHT]', when: 'Sat 17 Oct', tickets: 288, status: 'Paid 23 Oct', ...done },
+{ film: '[FILM TITLE NINE]', when: 'Sun 4 Oct', tickets: 196, status: 'Paid 9 Oct', ...done }
+] };
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Payout statement downloaded'), act1: () => this.flash('Bank details form opened') };
+}
+}
+</script>
+</body>
+</html>

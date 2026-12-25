@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Launch checklist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 1900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; padding: 32px">
+<div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#14121A" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span></div>
+<h1 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Launch checklist</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Everything the designs still show as a placeholder or that needs someone to check it. Each item lists the screens it appears on. Design references: <a href="SystemStates.dc.html">system states</a>, <a href="Logo.dc.html">logo</a>, <a href="Emails.dc.html">email layouts</a>.</div>
+</div>
+<div style="min-width: 260px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">{{doneCount}} of {{total}} done</span><span style="color: #B3ADC0">{{pct}}</span></div>
+<div role="progressbar" aria-label="Launch checklist progress" aria-valuemin="0" aria-valuemax="{{total}}" aria-valuenow="{{doneCount}}" style="margin-top: 8px; height: 10px; border-radius: 5px; background: #332F40"><div style="height: 10px; border-radius: 5px; background: #F5B83D; width: {{pct}}"></div></div>
+</div>
+</div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #2A2314; border: 1px solid #F5B83D; font-size: 14px; line-height: 1.500">For the one-week test you only need: the film and cities, the pledge page wording, WhatsApp opt-in wording, and the privacy notice. Pledges in the test are free, so prices and payments can wait.</div>
+<div style="columns: 2 520px; column-gap: 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="7">
+<section style="break-inside: avoid; margin-bottom: 24px; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">{{g.title}}</h2><span style="font-size: 13px; color: #B3ADC0; white-space: nowrap">{{g.count}}</span></div>
+<div style="margin-top: 4px; margin-bottom: 8px; font-size: 13px; line-height: 1.450; color: #B3ADC0">{{g.note}}</div>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="5">
+<button role="checkbox" aria-checked="{{i.on}}" onClick="{{i.toggle}}" style="display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 10px 0; border: 0; border-top: 1px solid {{i.line}}; background: transparent; color: #F4EFE6; font-family: Inter, sans-serif">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid {{i.box}}; background: {{i.fill}}; box-sizing: border-box; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{i.tick}}"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; text-decoration: {{i.strike}}; color: {{i.fg}}">{{i.title}}</span><span style="display: block; margin-top: 2px; font-size: 12px; line-height: 1.450; color: #B3ADC0">{{i.where}}</span></span>
+<span style="padding: 3px 9px; border-radius: 10px; background: #2B2738; color: #D5CFE0; font-size: 12px; font-weight: 600; white-space: nowrap">{{i.who}}</span>
+</button>
+<sc-if value="{{i.hasLink}}" hint-placeholder-val="{{false}}"><a href="{{i.href}}" style="display: inline-flex; min-height: 32px; align-items: center; margin: -4px 0 4px 34px; font-size: 13px; font-weight: 600">Open the screen</a></sc-if>
+</sc-for>
+</section>
+</sc-for>
+</div>
+</div>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', done: {} }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const s = this.state;
+const data = [["Prices and fees", "Set once on the Prices and fees screen. Every screen then shows the real amounts.", [{"title": "Booking fee per seat", "who": "You", "where": "Distributor billing, Website: for distributors, Create campaign, Pledge and 3 more", "href": "AdminPrices.dc.html"}, {"title": "Seat price per show", "who": "Cinemas", "where": "Accept a transferred ticket (friend), Admin: fan record and support actions, Transfer a ticket (sender), Pledge and 4 more", "href": "CinemaRules.dc.html"}, {"title": "Distributor price per verified fan", "who": "You", "where": "Creator dashboard, Creator payouts, Email layouts, Legal pages", "href": "AdminPrices.dc.html"}, {"title": "Revenue split: cinema, distributor, FirstShow", "who": "You and partners", "where": "Cinema portal, Approve screening, Cinema booked screenings and payouts, Book a screening from the forecast", "href": "AdminPrices.dc.html"}, {"title": "Creator earnings per ticket", "who": "You", "where": "Creator codes and referrals", "href": "AdminPrices.dc.html"}, {"title": "Referral rewards: friend discount, fan credit, creator bonuses", "who": "You", "where": "Admin: referral rules and review, Invite friends (fan referrals), Admin: fan record and support actions, Pledge and 1 more", "href": "AdminReferrals.dc.html"}, {"title": "Creator screening limits: deposit, price cap, payout timing", "who": "You", "where": "Admin prices and fees, Creator prices and promotion", "href": "AdminPrices.dc.html"}, {"title": "Cinema hire prices per slot", "who": "Cinemas", "where": "Set by each cinema in Private hire", "href": "CinemaHire.dc.html"}, {"title": "Totals and sample amounts", "who": "Built in", "where": "Admin: fan record and support actions, WhatsApp alerts and assistant, Distributor billing, Screening moved and 14 more", "href": ""}]], ["Timings and promises", "Times we promise to fans and partners. Pick ones you can always keep.", [{"title": "Payout timing for cinemas and creators", "who": "You", "where": "Cinema portal, Email layouts", "href": "AdminPrices.dc.html"}, {"title": "Refund time to cards", "who": "Payment provider", "where": "Screening moved", "href": ""}, {"title": "Support reply and review times", "who": "You", "where": "Book a screening from the forecast, Help centre, Sign up (distributor, creator, cinema)", "href": ""}, {"title": "Data deletion and legal response times", "who": "Lawyer", "where": "Your account, Admin: fans", "href": ""}]], ["Company and payments", "Needed before any money moves.", [{"title": "Register the company (UK) and add its name and address", "who": "You", "where": "Email layouts, Distributor team and settings, Legal pages", "href": ""}, {"title": "VAT number, if registered", "who": "Accountant", "where": "Cinema team and settings, Distributor team and settings", "href": ""}, {"title": "Choose the payment provider and confirm it supports your company", "who": "You", "where": "Accept a transferred ticket (friend), Secure payment", "href": ""}, {"title": "Bank account for payouts and invoices", "who": "You", "where": "Distributor billing, Creator payouts", "href": ""}, {"title": "Support email address", "who": "You", "where": "Legal pages", "href": ""}, {"title": "Tax wording on invoices and statements", "who": "Accountant", "where": "Creator payouts", "href": ""}]], ["Real content", "Sample names in the designs. Real ones come from live data.", [{"title": "Pick the film and 1 or 2 cities for the one-week test", "who": "You", "where": "Accept a transferred ticket (friend), Admin, Admin: fan record and support actions, Admin: films and 50 more", "href": ""}, {"title": "Sign the first distributor", "who": "You", "where": "Distributor billing, Book a screening from the forecast, Create campaign, Creator: hire a screen and 9 more", "href": ""}, {"title": "Sign the first cinemas", "who": "You", "where": "Accept a transferred ticket (friend), WhatsApp alerts and assistant, Door check-in (cinema staff), Cinema portal and 20 more", "href": ""}, {"title": "Invite the first creators", "who": "You", "where": "Creator rankings, Notification inbox", "href": ""}, {"title": "Cast and director for each film", "who": "Distributor", "where": "Create campaign, FirstShow Forecast", "href": ""}, {"title": "UK streaming service names for alerts", "who": "Distributor", "where": "Release calendar", "href": ""}]], ["Translations to check", "A native speaker reads each page on a phone, not just the text.", [{"title": "Urdu: landing page, film, pledge, ticket, My films", "who": "Native speaker", "where": "Landing page in Urdu, Film page in Urdu, Pledge in Urdu, Ticket in Urdu, My films in Urdu", "href": "HomeUrdu.dc.html"}, {"title": "Hindi landing page", "who": "Native speaker", "where": "Landing page in Hindi", "href": "HomeHindi.dc.html"}, {"title": "Punjabi landing page in Shahmukhi and Gurmukhi", "who": "2 native speakers", "where": "Landing page in Punjabi", "href": "HomePunjabi.dc.html"}, {"title": "WhatsApp alerts in Urdu, Hindi and Punjabi", "who": "Native speaker", "where": "WhatsApp alerts, Alert templates", "href": "Templates.dc.html"}]], ["Legal and rules", "Have a UK lawyer review these before taking the first card.", [{"title": "Pledge terms: save card now, charge only if booked", "who": "Lawyer", "where": "Legal pages", "href": "Legal.dc.html"}, {"title": "Refund, cancellation and ticket transfer terms (face value only)", "who": "Lawyer", "where": "Transfer a ticket, Show moved, Legal", "href": "Legal.dc.html"}, {"title": "Creator screening terms: creator is the seller, refunds if cancelled, full price shown up front", "who": "Lawyer", "where": "Creator screenings, Fan creator screening page", "href": "CreatorScreeningFan.dc.html"}, {"title": "Referral terms: credit is not cash, limits, fraud rules", "who": "Lawyer", "where": "Invite friends, Admin referrals", "href": "Refer.dc.html"}, {"title": "Privacy notice and ICO registration (UK GDPR)", "who": "You and lawyer", "where": "Legal, Account, Admin fan record", "href": ""}, {"title": "Cookie banner and choices (PECR)", "who": "Lawyer", "where": "Cookie choices", "href": "Cookies.dc.html"}, {"title": "WhatsApp opt-in wording and Meta template approval", "who": "You", "where": "Verify, Alert templates", "href": "Templates.dc.html"}, {"title": "Creator ad labelling (ASA and CMA guidance)", "who": "You", "where": "Creator codes and referrals", "href": "CreatorReferrals.dc.html"}, {"title": "YouTube and Google Trends terms for forecast inputs", "who": "You", "where": "Admin forecast accuracy", "href": "ForecastAdmin.dc.html"}]], ["Design check", "Click through every screen before building it.", [{"title": "Click every screen and button on a real phone", "who": "You", "where": "All 77 screens", "href": ""}, {"title": "Check text fits on small phones and in Urdu", "who": "You", "where": "Fan screens, Urdu screens", "href": ""}, {"title": "Check colour contrast and screen-reader labels", "who": "Designer", "where": "All screens", "href": ""}]]];
+let doneCount = 0, total = 0;
+const groups = data.map(([title, note, its], gi) => {
+let d = 0;
+const items = its.map((it, ii) => {
+const key = gi + '.' + ii, on = !!s.done[key];
+total++; if (on) { d++; doneCount++; }
+return { ...it, on: on ? 'true' : 'false', box: on ? '#F5B83D' : '#6E6880', fill: on ? '#F5B83D' : 'transparent', tick: on ? '1' : '0',
+strike: on ? 'line-through' : 'none', fg: on ? '#B3ADC0' : '#F4EFE6', line: ii === 0 ? 'transparent' : '#332F40', hasLink: !!it.href,
+toggle: () => this.setState({ done: { ...s.done, [key]: !on } }) };
+});
+return { title, note, items, count: d + ' of ' + its.length };
+});
+return { groups, doneCount: String(doneCount), total: String(total), pct: Math.round(doneCount / total * 100) + '%', toast: s.toast, toastOn: !!s.toast };
+}
+}
+</script>
+</body>
+</html>

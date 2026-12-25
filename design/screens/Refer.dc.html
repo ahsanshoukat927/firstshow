@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invite friends</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1000px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 28px; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Account.dc.html" aria-label="Back to account" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1C28; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Invite friends</div>
+</div>
+<div style="padding: 20px; border-radius: 16px; background: #2A2314; border: 1px solid #F5B83D">
+<div style="font-size: 13px; font-weight: 600; color: #F5B83D">Day One Family referrals</div>
+<h1 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.200">Bring a friend. You both save.</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.500; color: #F4EFE6">Your friend gets [FRIEND DISCOUNT] off their booking fee. You get [CREDIT] booking credit when their screening is booked and charged.</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<label for="reflink" style="font-size: 14px; font-weight: 600">Your invite link</label>
+<div style="display: flex; gap: 8px">
+<input id="reflink" type="text" readonly value="firstshow.live/i/ahsan-k4" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #332F40; background: #14121A; color: #F4EFE6; font: 400 15px Inter, sans-serif">
+<button onClick="{{copyLink}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #F5B83D; background: transparent; color: #F5B83D; font: 600 14px Inter, sans-serif">Copy</button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="color: #B3ADC0">Or friends type your code at pledge</span><button onClick="{{copyCode}}" aria-label="Copy code AHSANK4" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px dashed #F5B83D; background: transparent; color: #F4EFE6; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: 1px">AHSANK4</button></div>
+<a href="SharePreview.dc.html" style="min-height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Share on WhatsApp</a>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 14px"><div style="font-size: 12px; color: #B3ADC0">Friends joined</div><div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">4</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 14px"><div style="font-size: 12px; color: #B3ADC0">Credit earned</div><div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">[CREDIT] × 1</div></div>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; padding: 16px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Crowd Starter badge</span><span style="color: #B3ADC0">4 of 5 friends</span></div>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" aria-label="Friends toward badge" style="margin-top: 10px; height: 8px; border-radius: 4px; background: #332F40"><div style="width: 80%; height: 8px; border-radius: 4px; background: #F5B83D"></div></div>
+<div style="margin-top: 8px; font-size: 13px; color: #B3ADC0">1 more friend who verifies their number earns the badge on your Day One Family profile.</div>
+</div>
+<div role="tablist" aria-label="Referral details" style="display: flex; gap: 6px; padding: 4px; border-radius: 24px; border: 1px solid #332F40">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex: 1; min-height: 40px; border-radius: 20px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{showFriends}}" hint-placeholder-val="{{true}}">
+<ul style="margin: 0; padding: 0; list-style: none; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; overflow: hidden">
+<sc-for list="{{friends}}" as="f" hint-placeholder-count="4">
+<li style="padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-top: 1px solid {{f.line}}">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 18px; background: #2B2738; color: #D5CFE0; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{f.initial}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{f.name}}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #B3ADC0">{{f.note}}</span></span>
+<span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{f.bg}}; color: {{f.fg}}">{{f.status}}</span>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{showRules}}" hint-placeholder-val="{{false}}">
+<ol style="margin: 0; padding: 16px 16px 16px 36px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.500">
+<li>Your friend opens your link or types your code, and verifies their own WhatsApp number.</li>
+<li>They pledge for any film. Their discount comes off the booking fee.</li>
+<li>When that screening is booked and their card is charged, your credit is added.</li>
+<li>No credit if the target is missed, the pledge is cancelled, or the friend was already on FirstShow.</li>
+<li>Credit pays booking fees, lasts 12 months and can’t be swapped for cash. Up to 10 friends a month.</li>
+</ol>
+</sc-if>
+<a href="Legal.dc.html" style="font-size: 13px; min-height: 44px; display: flex; align-items: center">Referral terms</a>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '', tab: 'friends' }; }
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const done = { bg: '#173326', fg: '#9BE5BC' }, wait = { bg: '#2A2314', fg: '#F5B83D' }, idle = { bg: '#2B2738', fg: '#D5CFE0' };
+const list = [
+{ name: 'Sara K.', note: 'Booked · [FILM TITLE ONE], Leicester', status: 'Credit added', ...done },
+{ name: 'Bilal R.', note: 'Pledged · Birmingham, 112 of 190', status: 'Waiting', ...wait },
+{ name: 'Hina A.', note: 'Verified, no pledge yet', status: 'Joined', ...idle },
+{ name: 'Omar S.', note: 'Target missed · nothing charged', status: 'No credit', ...idle }
+];
+const tab = this.state.tab;
+const on = { bg: '#F5B83D', fg: '#1A1408' }, off = { bg: 'transparent', fg: '#F4EFE6' };
+return {
+friends: list.map((f, i) => ({ ...f, initial: f.name[0], line: i === 0 ? 'transparent' : '#332F40' })),
+tabs: [['friends', 'Your friends'], ['rules', 'How it works']].map(([k, label]) => ({ label, sel: tab === k ? 'true' : 'false', ...(tab === k ? on : off), pick: () => this.setState({ tab: k }) })),
+showFriends: tab === 'friends', showRules: tab === 'rules',
+copyLink: () => this.flash('Invite link copied'), copyCode: () => this.flash('Code AHSANK4 copied'),
+toast: this.state.toast, toastOn: !!this.state.toast
+};
+}
+}
+</script>
+</body>
+</html>

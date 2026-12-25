@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Film page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="position: relative; height: 190px; flex-shrink: 0; background: #2B2738; display: flex; align-items: center; justify-content: center">
+<a href="Main.dc.html" aria-label="Back to discover" style="position: absolute; top: 16px; left: 16px; width: 44px; height: 44px; border-radius: 22px; background: #14121A; display: flex; align-items: center; justify-content: center; color: #F4EFE6">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<button aria-label="Play official trailer" style="width: 64px; height: 64px; border-radius: 32px; border: 0; background: #F5B83D; color: #1A1408; display: flex; align-items: center; justify-content: center" onClick="{{act0}}">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<div style="position: absolute; bottom: 12px; left: 16px; font-size: 12px; color: #B3ADC0">Official trailer, embedded from YouTube</div>
+</div>
+<div style="flex: 1; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.150">[FILM TITLE ONE]</h1>
+<div style="margin-top: 6px; font-size: 14px; color: #B3ADC0">Urdu · Drama · 2h 14m · Releases 18 Dec</div>
+</div>
+<a href="Record.dc.html" style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40; text-decoration: none; color: #F4EFE6">
+<div style="width: 76px; height: 76px; border-radius: 16px; background: #F5B83D; color: #1A1408; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{bigSize}}; line-height: 1">{{big}}</div>
+<div style="margin-top: 4px; font-size: 11px; font-weight: 600">{{bigUnit}}</div>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{scoreTitle}}</div>
+<div style="margin-top: 4px; font-size: 13px; line-height: 1.450; color: #B3ADC0">{{scoreSub}}</div>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 600; color: #F5B83D">How the score works</div>
+</div>
+</a>
+<div style="padding: 16px; border-radius: 14px; background: #1F1C28; border: 1px solid #F5B83D">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Bring it to Birmingham</div>
+<div style="font-size: 13px; color: #B3ADC0">19 days left</div>
+</div>
+<div style="margin-top: 12px; height: 10px; border-radius: 5px; background: #332F40; overflow: hidden"><div style="width: 62%; height: 10px; border-radius: 5px; background: #F5B83D"></div></div>
+<div style="margin-top: 10px; display: flex; justify-content: space-between; font-size: 14px">
+<span><span style="font-weight: 600; color: #F5B83D">93</span> of 150 fans pledged</span>
+<span style="color: #B3ADC0">57 to go</span>
+</div>
+<div style="margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #2A2314; font-size: 13px; line-height: 1.450; color: #F4EFE6">{{cityLine}}</div>
+</div>
+<div style="font-size: 13px; color: #B3ADC0; display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FD39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.500 4.500L19 7"/></svg>
+Approved by the UK distributor for this city
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<a href="ShowTimes.dc.html" style="min-height: 52px; border-radius: 26px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Pledge to bring it here</a>
+<div style="display: flex; gap: 10px">
+<a href="Verify.dc.html" style="flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Pre-save</a>
+<a href="Predict.dc.html" style="flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid #F4EFE6; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Call it</a>
+</div>
+</div>
+</div>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["Forecast","Demand so far"],"default":"Forecast"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+const trained = (this.props.stage ?? 'Forecast') === 'Forecast';
+return trained ? {
+big: '82', bigSize: '30px', bigUnit: 'Hit Score',
+scoreTitle: 'Strong demand',
+scoreSub: 'Based on 1,284 verified fans in 9 UK cities, compared with 52 past releases. Also counts trailer and search interest, and other films opening the same weekend.',
+cityLine: '62% chance Birmingham gets a screening. 40 more pledges takes it to 90%.'
+} : {
+big: '1,284', bigSize: '20px', bigUnit: 'verified fans',
+scoreTitle: 'Demand so far',
+scoreSub: 'Across 9 UK cities. Pledges are coming faster than for most films this month.',
+cityLine: 'At today’s pace, Birmingham reaches 150 in about 6 days.'
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Official trailer plays here, embedded from YouTube') };
+}
+}
+</script>
+</body>
+</html>

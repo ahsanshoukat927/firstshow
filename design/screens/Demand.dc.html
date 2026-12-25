@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Distributor demand map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #14121A; color: #F4EFE6; font-family: Inter, sans-serif">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 14px 32px; border-bottom: 1px solid #332F40; background: #1F1C28">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 32 24" style="vertical-align: -3px; margin-right: 8px"><path fill="#F5B83D" d="M4 0h24a4 4 0 0 1 4 4v4.500a3.500 3.500 0 0 0 0 7V20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4.500a3.500 3.500 0 0 0 0-7V4a4 4 0 0 1 4-4z"/><path fill="#1F1C28" d="M13 6.500v11l9-5.500z"/></svg>First<span style="color: #F5B83D">Show</span> <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; color: #B3ADC0">for distributors</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1">
+<a href="Demand.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; background: #2A2314; color: #F5B83D; font-size: 14px; font-weight: 600; text-decoration: none">Demand</a>
+<a href="Forecast.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Forecast</a>
+<a href="Campaign.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Campaigns</a>
+<a href="Screening.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Screenings</a>
+<a href="CreatorRank.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Creators</a>
+<a href="TrailerTest.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Tests</a>
+<a href="Billing.dc.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 8px; color: #F4EFE6; font-size: 14px; text-decoration: none">Billing</a>
+</nav>
+<a href="Inbox.dc.html" aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #F4EFE6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B83D; color: #1A1408; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<a href="SettingsDistributor.dc.html" style="min-height: 44px; padding: 0 8px; display: flex; align-items: center; color: #B3ADC0; font-size: 14px; text-decoration: none">[DISTRIBUTOR NAME] · Settings</a>
+</header>
+<main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 13px; color: #B3ADC0">Demand · sample data</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">[FILM TITLE ONE]</h1>
+<div style="margin-top: 4px; font-size: 14px; color: #B3ADC0">Releases 18 Dec · United Kingdom · 32 days to go</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #332F40; background: #1F1C28; color: #F4EFE6; font: 500 14px Inter, sans-serif" onClick="{{act0}}">Export CSV</button>
+<a href="Message.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 22px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 14px; text-decoration: none; display: flex; align-items: center">Message fans by city</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="padding: 18px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<div style="font-size: 13px; color: #B3ADC0">{{s.label}}</div>
+<div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px">{{s.value}}</div>
+<div style="margin-top: 4px; font-size: 13px; color: #B3ADC0">{{s.note}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0; padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Verified fans by city</h2>
+<div style="font-size: 13px; color: #B3ADC0; margin-bottom: 16px">Phone-verified pre-saves and pledges. Target is 150 pledges per city.</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #B3ADC0; font-size: 12px">
+<th style="padding: 8px 8px 8px 0; font-weight: 500">City</th><th style="padding: 8px; font-weight: 500">Pre-saves</th><th style="padding: 8px; font-weight: 500">Pledges</th><th style="padding: 8px; font-weight: 500; width: 34%">Progress to 150</th><th style="padding: 8px 0 8px 8px; font-weight: 500">Status</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #332F40">
+<td style="padding: 14px 8px 14px 0; font-weight: 600">{{c.city}}</td>
+<td style="padding: 14px 8px">{{c.saves}}</td>
+<td style="padding: 14px 8px">{{c.pledges}}</td>
+<td style="padding: 14px 8px"><div style="height: 8px; border-radius: 4px; background: #332F40; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #F5B83D; width: {{c.pct}}"></div></div></td>
+<td style="padding: 14px 0 14px 8px"><span style="padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}">{{c.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Needs your decision</h2>
+<div style="font-size: 14px; line-height: 1.500">Leicester reached 150 pledges. Approve a screening date so fans can be charged and ticketed.</div>
+<a href="Screening.dc.html" style="margin-top: 14px; min-height: 44px; border-radius: 22px; background: #F5B83D; color: #1A1408; font-weight: 600; font-size: 14px; text-decoration: none; display: flex; align-items: center; justify-content: center">Review Leicester screening</a>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #1F1C28; border: 1px solid #332F40">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">How fans want to watch</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span>In a cinema</span><span style="font-weight: 600">71%</span></div>
+<div style="display: flex; justify-content: space-between"><span>Either</span><span style="font-weight: 600">18%</span></div>
+<div style="display: flex; justify-content: space-between"><span>Streaming only</span><span style="font-weight: 600">11%</span></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px">
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><div style="max-width: 480px; padding: 12px 18px; border-radius: 12px; background: #F4EFE6; color: #1A1408; font: 600 14px/1.400 Inter, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg><span>{{toast}}</span></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { toast: '' }; }
+baseVals() {
+const ok = { bg: '#173326', fg: '#9BE5BC' }, open = { bg: '#2A2314', fg: '#F5B83D' }, low = { bg: '#2B2738', fg: '#D5CFE0' };
+return {
+stats: [
+{ label: 'Verified pre-saves', value: '1,284', note: 'Across 9 UK cities' },
+{ label: 'Pledged seats', value: '612', note: 'Cards saved, charged when booked' },
+{ label: 'Cities at target', value: '1 of 9', note: '2 more above 60%' },
+{ label: 'Cost this campaign', value: '[AMOUNT]', note: 'Billed per verified fan' }
+],
+cities: [
+{ city: 'Leicester', saves: 268, pledges: 153, pct: '100%', status: 'Target reached', ...ok },
+{ city: 'Birmingham', saves: 241, pledges: 95, pct: '63%', status: 'Open', ...open },
+{ city: 'Bradford', saves: 196, pledges: 92, pct: '61%', status: 'Open', ...open },
+{ city: 'Manchester', saves: 188, pledges: 74, pct: '49%', status: 'Open', ...open },
+{ city: 'London', saves: 302, pledges: 0, pct: '0%', status: 'Already booked', ...low },
+{ city: 'Glasgow', saves: 89, pledges: 31, pct: '21%', status: 'Open', ...open }
+]
+};
+}
+flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+renderVals() {
+const v = this.baseVals() || {};
+const t = (this.state && this.state.toast) || '';
+return { ...v, toast: t, toastOn: !!t, act0: () => this.flash('Demand by city exported as a CSV file') };
+}
+}
+</script>
+</body>
+</html>
