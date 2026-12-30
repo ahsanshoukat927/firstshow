@@ -1,0 +1,8 @@
+# No symlinks in node_modules, so installs also work on drives that don't support them (exFAT).
+nodeLinker: hoisted
+
+# Install scripts stay off: these packages ship prebuilt binaries.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  unrs-resolver: false

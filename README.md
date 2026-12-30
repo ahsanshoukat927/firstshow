@@ -1,2 +1,93 @@
-# firstshow
-Pre-release movie demand platform: pledge seats, book screenings when targets are met.
+# FirstShow
+
+Pre-release movie demand platform: fans pledge seats, and screenings are booked when targets are met.
+
+- `apps/web`: Next.js web app
+- `services/api`: FastAPI API, database migrations and Celery worker
+- `docker-compose.yml`: Postgres and Redis for local development
+- `docs/mvp.md`: what we are building, in order
+
+## Set up on Windows (once)
+
+Run everything in PowerShell.
+
+1. Install the tools, then open a new terminal:
+
+   ```powershell
+   winget install OpenJS.NodeJS.LTS
+   winget install pnpm.pnpm
+   winget install astral-sh.uv
+   winget install Docker.DockerDesktop
+   ```
+
+   You need Node 26. uv downloads the right Python by itself. Start Docker Desktop and wait until it says the engine is running. If it says virtualization is not detected, turn on Intel VT-x or AMD-V (SVM) in the BIOS, run `wsl --install --no-distribution` in an administrator PowerShell, and restart.
+
+2. Create your `.env` from the repo root:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Fill in the first three values. Choose any local password made of letters and numbers, and use it in both places:
+
+   | Variable | Value |
+   | --- | --- |
+   | `POSTGRES_PASSWORD` | `<password>` |
+   | `DATABASE_URL` | `postgresql+psycopg://firstshow:<password>@127.0.0.1:5433/firstshow` |
+   | `REDIS_URL` | `redis://127.0.0.1:6379/0` |
+
+   Leave the rest empty until the feature that needs them is built. Postgres uses port 5433 so it doesn't clash with one already installed on Windows. The password is set when the database is first created; changing it later means running `docker compose down -v`, which deletes the local data.
+
+3. Install packages:
+
+   ```powershell
+   pnpm --dir apps/web install
+   uv sync --directory services/api
+   ```
+
+## Run
+
+Start Postgres and Redis, then apply database migrations:
+
+```powershell
+docker compose up -d --wait
+uv run --directory services/api alembic upgrade head
+```
+
+Then use one terminal for each:
+
+```powershell
+# Web: http://localhost:3000
+pnpm --dir apps/web dev
+
+# API: http://localhost:8000/docs
+uv run --directory services/api uvicorn app.main:app --reload
+
+# Celery worker (only needed for timed jobs). Windows needs --pool=solo.
+uv run --directory services/api celery -A app.worker:celery_app worker --pool=solo --loglevel=info
+```
+
+<http://localhost:8000/health/ready> shows whether the API can reach Postgres and Redis.
+
+Stop Postgres and Redis with `docker compose down`. Data is kept.
+
+## Lint and test
+
+GitHub Actions runs these on every pull request and every push to `main`. The API tests need Postgres and Redis running.
+
+```powershell
+pnpm --dir apps/web lint
+pnpm --dir apps/web typecheck
+pnpm --dir apps/web test
+pnpm --dir apps/web build
+
+uv run --directory services/api ruff check .
+uv run --directory services/api ruff format --check .
+uv run --directory services/api pytest
+```
+
+## New database migration
+
+```powershell
+uv run --directory services/api alembic revision --autogenerate -m "add films"
+```
