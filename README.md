@@ -57,7 +57,7 @@ uv run --directory services/api alembic upgrade head
 Then use one terminal for each:
 
 ```powershell
-# Web: http://localhost:3000
+# Web: http://localhost:3000 (UI components: /dev/components)
 pnpm --dir apps/web dev
 
 # API: http://localhost:8000/docs

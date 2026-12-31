@@ -1,1 +1,25 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  body {
+    background: var(--night);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  a {
+    color: var(--amber);
+  }
+
+  a:hover {
+    color: var(--amber-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+}
