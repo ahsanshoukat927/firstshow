@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* Loading blocks appear only if loading takes longer than 300 ms. */
+@utility appear-late {
+  animation: appear-late 0s 300ms both;
+}
+
+@keyframes appear-late {
+  from {
+    visibility: hidden;
+  }
+}
+
 @layer base {
   body {
     background: var(--night);

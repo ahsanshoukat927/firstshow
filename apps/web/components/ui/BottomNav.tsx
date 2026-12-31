@@ -26,6 +26,8 @@ export function BottomNav({ hrefs, current, className }: BottomNavProps) {
         <Link
           key={key}
           href={hrefs[key]}
+          // Turn back on when My films and Tickets exist: until then it only fetches 404s.
+          prefetch={false}
           aria-current={key === current ? "page" : undefined}
           className={cn(
             "flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-caption leading-[1.5]",

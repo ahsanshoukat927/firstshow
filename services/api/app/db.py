@@ -1,8 +1,9 @@
+from collections.abc import Iterator
 from datetime import datetime
 from functools import lru_cache
 
 from sqlalchemy import ARRAY, DateTime, Engine, MetaData, Text, create_engine
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Session
 
 from app.config import get_settings
 
@@ -34,3 +35,8 @@ def get_engine() -> Engine:
         pool_pre_ping=True,
         connect_args={"connect_timeout": 3},
     )
+
+
+def get_session() -> Iterator[Session]:
+    with Session(get_engine()) as session:
+        yield session

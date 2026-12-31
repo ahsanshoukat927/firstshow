@@ -1,32 +1,11 @@
 """Rules the database itself must enforce, whatever the application code does."""
 
-import uuid
-from datetime import UTC, datetime
-
 import pytest
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import (
-    Base,
-    Cinema,
-    City,
-    Film,
-    FilmCity,
-    FilmRights,
-    Organization,
-    Pledge,
-    Presave,
-    Screen,
-    ShowTime,
-    User,
-)
-
-
-def add[T: Base](db: Session, row: T) -> T:
-    db.add(row)
-    db.flush()
-    return row
+from app.models import Base, Film, FilmCity, Pledge, Presave, ShowTime, User
+from tests.factories import add, make_city, make_film, make_show, make_user, open_city
 
 
 def rejects(db: Session, row: Base, constraint: str) -> None:
@@ -35,66 +14,19 @@ def rejects(db: Session, row: Base, constraint: str) -> None:
         db.flush()
 
 
-def make_city(db: Session, country_code: str = "GB") -> City:
-    slug = f"test-{uuid.uuid4()}"
-    return add(
-        db, City(slug=slug, name="City", country_code=country_code, timezone="Europe/London")
-    )
-
-
-def make_film(db: Session) -> Film:
-    return add(db, Film(slug=f"test-{uuid.uuid4()}", title="[FILM TITLE ONE]", language="ur"))
-
-
-def make_user(db: Session) -> User:
-    return add(db, User(email=f"{uuid.uuid4()}@example.com"))
-
-
 @pytest.fixture
 def film_city(db: Session) -> FilmCity:
-    """A film with UK rights, added to a UK city."""
-    film, city = make_film(db), make_city(db)
-    distributor = add(db, Organization(type="distributor", name="[DISTRIBUTOR A]"))
-    add(db, FilmRights(film_id=film.id, organization_id=distributor.id, country_code="GB"))
-    return add(
-        db,
-        FilmCity(film_id=film.id, city_id=city.id, country_code="GB", distributor_minimum=100),
-    )
+    return open_city(db, make_film(db), make_city(db))
 
 
 @pytest.fixture
-def screen(db: Session, film_city: FilmCity) -> Screen:
-    owner = add(db, Organization(type="cinema", name="[CINEMA A]"))
-    cinema = add(db, Cinema(organization_id=owner.id, city_id=film_city.city_id, name="[CINEMA A]"))
-    return add(db, Screen(cinema_id=cinema.id, name="Screen 4", seats=320))
+def show_time(db: Session, film_city: FilmCity) -> ShowTime:
+    return make_show(db, film_city, cinema_minimum=150, distributor_minimum=190)
 
 
-@pytest.fixture
-def show_time(db: Session, film_city: FilmCity, screen: Screen) -> ShowTime:
-    return add(
-        db,
-        ShowTime(
-            film_city_id=film_city.id,
-            screen_id=screen.id,
-            starts_at=datetime(2027, 3, 13, 19, 30, tzinfo=UTC),
-            cinema_minimum=150,
-            distributor_minimum=190,
-        ),
-    )
-
-
-def test_tc_09_target_is_the_higher_minimum(db: Session, show_time: ShowTime):
+def test_tc_09_target_is_the_higher_minimum(db: Session, film_city: FilmCity, show_time: ShowTime):
     assert show_time.target_seats == 190
-    quieter = add(
-        db,
-        ShowTime(
-            film_city_id=show_time.film_city_id,
-            screen_id=show_time.screen_id,
-            starts_at=datetime(2027, 3, 14, 15, 0, tzinfo=UTC),
-            cinema_minimum=80,
-            distributor_minimum=50,
-        ),
-    )
+    quieter = make_show(db, film_city, cinema_minimum=80, distributor_minimum=50)
     assert quieter.target_seats == 80
 
 
@@ -123,7 +55,7 @@ def test_changing_the_city_minimum_leaves_open_show_times_alone(
 
 def test_a_city_needs_film_rights_in_its_country(db: Session, film_city: FilmCity):
     no_rights = FilmCity(
-        film_id=make_film(db).id,
+        film_id=add(db, Film(slug="test-no-rights", title="[FILM TITLE SIX]", language="ur")).id,
         city_id=film_city.city_id,
         country_code="GB",
         distributor_minimum=100,
@@ -133,7 +65,7 @@ def test_a_city_needs_film_rights_in_its_country(db: Session, film_city: FilmCit
     # UK rights don't open a Canadian city, even if it is labelled GB.
     abroad = FilmCity(
         film_id=film_city.film_id,
-        city_id=make_city(db, "CA").id,
+        city_id=make_city(db, country_code="CA").id,
         country_code="GB",
         distributor_minimum=100,
     )
