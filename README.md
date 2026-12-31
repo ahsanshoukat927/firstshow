@@ -28,13 +28,14 @@ Run everything in PowerShell.
    Copy-Item .env.example .env
    ```
 
-   Keep `APP_ENV=local` and fill in the next three values. Choose any local password made of letters and numbers, and use it in both places:
+   Keep `APP_ENV=local` and `CODE_DELIVERY=console`, and fill in the values below. Choose any local password made of letters and numbers, and use it in both places:
 
    | Variable | Value |
    | --- | --- |
    | `POSTGRES_PASSWORD` | `<password>` |
    | `DATABASE_URL` | `postgresql+psycopg://firstshow:<password>@127.0.0.1:5433/firstshow` |
    | `REDIS_URL` | `redis://127.0.0.1:6379/0` |
+   | `AUTH_SECRET` | A random value. Make one with `uv run --no-project python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 
    Leave the rest empty until the feature that needs them is built. Postgres uses port 5433 so it doesn't clash with one already installed on Windows. The password is set when the database is first created; changing it later means running `docker compose down -v`, which deletes the local data.
 
@@ -75,7 +76,21 @@ uv run --directory services/api celery -A app.worker:celery_app worker --pool=so
 
 <http://localhost:8000/health/ready> shows whether the API can reach Postgres and Redis.
 
+To sign in, use any number from Ofcom's test range, such as `07700 900123`. The code appears in the API's terminal; nothing is sent. Use Chrome, Edge or Firefox: Safari does not keep secure cookies on `http://localhost`.
+
 The web app expects the API at `http://127.0.0.1:8000`. To use another address, set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local`.
+
+### Sending real codes
+
+`CODE_DELIVERY` in the API's environment chooses how sign-in codes are sent. The API refuses to start if a value it needs is missing.
+
+| Value | Sends by | Needs |
+| --- | --- | --- |
+| `console` | The API's terminal. Local only | Nothing |
+| `whatsapp` | WhatsApp Cloud API. Email also works if its values are set | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and an approved authentication template |
+| `email` | Resend. Fans sign in with an email address | `EMAIL_API_KEY`, `EMAIL_FROM` |
+
+Outside your computer, also set `AUTH_SECRET`, and the same random `WEB_API_KEY` in the API and the web app. The web app uses it to pass on each visitor's IP address, which limits how many codes one address can ask for.
 
 Stop Postgres and Redis with `docker compose down`. Data is kept.
 

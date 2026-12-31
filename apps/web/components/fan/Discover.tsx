@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ReactNode, Suspense } from "react";
 
@@ -15,9 +16,11 @@ export async function Films({ city, language }: { city: City; language?: Languag
   return <FilmList films={await getFilms(city.slug, language)} city={city} language={language} />;
 }
 
-export async function Discover({ searchParams }: { searchParams: Promise<Search> }) {
+type DiscoverProps = { searchParams: Promise<Search>; signedIn?: boolean };
+
+export async function Discover({ searchParams, signedIn }: DiscoverProps) {
   const [search, cities] = await Promise.all([searchParams, getCities()]);
-  // Until fans can sign in and set a home city, start with the first one.
+  // Until fans can set a home city, start with the first one.
   const city = cities.find((c) => c.slug === search.city) ?? cities[0];
   const language = LANGUAGES.find((l) => l === search.lang);
   if (!city) return <NoFilms />;
@@ -26,7 +29,10 @@ export async function Discover({ searchParams }: { searchParams: Promise<Search>
   return (
     <>
       <Header>
-        <CityPicker cities={cities} {...filters} />
+        <div className="flex items-center gap-1">
+          <CityPicker cities={cities} {...filters} />
+          <AccountLink signedIn={signedIn} />
+        </div>
       </Header>
       <main className="flex flex-1 flex-col px-5 pb-5">
         <Intro />
@@ -47,6 +53,19 @@ function Header({ children }: { children?: ReactNode }) {
       <Logo />
       {children}
     </header>
+  );
+}
+
+function AccountLink({ signedIn }: { signedIn?: boolean }) {
+  const t = useTranslations("Account");
+  return (
+    <Link
+      href={signedIn ? "/account" : "/sign-in"}
+      prefetch={false}
+      className="-me-2 inline-flex min-h-touch-min min-w-touch-min items-center justify-center px-2 text-body font-medium"
+    >
+      {t(signedIn ? "link" : "signIn")}
+    </Link>
   );
 }
 

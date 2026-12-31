@@ -21,7 +21,15 @@ test("shows the film, its closest show time and both actions", () => {
   expect(
     screen.getByRole("link", { name: "Pledge to bring it here" }).getAttribute("href"),
   ).toBe("/films/film-one/show-times?city=birmingham");
-  expect(screen.getByRole("link", { name: "Pre-save" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Pre-save" }).getAttribute("href")).toBe(
+    "/films/film-one/pre-save?city=birmingham",
+  );
+});
+
+test("a film the fan has pre-saved says so and lets them change it", () => {
+  renderScreen(<FilmScreen film={film} preSaved />);
+  expect(page()).toContain("You’ve pre-saved this film.");
+  expect(screen.getByRole("link", { name: "Change your pre-save" })).toBeTruthy();
 });
 
 test("TC-06: shows demand so far, never a forecast", () => {
