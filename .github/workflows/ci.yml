@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Throwaway database that exists only while this job runs.
+      POSTGRES_PASSWORD: ci-only
+      DATABASE_URL: postgresql+psycopg://firstshow:ci-only@127.0.0.1:5433/firstshow
+      REDIS_URL: redis://127.0.0.1:6379/0
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: services/api/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Start Postgres and Redis
+        run: docker compose up -d --wait
+        working-directory: .
+      - run: uv run pytest
+      - name: Check the Celery worker starts
+        run: |
+          uv run celery -A app.worker:celery_app worker --loglevel=info --detach --logfile=worker.log
+          for _ in $(seq 15); do uv run celery -A app.worker:celery_app inspect ping && exit 0; sleep 1; done
+          cat worker.log; exit 1

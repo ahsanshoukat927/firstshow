@@ -21,3 +21,8 @@ venv/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Tool output
+*.tsbuildinfo
+next-env.d.ts
+.ruff_cache/
