@@ -34,6 +34,8 @@ def get_engine() -> Engine:
         get_settings().database_url.get_secret_value(),
         pool_pre_ping=True,
         connect_args={"connect_timeout": 3},
+        # Keeps phone numbers and emails out of error messages and logs.
+        hide_parameters=True,
     )
 
 

@@ -137,10 +137,11 @@ def test_demand_counts_each_verified_fan_once_across_the_country(client: TestCli
     film = make_film(db)
     show = make_show(db, open_city(db, film, one))
     open_city(db, film, two)
-    pledger, saver, unverified = make_user(db), make_user(db), make_user(db)
-    unverified.verified_at = None
+    pledger, saver, email_only = (make_user(db) for _ in range(3))
+    email_only.phone_verified_at = None
+    email_only.email, email_only.email_verified_at = "fan@example.com", NOW
     pledge(db, show, 2, user_id=pledger.id)
-    for user, city in ((pledger, one), (saver, two), (unverified, two)):
+    for user, city in ((pledger, one), (saver, two), (email_only, two)):
         add(db, Presave(user_id=user.id, film_id=film.id, city_id=city.id, format="cinema"))
 
     film_page = client.get(f"/v1/films/{film.slug}", params={"city": one.slug}).json()
@@ -151,7 +152,7 @@ def test_tc_06_no_forecast_and_no_fan_details_are_returned(client: TestClient, d
     film = make_film(db)
     pledge(db, make_show(db, open_city(db, film, make_city(db))), 2)
     body = client.get(f"/v1/films/{film.slug}").text
-    for word in ("score", "forecast", "chance", "example.com", "user"):
+    for word in ("score", "forecast", "chance", "+44", "user"):
         assert word not in body
 
 

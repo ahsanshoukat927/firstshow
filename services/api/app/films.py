@@ -69,7 +69,7 @@ class FilmSummary(BaseModel):
 
 
 class Demand(BaseModel):
-    """Verified fans who pre-saved or pledged, in the city's country."""
+    """Fans with a verified phone who pre-saved or pledged, in the city's country."""
 
     verified_fans: int
     cities: int
@@ -195,7 +195,7 @@ def get_demand(session: Session, film_id: uuid.UUID, country_code: str) -> Deman
         select(func.count(fans.c.user_id.distinct()), func.count(fans.c.city_id.distinct()))
         .join(User, User.id == fans.c.user_id)
         .join(City, City.id == fans.c.city_id)
-        .where(User.verified_at.is_not(None), City.country_code == country_code)
+        .where(User.phone_verified_at.is_not(None), City.country_code == country_code)
     ).one()
     return Demand(verified_fans=verified_fans, cities=cities)
 

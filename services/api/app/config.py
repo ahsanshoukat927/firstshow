@@ -20,6 +20,21 @@ class Settings(BaseSettings):
     # Production unless told otherwise, so local-only commands refuse to run by default.
     app_env: Literal["local", "staging", "production"] = "production"
 
+    # How sign-in codes are sent. "console" prints them, and only works locally.
+    code_delivery: Literal["whatsapp", "email", "console"] | None = None
+    # Keys the hashes of sign-in codes. At least 32 random characters.
+    auth_secret: SecretStr | None = None
+    # Shared with the web app, so the API can trust the visitor's IP address it passes on.
+    web_api_key: SecretStr | None = None
+
+    whatsapp_token: SecretStr | None = None
+    whatsapp_phone_id: str | None = None
+    whatsapp_code_template: str = "sign_in_code"
+    whatsapp_code_language: str = "en_GB"
+    whatsapp_api_version: str = "v27.0"
+    email_api_key: SecretStr | None = None
+    email_from: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -25,6 +25,7 @@ from app.models import (
     Presave,
     Screen,
     ShowTime,
+    SignInSession,
     User,
 )
 
@@ -69,6 +70,7 @@ def reset(session: Session) -> None:
         (Screen, Screen.cinema_id.in_(cinemas)),
         (Cinema, Cinema.organization_id.in_(organizations)),
         (Organization, Organization.name.startswith(NAME_PREFIX)),
+        (SignInSession, SignInSession.user_id.in_(users)),
         (User, User.email.endswith(EMAIL_DOMAIN)),
     ):
         session.execute(
@@ -108,7 +110,13 @@ def load(session: Session, now: datetime) -> None:
     birmingham_screen = add_screen(birmingham, "Screen 4", 320)
     london_screen = add_screen(london, "Screen 1", 280)
     fans = [
-        User(email=f"fan-{n}{EMAIL_DOMAIN}", name=f"Sample Fan {n}", verified_at=now)
+        # Phone numbers from the range Ofcom reserves for fiction, so none is real.
+        User(
+            phone_e164=f"+447700900{799 + n}",
+            phone_verified_at=now,
+            email=f"fan-{n}{EMAIL_DOMAIN}",
+            name=f"Sample Fan {n}",
+        )
         for n in range(1, 201)
     ]
     session.add_all(fans)

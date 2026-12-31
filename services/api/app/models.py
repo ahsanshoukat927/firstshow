@@ -172,13 +172,30 @@ class User(Row):
         CheckConstraint(r"phone_e164 ~ '^\+[1-9][0-9]{6,14}$'", name="phone_e164"),
         # Stored in lower case, so one address can't make two accounts.
         CheckConstraint("email = lower(email)", name="email"),
+        CheckConstraint(
+            "phone_verified_at IS NULL OR phone_e164 IS NOT NULL", name="phone_verified_at"
+        ),
+        CheckConstraint("email_verified_at IS NULL OR email IS NOT NULL", name="email_verified_at"),
     )
 
     phone_e164: Mapped[str | None] = mapped_column(unique=True)
     email: Mapped[str | None] = mapped_column(unique=True)
     name: Mapped[str | None]
     language: Mapped[str] = mapped_column(server_default="en")
-    verified_at: Mapped[datetime | None]
+    # Only a verified phone makes a "verified fan", the kind distributors pay for.
+    phone_verified_at: Mapped[datetime | None]
+    email_verified_at: Mapped[datetime | None]
+
+
+class SignInSession(Row):
+    """One signed-in device. Deleting a user's rows signs them out everywhere."""
+
+    __tablename__ = "sessions"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    # The token itself is only in the fan's cookie.
+    token_hash: Mapped[str] = mapped_column(unique=True)
+    expires_at: Mapped[datetime]
 
 
 class Presave(Row):
@@ -186,12 +203,19 @@ class Presave(Row):
     __table_args__ = (
         UniqueConstraint("user_id", "film_id"),
         one_of("format", "cinema", "streaming", "either"),
+        one_of("alerts_channel", "whatsapp", "email"),
+        CheckConstraint(
+            "(alerts_agreed_at IS NULL) = (alerts_channel IS NULL)", name="alerts_agreement"
+        ),
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     film_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("films.id"), index=True)
     city_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cities.id"), index=True)
     format: Mapped[str]
+    # When the fan agreed to alerts about this film, and where. Empty if they did not.
+    alerts_agreed_at: Mapped[datetime | None]
+    alerts_channel: Mapped[str | None]
 
 
 class Pledge(Row):
