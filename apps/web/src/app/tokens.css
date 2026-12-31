@@ -1,0 +1,179 @@
+/* Every value here comes from design/system/tokens.json. tokens.test.ts fails if they differ. */
+
+/* Dark is the default and, for now, the only theme. */
+:root {
+  color-scheme: dark;
+
+  --night: #14121a;
+  --night-deep: #0b0a0f;
+  --surface: #1f1c28;
+  --surface-raised: #2b2738;
+  --skeleton: #241f2e;
+  --border: #332f40;
+  --border-strong: #4a4458;
+  --text: #f4efe6;
+  --text-muted: #b3adc0;
+  --text-disabled: #6e6880;
+  --amber: #f5b83d;
+  --amber-hover: #ffd27a;
+  --amber-tint: #2a2314;
+  --amber-band: #5c4a22;
+  --amber-tint-text: #d9cfb8;
+  --on-amber: #1a1408;
+  --paper: #f4efe6;
+  --paper-ink: #1a1408;
+  --paper-muted: #5c5340;
+  --paper-rule: #b8ae98;
+  --success-bg: #173326;
+  --success-text: #9be5bc;
+  --success-icon: #6fd39a;
+  --danger-bg: #3a1d1d;
+  --danger-text: #f2a9a9;
+  --neutral-bg: #2b2738;
+  --neutral-text: #d5cfe0;
+
+  --space-0\.5: 2px;
+  --space-1: 4px;
+  --space-1\.5: 6px;
+  --space-2: 8px;
+  --space-2\.5: 10px;
+  --space-3: 12px;
+  --space-3\.5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --touch-min: 44px;
+  --button-md: 48px;
+  --button-lg: 52px;
+  --phone-width: 390px;
+  --content-max: 1216px;
+}
+
+/* Tailwind names for the variables above: bg-surface, text-text-muted, gap-3, min-h-touch-min.
+   Tailwind's own colours are removed, so only design-system colours exist. */
+@theme inline {
+  --color-*: initial;
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-skeleton: var(--skeleton);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-amber: var(--amber);
+  --color-amber-hover: var(--amber-hover);
+  --color-amber-tint: var(--amber-tint);
+  --color-amber-band: var(--amber-band);
+  --color-amber-tint-text: var(--amber-tint-text);
+  --color-on-amber: var(--on-amber);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-rule: var(--paper-rule);
+  --color-success-bg: var(--success-bg);
+  --color-success-text: var(--success-text);
+  --color-success-icon: var(--success-icon);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-text: var(--danger-text);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-text: var(--neutral-text);
+
+  --spacing-0\.5: var(--space-0\.5);
+  --spacing-1: var(--space-1);
+  --spacing-1\.5: var(--space-1\.5);
+  --spacing-2: var(--space-2);
+  --spacing-2\.5: var(--space-2\.5);
+  --spacing-3: var(--space-3);
+  --spacing-3\.5: var(--space-3\.5);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-14: var(--space-14);
+  --spacing-touch-min: var(--touch-min);
+  --spacing-button-md: var(--button-md);
+  --spacing-button-lg: var(--button-lg);
+  --spacing-phone-width: var(--phone-width);
+  --spacing-content-max: var(--content-max);
+}
+
+/* These token names are already Tailwind names, so they are defined once, here. */
+@theme static {
+  /* Sizes between the spacing tokens, such as size-5 icons, use the same 4px step. */
+  --spacing: 4px;
+
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* next/font sets the --font-family-* variables in src/app/fonts.ts. */
+  --font-display: var(--font-family-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-family-inter), system-ui, sans-serif;
+  --font-urdu-display: var(--font-family-noto-nastaliq-urdu), var(--font-family-noto-naskh-arabic), serif;
+  --font-urdu: var(--font-family-noto-naskh-arabic), serif;
+  --font-devanagari: "Noto Sans Devanagari", sans-serif;
+  --font-gurmukhi: "Noto Sans Gurmukhi", sans-serif;
+
+  --text-*: initial;
+  --text-hero: 60px;
+  --text-hero--line-height: 1.05;
+  --text-hero--font-weight: 700;
+  --text-hero--letter-spacing: -1px;
+  --text-page-title: 30px;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--font-weight: 700;
+  --text-stat: 28px;
+  --text-stat--line-height: 1.1;
+  --text-stat--font-weight: 700;
+  --text-mobile-title: 26px;
+  --text-mobile-title--line-height: 1.15;
+  --text-mobile-title--font-weight: 700;
+  --text-card-title: 18px;
+  --text-card-title--line-height: 1.3;
+  --text-card-title--font-weight: 700;
+  --text-film-title: 16px;
+  --text-film-title--line-height: 1.3;
+  --text-film-title--font-weight: 700;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-body-strong: 14px;
+  --text-body-strong--line-height: 1.5;
+  --text-body-strong--font-weight: 600;
+  --text-small: 13px;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 400;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.45;
+  --text-caption--font-weight: 600;
+  --text-urdu-heading: 26px;
+  --text-urdu-heading--line-height: 1.9;
+  --text-urdu-heading--font-weight: 700;
+  --text-urdu-body: 15px;
+  --text-urdu-body--line-height: 1.7;
+  --text-urdu-body--font-weight: 400;
+  --text-hindi-body: 16px;
+  --text-hindi-body--line-height: 1.75;
+  --text-hindi-body--font-weight: 400;
+  --text-gurmukhi-body: 16px;
+  --text-gurmukhi-body--line-height: 1.75;
+  --text-gurmukhi-body--font-weight: 400;
+}

@@ -1,5 +1,21 @@
 {
   "App": {
     "name": "FirstShow"
+  },
+  "BottomNav": {
+    "label": "Main",
+    "discover": "Discover",
+    "myFilms": "My films",
+    "tickets": "Tickets"
+  },
+  "DesktopHeader": {
+    "label": "Main",
+    "notifications": "{count, plural, =0 {Notifications} other {Notifications, # new}}"
+  },
+  "Ticket": {
+    "date": "Date",
+    "time": "Time",
+    "cinema": "Cinema",
+    "seats": "Seats"
   }
 }
