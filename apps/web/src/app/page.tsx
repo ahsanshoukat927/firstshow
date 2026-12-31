@@ -1,11 +1,16 @@
-import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 
-// Placeholder that proves the app runs. Replaced by the Main screen in MVP item 3.
-export default function HomePage() {
-  const t = useTranslations("App");
+import { Discover, DiscoverLoading, type Search } from "@/components/fan/Discover";
+import { FanNav } from "@/components/fan/FanNav";
+import { FanPage } from "@/components/fan/FanPage";
+
+export default function DiscoverPage({ searchParams }: { searchParams: Promise<Search> }) {
   return (
-    <main>
-      <h1>{t("name")}</h1>
-    </main>
+    <FanPage>
+      <Suspense fallback={<DiscoverLoading />}>
+        <Discover searchParams={searchParams} />
+      </Suspense>
+      <FanNav current="discover" />
+    </FanPage>
   );
 }

@@ -1,0 +1,219 @@
+"""Database tables. Demand is always counted from pledges, never stored as a total."""
+
+import uuid
+from datetime import date, datetime
+
+from sqlalchemy import (
+    CheckConstraint,
+    Computed,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db import Base
+
+
+def one_of(column: str, *values: str) -> CheckConstraint:
+    allowed = ", ".join(f"'{value}'" for value in values)
+    return CheckConstraint(f"{column} IN ({allowed})", name=column)
+
+
+class Row(Base):
+    """Columns that every table has."""
+
+    __abstract__ = True
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, server_default=func.uuidv7())
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+
+
+class Film(Row):
+    __tablename__ = "films"
+    __table_args__ = (
+        one_of("language", "ur", "hi", "pa"),
+        one_of("status", "draft", "live", "archived"),
+        CheckConstraint("runtime_minutes > 0", name="runtime_minutes"),
+    )
+
+    slug: Mapped[str] = mapped_column(unique=True)
+    title: Mapped[str]
+    language: Mapped[str]
+    genres: Mapped[list[str]] = mapped_column(server_default="{}")
+    release_date: Mapped[date | None] = mapped_column(index=True)
+    runtime_minutes: Mapped[int | None]
+    director: Mapped[str | None]
+    cast_names: Mapped[list[str]] = mapped_column(server_default="{}")
+    trailer_url: Mapped[str | None]
+    poster_url: Mapped[str | None]
+    status: Mapped[str] = mapped_column(server_default="draft")
+
+
+class City(Row):
+    __tablename__ = "cities"
+    __table_args__ = (
+        CheckConstraint("country_code ~ '^[A-Z]{2}$'", name="country_code"),
+        # Lets film_cities check that its country is the city's country.
+        UniqueConstraint("id", "country_code"),
+    )
+
+    slug: Mapped[str] = mapped_column(unique=True)
+    name: Mapped[str]
+    country_code: Mapped[str]
+    # IANA name, such as Europe/London. Show times are displayed in it.
+    timezone: Mapped[str]
+
+
+class Organization(Row):
+    __tablename__ = "organizations"
+    __table_args__ = (one_of("type", "distributor", "cinema"),)
+
+    type: Mapped[str]
+    name: Mapped[str]
+
+
+class FilmRights(Row):
+    """A distributor's rights to a film in one country."""
+
+    __tablename__ = "film_rights"
+    __table_args__ = (UniqueConstraint("film_id", "country_code"),)
+
+    film_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("films.id"))
+    organization_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organizations.id"), index=True)
+    country_code: Mapped[str]
+    # Empty while waiting for the distributor. The film is hidden from fans until then.
+    confirmed_at: Mapped[datetime | None]
+
+
+class FilmCity(Row):
+    """A film in one city: the distributor's approval, pledge dates and minimum."""
+
+    __tablename__ = "film_cities"
+    __table_args__ = (
+        UniqueConstraint("film_id", "city_id"),
+        # A city can only be added where the film has a rights row for that country.
+        ForeignKeyConstraint(
+            ["film_id", "country_code"], ["film_rights.film_id", "film_rights.country_code"]
+        ),
+        ForeignKeyConstraint(["city_id", "country_code"], ["cities.id", "cities.country_code"]),
+        CheckConstraint("distributor_minimum > 0", name="distributor_minimum"),
+        CheckConstraint("pledge_deadline_at > pledges_open_at", name="pledge_dates"),
+    )
+
+    film_id: Mapped[uuid.UUID]
+    city_id: Mapped[uuid.UUID] = mapped_column(index=True)
+    country_code: Mapped[str]
+    approved_at: Mapped[datetime | None]
+    pledges_open_at: Mapped[datetime | None]
+    pledge_deadline_at: Mapped[datetime | None]
+    # In seats. Copied to each show time when it opens; changing it affects only later ones.
+    distributor_minimum: Mapped[int]
+
+
+class Cinema(Row):
+    __tablename__ = "cinemas"
+
+    organization_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organizations.id"), index=True)
+    city_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cities.id"), index=True)
+    name: Mapped[str]
+    address: Mapped[str | None]
+
+
+class Screen(Row):
+    __tablename__ = "screens"
+    __table_args__ = (
+        UniqueConstraint("cinema_id", "name"),
+        CheckConstraint("seats > 0", name="seats"),
+    )
+
+    cinema_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cinemas.id"))
+    name: Mapped[str]
+    seats: Mapped[int]
+
+
+class ShowTime(Row):
+    """A show fans can pledge for. The row is created when it opens.
+
+    Its minimums, and so its target, are then fixed: a database trigger rejects changes.
+    """
+
+    __tablename__ = "show_times"
+    __table_args__ = (
+        UniqueConstraint("screen_id", "starts_at"),
+        one_of("status", "open", "booked", "missed", "cancelled"),
+        CheckConstraint("cinema_minimum > 0", name="cinema_minimum"),
+        CheckConstraint("distributor_minimum > 0", name="distributor_minimum"),
+        Index(None, "status", "starts_at"),
+    )
+
+    film_city_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("film_cities.id"), index=True)
+    screen_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("screens.id"))
+    starts_at: Mapped[datetime]
+    # All three are in seats.
+    cinema_minimum: Mapped[int]
+    distributor_minimum: Mapped[int]
+    target_seats: Mapped[int] = mapped_column(
+        Computed("GREATEST(cinema_minimum, distributor_minimum)", persisted=True)
+    )
+    status: Mapped[str] = mapped_column(server_default="open")
+
+
+class User(Row):
+    """Phone, email and name are personal data: never show them to distributors or log them."""
+
+    __tablename__ = "users"
+    __table_args__ = (
+        one_of("language", "en", "ur", "hi", "pa"),
+        CheckConstraint(r"phone_e164 ~ '^\+[1-9][0-9]{6,14}$'", name="phone_e164"),
+        # Stored in lower case, so one address can't make two accounts.
+        CheckConstraint("email = lower(email)", name="email"),
+    )
+
+    phone_e164: Mapped[str | None] = mapped_column(unique=True)
+    email: Mapped[str | None] = mapped_column(unique=True)
+    name: Mapped[str | None]
+    language: Mapped[str] = mapped_column(server_default="en")
+    verified_at: Mapped[datetime | None]
+
+
+class Presave(Row):
+    __tablename__ = "presaves"
+    __table_args__ = (
+        UniqueConstraint("user_id", "film_id"),
+        one_of("format", "cinema", "streaming", "either"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    film_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("films.id"), index=True)
+    city_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cities.id"), index=True)
+    format: Mapped[str]
+
+
+class Pledge(Row):
+    """Counts toward the target only when active and not flagged."""
+
+    __tablename__ = "pledges"
+    __table_args__ = (
+        one_of("status", "pending_card", "active", "cancelled"),
+        CheckConstraint("seats BETWEEN 1 AND 6", name="seats"),
+        # One live pledge each, so nobody can pass 6 seats by pledging twice.
+        Index(
+            "uq_pledges_live_user_id_show_time_id",
+            "user_id",
+            "show_time_id",
+            unique=True,
+            postgresql_where=text("status <> 'cancelled'"),
+        ),
+        Index(None, "show_time_id", "status"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    show_time_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("show_times.id"))
+    seats: Mapped[int]
+    status: Mapped[str] = mapped_column(server_default="pending_card")
+    flagged_at: Mapped[datetime | None]

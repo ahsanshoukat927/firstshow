@@ -16,6 +16,27 @@ const paths = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  // Points the other way in right-to-left pages.
+  back: <path className="origin-center rtl:-scale-x-100" d="M15 5l-7 7 7 7" />,
+  pin: (
+    <>
+      <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+  play: <path fill="currentColor" stroke="none" d="M8 5v14l11-7z" />,
+  alert: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6M12 16.5v.5" />
+    </>
+  ),
+  noTicket: (
+    <>
+      <path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z" />
+      <path d="M9 10l6 4M15 10l-6 4" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 type IconProps = { name: keyof typeof paths; size?: number; strokeWidth?: number };

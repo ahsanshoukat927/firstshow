@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,6 +16,9 @@ class Settings(BaseSettings):
     # SecretStr keeps passwords inside these URLs out of logs and error messages.
     database_url: SecretStr
     redis_url: SecretStr
+
+    # Production unless told otherwise, so local-only commands refuse to run by default.
+    app_env: Literal["local", "staging", "production"] = "production"
 
 
 @lru_cache

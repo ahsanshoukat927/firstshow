@@ -1,8 +1,7 @@
 from alembic import context
 
+from app import models  # noqa: F401  Autogenerate can only see tables that are imported.
 from app.db import Base, get_engine
-
-# Import each models module here so autogenerate can see its tables.
 
 if context.is_offline_mode():
     raise SystemExit("Offline migrations are not set up. Run against a database.")

@@ -28,7 +28,7 @@ Run everything in PowerShell.
    Copy-Item .env.example .env
    ```
 
-   Fill in the first three values. Choose any local password made of letters and numbers, and use it in both places:
+   Keep `APP_ENV=local` and fill in the next three values. Choose any local password made of letters and numbers, and use it in both places:
 
    | Variable | Value |
    | --- | --- |
@@ -54,6 +54,12 @@ docker compose up -d --wait
 uv run --directory services/api alembic upgrade head
 ```
 
+Load fake films, fans and pledges to look at. Run it again at any time to reset them. It refuses to run unless `APP_ENV=local` and the database is on your computer:
+
+```powershell
+uv run --directory services/api python -m app.sample_data
+```
+
 Then use one terminal for each:
 
 ```powershell
@@ -68,6 +74,8 @@ uv run --directory services/api celery -A app.worker:celery_app worker --pool=so
 ```
 
 <http://localhost:8000/health/ready> shows whether the API can reach Postgres and Redis.
+
+The web app expects the API at `http://127.0.0.1:8000`. To use another address, set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local`.
 
 Stop Postgres and Redis with `docker compose down`. Data is kept.
 

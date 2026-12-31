@@ -1,6 +1,7 @@
 {
   "App": {
-    "name": "FirstShow"
+    "name": "FirstShow",
+    "description": "Pre-save upcoming films and pledge seats to bring them to your city."
   },
   "BottomNav": {
     "label": "Main",
@@ -17,5 +18,66 @@
     "time": "Time",
     "cinema": "Cinema",
     "seats": "Seats"
+  },
+  "Languages": {
+    "all": "All",
+    "ur": "Urdu",
+    "hi": "Hindi",
+    "pa": "Punjabi"
+  },
+  "Discover": {
+    "title": "Coming soon. Bring it to your city.",
+    "intro": "Pre-save a film and we tell you the moment tickets open near you.",
+    "city": "City",
+    "languages": "Film language",
+    "films": "Films",
+    "loading": "Loading films",
+    "emptyLanguageTitle": "No {language} films in {city} yet",
+    "emptyLanguageText": "{city} has films in other languages.",
+    "showAll": "See all films in {city}",
+    "emptyTitle": "No films to show yet",
+    "emptyText": "New films appear here as soon as their distributor approves a city."
+  },
+  "Film": {
+    "back": "Back to discover",
+    "poster": "Poster",
+    "releases": "Releases {date}",
+    "runtime": "{hours}h {minutes}m",
+    "playTrailer": "Play official trailer",
+    "trailer": "Official trailer",
+    "trailerCaption": "Official trailer, embedded from YouTube",
+    "noTrailer": "The official trailer isn’t out yet",
+    "loading": "Loading film",
+    "progress": "<time>{when}</time> · <seats>{pledged, number}</seats> of {target, number} seats · <fan>{fans, plural, one {# fan} other {# fans}}</fan>",
+    "progressLabel": "Seats pledged for {when}",
+    "notBooked": "Not booked in {city} yet",
+    "booked": "Booked in {city}",
+    "opensOn": "Pledges open {date}",
+    "noShowTimes": "No show times open in {city} right now",
+    "demandTitle": "Demand so far",
+    "demandText": "{cities, plural, =0 {Be the first to pre-save or pledge.} one {In # {country} city, from pre-saves and pledges.} other {Across # {country} cities, from pre-saves and pledges.}}",
+    "demandUnit": "{count, plural, one {verified fan} other {verified fans}}",
+    "bringIt": "Bring it to {city}",
+    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+    "seatsToGo": "{seats, plural, =0 {Target reached} one {# seat to go} other {# seats to go}}",
+    "promise": "Your card is saved now and charged only if the screening is booked.",
+    "bookedNotice": "{city} reached {target, number}. The screening is booked.",
+    "opensNotice": "Pledges open in {city} on {date}.",
+    "closedNotice": "No show times are open in {city} right now.",
+    "approved": "Approved by the {country} distributor for this city",
+    "pledge": "Pledge to bring it here",
+    "preSave": "Pre-save"
+  },
+  "Countries": {
+    "GB": "UK"
+  },
+  "Problems": {
+    "notFoundTitle": "This page isn’t showing",
+    "notFoundText": "The link may be old or mistyped. If someone sent it to you, ask them for a new one.",
+    "seeFilms": "See upcoming films",
+    "errorTitle": "Something went wrong on our side",
+    "errorText": "Your pledges, tickets and saved card are safe. Please try again in a moment.",
+    "tryAgain": "Try again",
+    "reference": "Reference {code} · quote it if you contact us"
   }
 }
