@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     # Per seat, in pence and including VAT. Copied onto each show time when it opens.
     booking_fee_minor: int | None = Field(default=None, ge=0)
 
+    # Stripe's secret key and webhook signing secret.
+    payment_secret_key: SecretStr | None = None
+    payment_webhook_secret: SecretStr | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

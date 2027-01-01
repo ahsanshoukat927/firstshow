@@ -26,3 +26,6 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 .ruff_cache/
+
+# Celery beat's record of when jobs last ran
+celerybeat-schedule*

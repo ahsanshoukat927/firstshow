@@ -1,19 +1,19 @@
-"""Pledging seats (FR-PLG-01, FR-PLG-02). Saving the card comes with MVP item 6."""
+"""Pledging seats (FR-PLG-01, FR-PLG-02). app/cards.py saves the card."""
 
 import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, StrictInt
-from sqlalchemy import select, update
+from pydantic import BaseModel, ConfigDict, StrictInt
+from sqlalchemy import exists, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.auth import CurrentUser, problem
 from app.db import get_session
 from app.films import CityOut, ShowTimeOut, load_show_times, takes_pledges, visible_films
-from app.models import LIVE_PLEDGE, City, Film, FilmCity, Pledge, ShowTime
+from app.models import LIVE_PLEDGE, City, Film, FilmCity, PaymentMethod, Pledge, ShowTime
 
 router = APIRouter(tags=["pledges"])
 DbSession = Annotated[Session, Depends(get_session)]
@@ -25,6 +25,16 @@ CARD_TIME = timedelta(minutes=30)
 class PledgeIn(BaseModel):
     show_time: uuid.UUID
     seats: StrictInt
+
+
+class CardOut(BaseModel):
+    """All a fan is ever shown of a saved card."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    brand: str
+    last4: str
 
 
 class PledgeOut(BaseModel):
@@ -41,6 +51,34 @@ class PledgeOut(BaseModel):
     city: CityOut
     pledge_deadline_at: datetime | None
     show_time: ShowTimeOut
+    # The card this pledge is charged to if the show is booked.
+    card: CardOut | None
+    # While waiting for a card: one saved for another pledge, which this one can use too.
+    reusable_card: CardOut | None
+
+
+def card_is_needed():
+    """Whether a live pledge may still be charged to the card. If not, it is removed."""
+    return exists().where(
+        Pledge.payment_method_id == PaymentMethod.id,
+        Pledge.status == "active",
+        ShowTime.id == Pledge.show_time_id,
+        ShowTime.status.in_(("open", "booked")),
+    )
+
+
+def lock_open_show(db: Session, show_time_id: uuid.UUID, at: datetime):
+    """Its deadline, or None if it took no pledges then.
+
+    The lock stops the show time being booked or closed halfway through.
+    """
+    return db.execute(
+        visible_films()
+        .join(ShowTime, ShowTime.film_city_id == FilmCity.id)
+        .with_only_columns(FilmCity.pledge_deadline_at)
+        .where(ShowTime.id == show_time_id, takes_pledges(at))
+        .with_for_update(read=True, of=ShowTime)
+    ).first()
 
 
 def describe(db: Session, pledge: Pledge, now: datetime) -> PledgeOut:
@@ -54,6 +92,15 @@ def describe(db: Session, pledge: Pledge, now: datetime) -> PledgeOut:
     [(_, show_time)] = load_show_times(db, ShowTime.id == pledge.show_time_id)
     waiting = pledge.status == "pending_card"
     lapsed = waiting and pledge.card_due_at <= now
+    card = pledge.payment_method_id and db.get(PaymentMethod, pledge.payment_method_id)
+    reusable = None
+    if waiting and not lapsed:
+        reusable = db.scalar(
+            select(PaymentMethod)
+            .where(PaymentMethod.user_id == pledge.user_id, card_is_needed())
+            .order_by(PaymentMethod.created_at.desc(), PaymentMethod.id.desc())
+            .limit(1)
+        )
     return PledgeOut(
         id=pledge.id,
         status="expired" if lapsed else pledge.status,
@@ -66,6 +113,8 @@ def describe(db: Session, pledge: Pledge, now: datetime) -> PledgeOut:
         city=CityOut.model_validate(city),
         pledge_deadline_at=film_city.pledge_deadline_at,
         show_time=show_time,
+        card=CardOut.model_validate(card) if card else None,
+        reusable_card=CardOut.model_validate(reusable) if reusable else None,
     )
 
 
@@ -78,14 +127,7 @@ def create_pledge(body: PledgeIn, user: CurrentUser, db: DbSession) -> PledgeOut
     if not 1 <= body.seats <= MAX_SEATS:
         raise problem(422, "seat_limit")
     now = datetime.now(UTC)
-    # The lock stops the show time being booked or closed halfway through.
-    open_show = db.execute(
-        visible_films()
-        .join(ShowTime, ShowTime.film_city_id == FilmCity.id)
-        .with_only_columns(FilmCity.pledge_deadline_at)
-        .where(ShowTime.id == body.show_time, takes_pledges(now))
-        .with_for_update(read=True, of=ShowTime)
-    ).first()
+    open_show = lock_open_show(db, body.show_time, now)
     if open_show is None:
         raise problem(409, "show_closed")
 
