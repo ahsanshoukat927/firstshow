@@ -20,6 +20,9 @@ export type ShowTime = {
   currency: string;
 };
 
+/** All we ever know of a card. `brand` is Stripe's name for it, such as visa. */
+export type SavedCard = { id: string; brand: string; last4: string };
+
 /** A fan's own pledge. It counts only when active: its card is saved. */
 export type Pledge = {
   id: string;
@@ -33,6 +36,9 @@ export type Pledge = {
   city: City;
   pledge_deadline_at: string | null;
   show_time: ShowTime;
+  card: SavedCard | null;
+  /** While waiting for a card: one from another live pledge that can be used again. */
+  reusable_card: SavedCard | null;
 };
 
 export type FilmSummary = {

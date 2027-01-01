@@ -16,10 +16,17 @@ type PledgeScreenProps = {
   hasPhone: boolean;
   /** Offer fans who joined by email to verify a number. */
   canAddPhone: boolean;
+  /** The fan has just finished the card form, and Stripe has not told us yet. */
+  saving?: boolean;
 };
 
 /** One pledge. It says "pledged" only once the card is saved. */
-export function PledgeScreen({ pledge, hasPhone, canAddPhone }: PledgeScreenProps) {
+export function PledgeScreen({
+  pledge,
+  hasPhone,
+  canAddPhone,
+  saving = false,
+}: PledgeScreenProps) {
   const t = useTranslations("MyPledge");
   const filmHref = filmPath(pledge.film_slug, pledge.city.slug);
   const open = pledge.show_time.status === "open";
@@ -40,6 +47,8 @@ export function PledgeScreen({ pledge, hasPhone, canAddPhone }: PledgeScreenProp
     );
   }
 
+  if (pledge.status === "pending_card" && saving) return <Saving pledge={pledge} />;
+
   return (
     <main className="flex flex-1 flex-col gap-4">
       {pledge.status === "active" ? <Pledged pledge={pledge} /> : <Waiting pledge={pledge} />}
@@ -59,7 +68,21 @@ export function PledgeScreen({ pledge, hasPhone, canAddPhone }: PledgeScreenProp
 const pledgeHref = (pledge: Pledge) =>
   filmPath(pledge.film_slug, pledge.city.slug, { page: "pledge", show: pledge.show_time.id });
 
-/** The card form takes its place at the end of this with MVP item 6. */
+/** LiveRefresh replaces this as soon as the pledge counts. */
+function Saving({ pledge }: { pledge: Pledge }) {
+  const t = useTranslations("MyPledge");
+  return (
+    <main className="flex flex-1 flex-col gap-2.5">
+      <div role="status" className="flex flex-1 flex-col">
+        <Message icon="ticket" title={t("savingTitle")} text={t("savingText")} />
+      </div>
+      <Button variant="outline" href={filmPath(pledge.film_slug, pledge.city.slug)}>
+        {t("backToFilm")}
+      </Button>
+    </main>
+  );
+}
+
 function Waiting({ pledge }: { pledge: Pledge }) {
   const t = useTranslations("MyPledge");
   const { city, seats, show_time: show } = pledge;
@@ -105,6 +128,7 @@ function Waiting({ pledge }: { pledge: Pledge }) {
         </div>
       </Card>
       <p className="text-body text-text-muted">{t("waitingText")}</p>
+      <Button href={`/pledges/${pledge.id}/payment`}>{t("saveCard")}</Button>
     </>
   );
 }
@@ -159,6 +183,11 @@ function Pledged({ pledge }: { pledge: Pledge }) {
           </div>
         </div>
       </div>
+      {pledge.card && (
+        <p className="text-body text-text-muted">
+          {t("savedCard", { brand: pledge.card.brand, last4: pledge.card.last4 })}
+        </p>
+      )}
     </>
   );
 }

@@ -72,6 +72,12 @@ uv run --directory services/api uvicorn app.main:app --reload
 
 # Celery worker (only needed for timed jobs). Windows needs --pool=solo.
 uv run --directory services/api celery -A app.worker:celery_app worker --pool=solo --loglevel=info
+
+# Celery beat: starts the timed jobs. Run exactly one.
+uv run --directory services/api celery -A app.worker:celery_app beat --loglevel=info
+
+# Stripe's messages about saved cards. Pledges only count while this runs.
+stripe listen --events setup_intent.succeeded --forward-to http://127.0.0.1:8000/v1/webhooks/payments
 ```
 
 <http://localhost:8000/health/ready> shows whether the API can reach Postgres and Redis.
@@ -79,6 +85,26 @@ uv run --directory services/api celery -A app.worker:celery_app worker --pool=so
 To sign in, use any number from Ofcom's test range, such as `07700 900123`. The code appears in the API's terminal; nothing is sent. Use Chrome, Edge or Firefox: Safari does not keep secure cookies on `http://localhost`.
 
 The web app expects the API at `http://127.0.0.1:8000`. To use another address, set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local`.
+
+### Saving cards
+
+Cards are saved with Stripe, and nothing is charged. To try it, install the [Stripe CLI](https://docs.stripe.com/stripe-cli), run `stripe login`, and set:
+
+| Variable | File | Value |
+| --- | --- | --- |
+| `PAYMENT_SECRET_KEY` | `.env` | Your test secret key, `sk_test_...` |
+| `PAYMENT_WEBHOOK_SECRET` | `.env` | The `whsec_...` value that `stripe listen --print-secret` prints |
+| `NEXT_PUBLIC_PAYMENT_KEY` | `apps/web/.env.local` | Your test publishable key, `pk_test_...` |
+
+Use any future expiry date and any security code with these test cards:
+
+| Card | What happens |
+| --- | --- |
+| `4242 4242 4242 4242` | Saved |
+| `4000 0025 0000 3155` | The bank asks for 3D Secure first |
+| `4000 0000 0000 0002` | Declined |
+
+Every five minutes, a timed job removes saved cards that no live pledge needs. It needs both the worker and beat.
 
 ### Settings outside your computer
 
@@ -91,6 +117,8 @@ The web app expects the API at `http://127.0.0.1:8000`. To use another address, 
 | `email` | Resend. Fans sign in with an email address | `EMAIL_API_KEY`, `EMAIL_FROM` |
 
 Outside your computer, also set `SITE_URL` in the web app (the site's own address, used in shared links), `BOOKING_FEE_MINOR` in the API (pence per seat, including VAT; needed before a show time can open), `AUTH_SECRET`, and the same random `WEB_API_KEY` in the API and the web app. The web app uses it to pass on each visitor's IP address, which limits how many codes one address can ask for.
+
+For payments, set `PAYMENT_SECRET_KEY` and `PAYMENT_WEBHOOK_SECRET` in the API and `NEXT_PUBLIC_PAYMENT_KEY` in the web app before it is built. In Stripe, add a webhook for `setup_intent.succeeded` that points to the API's `/v1/webhooks/payments`; its signing secret is `PAYMENT_WEBHOOK_SECRET`. Live keys are refused unless `APP_ENV=production`. Run the worker and exactly one beat.
 
 Stop Postgres and Redis with `docker compose down`. Data is kept.
 

@@ -32,6 +32,10 @@ export type Problem = {
     | "show_closed"
     | "already_pledged"
     | "not_found"
+    | "card_saved"
+    | "card_saving"
+    | "card_not_available"
+    | "pledge_closed"
     | "failed";
   tries_left?: number;
   /** Seconds. */
