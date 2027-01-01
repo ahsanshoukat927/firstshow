@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Base, Film, FilmCity, Pledge, Presave, ShowTime, User
 from tests.factories import add, make_city, make_film, make_show, make_user, open_city
+from tests.factories import pledge as make_pledge
 
 
 def rejects(db: Session, row: Base, constraint: str) -> None:
@@ -30,8 +31,12 @@ def test_tc_09_target_is_the_higher_minimum(db: Session, film_city: FilmCity, sh
     assert quieter.target_seats == 80
 
 
-@pytest.mark.parametrize("column", ["cinema_minimum", "distributor_minimum"])
-def test_minimums_are_fixed_once_a_show_time_is_open(db: Session, show_time: ShowTime, column: str):
+@pytest.mark.parametrize(
+    "column", ["cinema_minimum", "distributor_minimum", "ticket_price_minor", "booking_fee_minor"]
+)
+def test_target_and_prices_are_fixed_once_a_show_time_is_open(
+    db: Session, show_time: ShowTime, column: str
+):
     with pytest.raises(IntegrityError, match="cannot change"), db.begin_nested():
         setattr(show_time, column, 500)
         db.flush()
@@ -73,21 +78,29 @@ def test_a_city_needs_film_rights_in_its_country(db: Session, film_city: FilmCit
 
 
 def test_tc_08_a_pledge_is_1_to_6_seats(db: Session, show_time: ShowTime):
-    add(db, Pledge(user_id=make_user(db).id, show_time_id=show_time.id, seats=6))
+    make_pledge(db, show_time, 6)
     for seats in (0, 7):
-        pledge = Pledge(user_id=make_user(db).id, show_time_id=show_time.id, seats=seats)
+        pledge = Pledge(
+            user_id=make_user(db).id, show_time_id=show_time.id, seats=seats, status="active"
+        )
         rejects(db, pledge, "ck_pledges_seats")
 
 
-def test_a_fan_has_one_live_pledge_per_show_time(db: Session, show_time: ShowTime):
+@pytest.mark.parametrize("ended", ["cancelled", "expired"])
+def test_a_fan_has_one_live_pledge_per_show_time(db: Session, show_time: ShowTime, ended: str):
     fan = make_user(db)
-    first = add(db, Pledge(user_id=fan.id, show_time_id=show_time.id, seats=4))
-    second = Pledge(user_id=fan.id, show_time_id=show_time.id, seats=4)
+    first = make_pledge(db, show_time, 4, user_id=fan.id, status="pending_card")
+    second = Pledge(user_id=fan.id, show_time_id=show_time.id, seats=4, status="active")
     rejects(db, second, "uq_pledges_live")
 
-    first.status = "cancelled"
+    first.status = ended
     db.flush()
-    add(db, Pledge(user_id=fan.id, show_time_id=show_time.id, seats=2))
+    make_pledge(db, show_time, 2, user_id=fan.id)
+
+
+def test_a_pledge_waiting_for_a_card_needs_a_deadline(db: Session, show_time: ShowTime):
+    waiting = Pledge(user_id=make_user(db).id, show_time_id=show_time.id, seats=2)
+    rejects(db, waiting, "ck_pledges_card_due_at")
 
 
 def test_tc_07_a_film_is_presaved_once_per_fan(db: Session, film_city: FilmCity):

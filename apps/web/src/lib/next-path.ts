@@ -7,4 +7,12 @@ export function safeNext(next: unknown, fallback = "/") {
   return url.pathname + url.search;
 }
 
+/** A page of one film in one city, and one show time if given. */
+export function filmPath(film: string, city: string, options: { page?: string; show?: string } = {}) {
+  const query = new URLSearchParams({ city });
+  if (options.show) query.set("show", options.show);
+  const page = options.page ? `/${options.page}` : "";
+  return `/films/${encodeURIComponent(film)}${page}?${query}`;
+}
+
 export const signInPath = (next: string) => `/sign-in?next=${encodeURIComponent(next)}`;

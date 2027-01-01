@@ -21,6 +21,9 @@ export const showTime: ShowTime = {
   target_seats: 150,
   seats_pledged: 93,
   fan_count: 41,
+  ticket_price_minor: 1000,
+  booking_fee_minor: 100,
+  currency: "GBP",
 };
 
 export const film: FilmDetail = {

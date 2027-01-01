@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { safeNext, signInPath } from "./next-path";
+import type { Pledge } from "./api";
+import { filmPath, safeNext, signInPath } from "./next-path";
 import { callApi, endSession, type Format, type Problem, startSession } from "./session";
 
 /** Each action returns what went wrong, or nothing if it worked. */
@@ -47,4 +48,22 @@ export async function savePresave(
   if (problem?.code === "signed_out") redirect(signInPath(`${path}/pre-save?city=${city}`));
   if (problem) return problem;
   redirect(`${path}?city=${city}`);
+}
+
+export async function createPledge(
+  film: string,
+  city: string,
+  showTime: string,
+  seats: number,
+): Result {
+  const { data, problem } = await callApi<Pledge>("POST", "/pledges", {
+    show_time: showTime,
+    seats,
+  });
+  const here = filmPath(film, city, { page: "pledge", show: showTime });
+  if (problem?.code === "signed_out") redirect(signInPath(here));
+  // The page sends the fan on to the pledge they already have.
+  if (problem?.code === "already_pledged") redirect(here);
+  if (problem) return problem;
+  redirect(`/pledges/${data.id}`);
 }

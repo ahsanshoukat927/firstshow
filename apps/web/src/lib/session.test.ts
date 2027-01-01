@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { savePresave, sendCode, signIn, signOut } from "./actions";
+import { createPledge, savePresave, sendCode, signIn, signOut } from "./actions";
 import { getMe } from "./session";
 
 const jar = new Map<string, string>();
@@ -94,6 +94,17 @@ test("after pre-saving for another city, goes back to the city the film is open 
   await expect(
     savePresave("film-one", "birmingham", { city: "london", format: "either", alerts: false }),
   ).rejects.toThrow("redirect /films/film-one?city=birmingham");
+});
+
+test("FR-PLG-02: a pledge leads to its own page, or to sign-in when signed out", async () => {
+  reply(201, { id: "pledge-1" });
+  const pledge = () => createPledge("film-one", "birmingham", "show-1", 2);
+  await expect(pledge()).rejects.toThrow("redirect /pledges/pledge-1");
+  const here = "/films/film-one/pledge?city=birmingham&show=show-1";
+  reply(401, { detail: { code: "signed_out" } });
+  await expect(pledge()).rejects.toThrow(`redirect /sign-in?next=${encodeURIComponent(here)}`);
+  reply(409, { detail: { code: "show_closed" } });
+  expect(await pledge()).toEqual({ code: "show_closed" });
 });
 
 test("passes on the address our proxy saw, only with the shared key", async () => {

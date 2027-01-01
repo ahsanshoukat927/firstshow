@@ -45,3 +45,14 @@ export function youTubeId(link: string | null) {
         : null;
   return id && /^[\w-]{11}$/.test(id) ? id : null;
 }
+
+/** "£10.00", from whole pence. */
+export function formatMoney(minor: number, currency: string) {
+  const format = new Intl.NumberFormat(LOCALE, { style: "currency", currency });
+  return format.format(minor / 10 ** (format.resolvedOptions().maximumFractionDigits ?? 2));
+}
+
+/** Whole minutes until a time, counting a part minute as one. */
+export function minutesUntil(iso: string, now = new Date()) {
+  return Math.max(0, Math.ceil((Date.parse(iso) - now.getTime()) / 60_000));
+}

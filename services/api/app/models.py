@@ -139,7 +139,8 @@ class Screen(Row):
 class ShowTime(Row):
     """A show fans can pledge for. The row is created when it opens.
 
-    Its minimums, and so its target, are then fixed: a database trigger rejects changes.
+    Its target and prices are then fixed: a database trigger rejects changes.
+    Open one with app.show_times.open_show_time, which copies the minimum and the fee.
     """
 
     __tablename__ = "show_times"
@@ -148,6 +149,9 @@ class ShowTime(Row):
         one_of("status", "open", "booked", "missed", "cancelled"),
         CheckConstraint("cinema_minimum > 0", name="cinema_minimum"),
         CheckConstraint("distributor_minimum > 0", name="distributor_minimum"),
+        CheckConstraint("ticket_price_minor > 0", name="ticket_price_minor"),
+        CheckConstraint("booking_fee_minor >= 0", name="booking_fee_minor"),
+        CheckConstraint("currency ~ '^[A-Z]{3}$'", name="currency"),
         Index(None, "status", "starts_at"),
     )
 
@@ -160,6 +164,10 @@ class ShowTime(Row):
     target_seats: Mapped[int] = mapped_column(
         Computed("GREATEST(cinema_minimum, distributor_minimum)", persisted=True)
     )
+    # Per seat, in pence (the currency's smallest unit) and including VAT.
+    ticket_price_minor: Mapped[int]
+    booking_fee_minor: Mapped[int]
+    currency: Mapped[str]
     status: Mapped[str] = mapped_column(server_default="open")
 
 
@@ -218,20 +226,28 @@ class Presave(Row):
     alerts_channel: Mapped[str | None]
 
 
+LIVE_PLEDGE = text("status IN ('pending_card', 'active')")
+
+
 class Pledge(Row):
-    """Counts toward the target only when active and not flagged."""
+    """Counts toward the target only when active and not flagged.
+
+    It is active once a card is saved. Without one by card_due_at it has expired, even if
+    its status has not been updated yet.
+    """
 
     __tablename__ = "pledges"
     __table_args__ = (
-        one_of("status", "pending_card", "active", "cancelled"),
+        one_of("status", "pending_card", "active", "cancelled", "expired"),
         CheckConstraint("seats BETWEEN 1 AND 6", name="seats"),
+        CheckConstraint("status <> 'pending_card' OR card_due_at IS NOT NULL", name="card_due_at"),
         # One live pledge each, so nobody can pass 6 seats by pledging twice.
         Index(
             "uq_pledges_live_user_id_show_time_id",
             "user_id",
             "show_time_id",
             unique=True,
-            postgresql_where=text("status <> 'cancelled'"),
+            postgresql_where=LIVE_PLEDGE,
         ),
         Index(None, "show_time_id", "status"),
     )
@@ -240,4 +256,5 @@ class Pledge(Row):
     show_time_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("show_times.id"))
     seats: Mapped[int]
     status: Mapped[str] = mapped_column(server_default="pending_card")
+    card_due_at: Mapped[datetime | None]
     flagged_at: Mapped[datetime | None]

@@ -21,7 +21,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
 
   const [t, kinds] = await Promise.all([getTranslations("SignIn"), getContactKinds()]);
   // Fans sent here from a film may not have an account yet.
-  const forPreSave = /^\/films\/[^/]+\/pre-save(\?|$)/.test(next);
+  const reason = next.match(/^\/films\/[^/]+\/(pre-save|pledge)(\?|$)/)?.[1];
   const intro = kinds.length > 1 ? "introBoth" : kinds[0] === "phone" ? "introPhone" : "introEmail";
   return (
     <FanPage className="px-5 pt-7 pb-6">
@@ -29,9 +29,9 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
       <main className="mt-11 flex flex-1 flex-col gap-5">
         <div>
           <h1 className="font-display text-mobile-title">
-            {t(forPreSave ? "titlePreSave" : "title")}
+            {t(reason ? (reason === "pledge" ? "titlePledge" : "titlePreSave") : "title")}
           </h1>
-          <p className="mt-2 text-body text-text-muted">{t(forPreSave ? "introPreSave" : intro)}</p>
+          <p className="mt-2 text-body text-text-muted">{t(reason ? "introNew" : intro)}</p>
         </div>
         <ToastProvider>
           <CodeForm kinds={kinds} onCheck={signIn} next={next} submitLabel={t("submit")} />

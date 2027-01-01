@@ -26,6 +26,12 @@ test("shows the film, its closest show time and both actions", () => {
   );
 });
 
+test("a shared show time is carried on to the show times page", () => {
+  renderScreen(<FilmScreen film={film} sharedShow="1" />);
+  const link = screen.getByRole("link", { name: "Pledge to bring it here" });
+  expect(link.getAttribute("href")).toBe("/films/film-one/show-times?city=birmingham&show=1");
+});
+
 test("a film the fan has pre-saved says so and lets them change it", () => {
   renderScreen(<FilmScreen film={film} preSaved />);
   expect(page()).toContain("You’ve pre-saved this film.");

@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     whatsapp_api_version: str = "v27.0"
     email_api_key: SecretStr | None = None
     email_from: str | None = None
+
+    # Per seat, in pence and including VAT. Copied onto each show time when it opens.
+    booking_fee_minor: int | None = Field(default=None, ge=0)
 
 
 @lru_cache

@@ -9,10 +9,30 @@ export type ShowTime = {
   id: string;
   starts_at: string;
   cinema: string;
-  status: "open" | "booked";
+  /** Missed and cancelled ones appear only on a fan's own pledge. */
+  status: "open" | "booked" | "missed" | "cancelled";
   target_seats: number;
   seats_pledged: number;
   fan_count: number;
+  /** Per seat, in pence and including VAT. */
+  ticket_price_minor: number;
+  booking_fee_minor: number;
+  currency: string;
+};
+
+/** A fan's own pledge. It counts only when active: its card is saved. */
+export type Pledge = {
+  id: string;
+  status: "pending_card" | "active" | "cancelled" | "expired";
+  seats: number;
+  card_due_at: string | null;
+  created_at: string;
+  film_slug: string;
+  film_title: string;
+  release_date: string | null;
+  city: City;
+  pledge_deadline_at: string | null;
+  show_time: ShowTime;
 };
 
 export type FilmSummary = {

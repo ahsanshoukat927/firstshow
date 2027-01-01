@@ -8,6 +8,7 @@ from app.code_delivery import check_settings
 from app.config import get_settings
 from app.films import router as films_router
 from app.health import router as health_router
+from app.pledges import router as pledges_router
 from app.presaves import router as presaves_router
 
 
@@ -23,3 +24,4 @@ app.include_router(health_router)
 app.include_router(films_router, prefix="/v1")
 app.include_router(auth_router, prefix="/v1")
 app.include_router(presaves_router, prefix="/v1")
+app.include_router(pledges_router, prefix="/v1")
