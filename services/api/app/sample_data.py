@@ -28,6 +28,7 @@ from app.models import (
     SignInSession,
     User,
 )
+from app.show_times import open_show_time
 
 TIMEZONE = "Europe/London"
 TUESDAY, FRIDAY, SATURDAY, SUNDAY = 1, 4, 5, 6
@@ -79,6 +80,9 @@ def reset(session: Session) -> None:
 
 
 def load(session: Session, now: datetime) -> None:
+    # Placeholder prices: a £10 ticket and a £1 fee. The real fee comes from BOOKING_FEE_MINOR.
+    settings = get_settings().model_copy(update={"booking_fee_minor": 100})
+
     def add[T: Base](row: T) -> T:
         session.add(row)
         session.flush()
@@ -161,16 +165,16 @@ def load(session: Session, now: datetime) -> None:
         status: str = "open",
     ) -> ShowTime:
         """Spreads `seats` over `fan_count` fans, starting at `first_fan`."""
-        show_time = add(
-            ShowTime(
-                film_city_id=film_city.id,
-                screen_id=screen.id,
-                starts_at=starts_at,
-                cinema_minimum=minimum,
-                distributor_minimum=film_city.distributor_minimum,
-                status=status,
-            )
+        show_time = open_show_time(
+            session,
+            settings,
+            film_city,
+            screen,
+            starts_at,
+            cinema_minimum=minimum,
+            ticket_price_minor=1000,
         )
+        show_time.status = status
         for n in range(fan_count):
             session.add(
                 Pledge(
@@ -228,7 +232,7 @@ def load(session: Session, now: datetime) -> None:
     for fan, fields in (
         (fans[190], {"status": "active", "flagged_at": now}),
         (fans[191], {"status": "cancelled"}),
-        (fans[192], {"status": "pending_card"}),
+        (fans[192], {"status": "pending_card", "card_due_at": now + timedelta(minutes=30)}),
     ):
         session.add(Pledge(user_id=fan.id, show_time_id=saturday.id, seats=6, **fields))
     for n, fan in enumerate(fans[30:180]):

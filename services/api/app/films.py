@@ -48,10 +48,15 @@ class ShowTimeOut(BaseModel):
     starts_at: datetime
     cinema: str
     # Open show times take pledges. Booked ones have reached their target.
-    status: Literal["open", "booked"]
+    # Missed and cancelled ones are only shown to fans who pledged.
+    status: Literal["open", "booked", "missed", "cancelled"]
     target_seats: int
     seats_pledged: int
     fan_count: int
+    # Per seat, including VAT.
+    ticket_price_minor: int
+    booking_fee_minor: int
+    currency: str
 
 
 class FilmSummary(BaseModel):
@@ -107,10 +112,17 @@ def visible_films():
     )
 
 
-def get_show_times(
-    session: Session, film_city_ids: Iterable[uuid.UUID], now: datetime
-) -> dict[uuid.UUID, list[ShowTimeOut]]:
-    """Upcoming show times that are booked or taking pledges, soonest first."""
+def takes_pledges(now: datetime):
+    return and_(
+        ShowTime.status == "open",
+        ShowTime.starts_at > now,
+        FilmCity.pledges_open_at <= now,
+        or_(FilmCity.pledge_deadline_at.is_(None), FilmCity.pledge_deadline_at > now),
+    )
+
+
+def load_show_times(session: Session, *conditions) -> list[tuple[uuid.UUID, ShowTimeOut]]:
+    """Each with its film city's id, soonest first."""
     rows = session.execute(
         select(
             ShowTime,
@@ -123,27 +135,13 @@ def get_show_times(
         .join(Screen, Screen.id == ShowTime.screen_id)
         .join(Cinema, Cinema.id == Screen.cinema_id)
         .outerjoin(Pledge, and_(Pledge.show_time_id == ShowTime.id, COUNTED))
-        .where(
-            ShowTime.film_city_id.in_(film_city_ids),
-            ShowTime.starts_at > now,
-            or_(
-                ShowTime.status == "booked",
-                and_(
-                    ShowTime.status == "open",
-                    FilmCity.pledges_open_at <= now,
-                    or_(
-                        FilmCity.pledge_deadline_at.is_(None),
-                        FilmCity.pledge_deadline_at > now,
-                    ),
-                ),
-            ),
-        )
+        .where(*conditions)
         .group_by(ShowTime.id, Cinema.name)
         .order_by(ShowTime.starts_at, ShowTime.id)
     )
-    result = defaultdict(list)
-    for show_time, cinema, seats_pledged, fan_count in rows:
-        result[show_time.film_city_id].append(
+    return [
+        (
+            show_time.film_city_id,
             ShowTimeOut(
                 id=show_time.id,
                 starts_at=show_time.starts_at,
@@ -152,8 +150,27 @@ def get_show_times(
                 target_seats=show_time.target_seats,
                 seats_pledged=seats_pledged,
                 fan_count=fan_count,
-            )
+                ticket_price_minor=show_time.ticket_price_minor,
+                booking_fee_minor=show_time.booking_fee_minor,
+                currency=show_time.currency,
+            ),
         )
+        for show_time, cinema, seats_pledged, fan_count in rows
+    ]
+
+
+def get_show_times(
+    session: Session, film_city_ids: Iterable[uuid.UUID], now: datetime
+) -> dict[uuid.UUID, list[ShowTimeOut]]:
+    """Upcoming show times that are booked or taking pledges, soonest first."""
+    result = defaultdict(list)
+    for film_city_id, show_time in load_show_times(
+        session,
+        ShowTime.film_city_id.in_(film_city_ids),
+        ShowTime.starts_at > now,
+        or_(ShowTime.status == "booked", takes_pledges(now)),
+    ):
+        result[film_city_id].append(show_time)
     return result
 
 

@@ -72,7 +72,13 @@ def make_screen(db: Session, city_id: uuid.UUID) -> Screen:
 
 
 def make_show(db: Session, film_city: FilmCity, *, days: int = 30, **fields) -> ShowTime:
-    values = {"cinema_minimum": 100, "distributor_minimum": 10} | fields
+    values = {
+        "cinema_minimum": 100,
+        "distributor_minimum": 10,
+        "ticket_price_minor": 1000,
+        "booking_fee_minor": 100,
+        "currency": "GBP",
+    } | fields
     screen = make_screen(db, film_city.city_id)
     return add(
         db,
@@ -95,4 +101,6 @@ def make_user(db: Session) -> User:
 
 def pledge(db: Session, show_time: ShowTime, seats: int, **fields) -> Pledge:
     values = {"user_id": make_user(db).id, "status": "active"} | fields
+    if values["status"] == "pending_card":
+        values = {"card_due_at": NOW + timedelta(minutes=30)} | values
     return add(db, Pledge(show_time_id=show_time.id, seats=seats, **values))
