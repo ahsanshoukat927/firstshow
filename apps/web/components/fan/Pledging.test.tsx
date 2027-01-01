@@ -107,6 +107,8 @@ const waiting: Pledge = {
   city: birmingham,
   pledge_deadline_at: "2025-02-20T12:00:00Z",
   show_time: showTime,
+  card: null,
+  reusable_card: null,
 };
 const showPledge = (changes: Partial<Pledge> = {}, props: object = {}) =>
   renderScreen(
@@ -128,6 +130,22 @@ test("until the card is saved, nothing says the fan pledged", () => {
   expect(shareText()).toMatch(/^Help bring \[FILM TITLE ONE\] to Birmingham\./);
   expect(shareText()).not.toMatch(/pledged/i);
   expect(shareText()).toContain("/films/film-one?city=birmingham&show=1");
+  expect(screen.getByRole("link", { name: "Save your card" }).getAttribute("href")).toBe(
+    "/pledges/p1/payment",
+  );
+});
+
+test("TC-13: after the card form, it says confirming, not pledged, until Stripe tells us", () => {
+  showPledge({}, { saving: true });
+  expect(screen.getByRole("status").textContent).toContain("Confirming your card");
+  expect(page()).not.toMatch(/pledged/i);
+  cleanup();
+  showPledge(
+    { status: "active", card_due_at: null, card: { id: "c", brand: "visa", last4: "4242" } },
+    { saving: true },
+  );
+  expect(page()).toContain("You pledged 2 seats");
+  expect(page()).toContain("Saved card: Visa •••• 4242");
 });
 
 test("once the card is saved, the screen and message say pledged", () => {

@@ -208,7 +208,11 @@
     "cardProgress": "Seats pledged",
     "shareText": "Each friend who pledges moves {city} closer to its screening.",
     "share": "Share on WhatsApp",
-    "next": "<b>What happens next.</b> We {channel, select, whatsapp {message you on WhatsApp} other {email you}} when {city} reaches {target, number} seats{deadline, select, none {} other {, or on {deadline} if it does not}}. Your card is only charged if the screening is booked."
+    "next": "<b>What happens next.</b> We {channel, select, whatsapp {message you on WhatsApp} other {email you}} when {city} reaches {target, number} seats{deadline, select, none {} other {, or on {deadline} if it does not}}. Your card is only charged if the screening is booked.",
+    "saveCard": "Save your card",
+    "savedCard": "Saved card: {brand, select, visa {Visa} mastercard {Mastercard} amex {American Express} discover {Discover} diners {Diners Club} jcb {JCB} unionpay {UnionPay} other {card}} •••• {last4}",
+    "savingTitle": "Confirming your card",
+    "savingText": "Your card provider is confirming the card. This usually takes a few seconds, and your seats count as soon as it is done. Nothing has been charged."
   },
   "Share": {
     "title": "Bring {film} to {city}",
@@ -220,5 +224,33 @@
     "site": "firstshow.live",
     "messageWaiting": "Help bring {film} to {city}. Pledge your seats, and pay only if it’s booked: {link}",
     "messagePledged": "I pledged to bring {film} to {city}. Join me, and pay only if it’s booked: {link}"
+  },
+  "Payment": {
+    "title": "Secure payment",
+    "back": "Back to pledge",
+    "summary": "{seats, plural, one {# seat} other {# seats}} · {city}",
+    "onlyIfBooked": "Charged only if booked",
+    "minutesLeft": "{minutes, plural, one {# minute left} other {# minutes left}} to save your card",
+    "hosted": "These fields are hosted by Stripe",
+    "loading": "Loading the card form",
+    "agree": "I agree to the pledge terms: my card is saved now, charged only if the screening is booked, and never charged if the target is missed.",
+    "useSaved": "Use {brand, select, visa {Visa} mastercard {Mastercard} amex {American Express} discover {Discover} diners {Diners Club} jcb {JCB} unionpay {UnionPay} other {card}} •••• {last4}",
+    "useDifferent": "Use a different card",
+    "submit": "Save card and pledge",
+    "saving": "Saving your card",
+    "neverStored": "FirstShow never sees or stores your full card number.",
+    "problems": {
+      "agree_first": "Tick the box to agree to the pledge terms first.",
+      "form_not_loaded": "The card form didn’t load. Check your connection, turn off any ad blocker for this page, then reload it.",
+      "card_declined": "Your bank declined this card. Nothing was charged. Try another card, or contact your bank.",
+      "insufficient_funds": "Your bank declined this card because of its balance. Nothing was charged. Try another card.",
+      "expired_card": "This card has expired. Try another card.",
+      "incorrect_cvc": "The security code is wrong. Check it and try again.",
+      "incorrect_number": "The card number is wrong. Check it and try again.",
+      "not_confirmed": "Your bank couldn’t confirm it was you, so the card was not saved. Nothing was charged. Try again, or use another card.",
+      "check_details": "Check the card details above and try again.",
+      "card_not_available": "That card can’t be used any more. Use a different card.",
+      "failed": "We couldn’t save your card. Nothing was charged. Please try again."
+    }
   }
 }

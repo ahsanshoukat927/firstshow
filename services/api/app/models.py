@@ -193,6 +193,24 @@ class User(Row):
     # Only a verified phone makes a "verified fan", the kind distributors pay for.
     phone_verified_at: Mapped[datetime | None]
     email_verified_at: Mapped[datetime | None]
+    # Made when the fan first saves a card. Stripe is given no name, phone or email.
+    stripe_customer_id: Mapped[str | None] = mapped_column(unique=True)
+
+
+class PaymentMethod(Row):
+    """A card saved with Stripe. Never add a card number, expiry or security code here.
+
+    The row is deleted once the card is removed from Stripe.
+    """
+
+    __tablename__ = "payment_methods"
+    __table_args__ = (CheckConstraint("last4 ~ '^[0-9]{4}$'", name="last4"),)
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    stripe_payment_method_id: Mapped[str] = mapped_column(unique=True)
+    # Stripe's name for it, such as visa.
+    brand: Mapped[str]
+    last4: Mapped[str]
 
 
 class SignInSession(Row):
@@ -258,3 +276,9 @@ class Pledge(Row):
     status: Mapped[str] = mapped_column(server_default="pending_card")
     card_due_at: Mapped[datetime | None]
     flagged_at: Mapped[datetime | None]
+    # Set only while Stripe's card form is unfinished, to match its webhook to this pledge.
+    stripe_setup_intent_id: Mapped[str | None] = mapped_column(unique=True)
+    # The card to charge if the show is booked.
+    payment_method_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("payment_methods.id", ondelete="SET NULL"), index=True
+    )

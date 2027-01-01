@@ -65,5 +65,30 @@ export async function createPledge(
   // The page sends the fan on to the pledge they already have.
   if (problem?.code === "already_pledged") redirect(here);
   if (problem) return problem;
-  redirect(`/pledges/${data.id}`);
+  redirect(`/pledges/${data.id}/payment`);
+}
+
+/** Sends the fan to the page that fits, if this pledge can't take a card now. */
+function leavePayment(pledge: string, problem: Problem) {
+  const path = `/pledges/${encodeURIComponent(pledge)}`;
+  if (problem.code === "signed_out") redirect(signInPath(`${path}/payment`));
+  if (problem.code === "card_saving") redirect(`${path}?saving=1`);
+  if (["card_saved", "pledge_closed", "not_found"].includes(problem.code)) redirect(path);
+  return problem;
+}
+
+/** Starts saving a new card. The secret only lets this fan's browser finish this one form. */
+export async function startCardSetup(
+  pledge: string,
+): Promise<{ clientSecret: string; problem?: undefined } | { problem: Problem }> {
+  const path = `/pledges/${encodeURIComponent(pledge)}/card-setup`;
+  const { data, problem } = await callApi<{ client_secret: string }>("POST", path);
+  return problem ? { problem: leavePayment(pledge, problem) } : { clientSecret: data.client_secret };
+}
+
+export async function chooseSavedCard(pledge: string, card: string): Result {
+  const path = `/pledges/${encodeURIComponent(pledge)}`;
+  const { problem } = await callApi("POST", `${path}/card`, { card });
+  if (problem) return leavePayment(pledge, problem);
+  redirect(path);
 }

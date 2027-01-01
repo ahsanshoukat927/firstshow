@@ -21,6 +21,7 @@ from app.models import (
     FilmCity,
     FilmRights,
     Organization,
+    PaymentMethod,
     Pledge,
     Presave,
     Screen,
@@ -72,6 +73,7 @@ def reset(session: Session) -> None:
         (Cinema, Cinema.organization_id.in_(organizations)),
         (Organization, Organization.name.startswith(NAME_PREFIX)),
         (SignInSession, SignInSession.user_id.in_(users)),
+        (PaymentMethod, PaymentMethod.user_id.in_(users)),
         (User, User.email.endswith(EMAIL_DOMAIN)),
     ):
         session.execute(

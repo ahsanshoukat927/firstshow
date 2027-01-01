@@ -15,6 +15,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@stripe/react-stripe-js": "^8.0.1",
+    "@stripe/stripe-js": "^10.5.1",
     "next": "^16.5.3",
     "next-intl": "^4.17.5",
     "react": "^19.3.1",
