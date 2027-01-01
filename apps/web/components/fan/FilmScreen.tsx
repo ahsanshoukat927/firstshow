@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 
 import type { FilmDetail } from "@/lib/api";
 import { daysUntil, formatDay, youTubeId } from "@/lib/format";
+import { filmPath } from "@/lib/next-path";
 
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
@@ -11,9 +12,14 @@ import { Notice } from "../ui/Notice";
 import { ShowTimeProgress } from "./ShowTimeProgress";
 import { Trailer } from "./Trailer";
 
-type FilmScreenProps = { film: FilmDetail; preSaved?: boolean };
+type FilmScreenProps = {
+  film: FilmDetail;
+  preSaved?: boolean;
+  /** The show time in a shared link, so friends pledge for the same one. */
+  sharedShow?: string;
+};
 
-export function FilmScreen({ film, preSaved = false }: FilmScreenProps) {
+export function FilmScreen({ film, preSaved = false, sharedShow }: FilmScreenProps) {
   const t = useTranslations("Film");
   const languages = useTranslations("Languages");
   const countries = useTranslations("Countries");
@@ -122,9 +128,11 @@ export function FilmScreen({ film, preSaved = false }: FilmScreenProps) {
 
         <div className="mt-auto flex flex-col gap-2.5">
           {preSaved && <Notice kind="success">{t("preSaved")}</Notice>}
-          {/* Show times open in MVP item 5. */}
           {canPledge && (
-            <Button href={`/films/${film.slug}/show-times?city=${city.slug}`} prefetch={false}>
+            <Button
+              href={filmPath(film.slug, city.slug, { page: "show-times", show: sharedShow })}
+              prefetch={false}
+            >
               {t("pledge")}
             </Button>
           )}

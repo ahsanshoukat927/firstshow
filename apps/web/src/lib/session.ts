@@ -1,7 +1,7 @@
 /** The signed-in fan. Server only: the browser never sees the session token. */
 import { cookies, headers } from "next/headers";
 
-import { API_URL } from "./api";
+import { API_URL, type Pledge } from "./api";
 
 // "__Host-" makes browsers insist on Secure, this exact host and no Domain.
 const COOKIE = "__Host-session";
@@ -28,6 +28,10 @@ export type Problem = {
     | "phone_has_account"
     | "already_has_phone"
     | "signed_out"
+    | "seat_limit"
+    | "show_closed"
+    | "already_pledged"
+    | "not_found"
     | "failed";
   tries_left?: number;
   /** Seconds. */
@@ -94,6 +98,19 @@ export async function getPresave(film: string) {
   if (!(await hasSession())) return null;
   return (await callApi<Presave>("GET", `/presaves/${encodeURIComponent(film)}`)).data ?? null;
 }
+
+async function findPledge(path: string) {
+  const { data, problem } = await callApi<Pledge>("GET", path);
+  if (problem && problem.code !== "not_found") throw new Error("Could not load the pledge");
+  return data ?? null;
+}
+
+/** Null if it isn't this fan's pledge. */
+export const getPledge = (id: string) => findPledge(`/pledges/${encodeURIComponent(id)}`);
+
+/** The fan's live pledge for a show time, or null. */
+export const getMyPledge = (showTime: string) =>
+  findPledge(`/show-times/${encodeURIComponent(showTime)}/pledge`);
 
 export async function getContactKinds() {
   const { data } = await callApi<{ contact_kinds: ContactKind[] }>("GET", "/auth/options");

@@ -80,7 +80,7 @@ To sign in, use any number from Ofcom's test range, such as `07700 900123`. The 
 
 The web app expects the API at `http://127.0.0.1:8000`. To use another address, set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local`.
 
-### Sending real codes
+### Settings outside your computer
 
 `CODE_DELIVERY` in the API's environment chooses how sign-in codes are sent. The API refuses to start if a value it needs is missing.
 
@@ -90,7 +90,7 @@ The web app expects the API at `http://127.0.0.1:8000`. To use another address, 
 | `whatsapp` | WhatsApp Cloud API. Email also works if its values are set | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and an approved authentication template |
 | `email` | Resend. Fans sign in with an email address | `EMAIL_API_KEY`, `EMAIL_FROM` |
 
-Outside your computer, also set `AUTH_SECRET`, and the same random `WEB_API_KEY` in the API and the web app. The web app uses it to pass on each visitor's IP address, which limits how many codes one address can ask for.
+Outside your computer, also set `SITE_URL` in the web app (the site's own address, used in shared links), `BOOKING_FEE_MINOR` in the API (pence per seat, including VAT; needed before a show time can open), `AUTH_SECRET`, and the same random `WEB_API_KEY` in the API and the web app. The web app uses it to pass on each visitor's IP address, which limits how many codes one address can ask for.
 
 Stop Postgres and Redis with `docker compose down`. Data is kept.
 
