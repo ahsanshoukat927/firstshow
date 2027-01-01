@@ -38,7 +38,7 @@ export type FilmDetail = FilmSummary & {
   show_times: ShowTime[];
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 /** Returns null for 404. Any other failure throws, which shows the error screen. */
 async function get<T>(path: string, params: Record<string, string | undefined> = {}) {

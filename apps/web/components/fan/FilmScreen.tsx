@@ -11,7 +11,9 @@ import { Notice } from "../ui/Notice";
 import { ShowTimeProgress } from "./ShowTimeProgress";
 import { Trailer } from "./Trailer";
 
-export function FilmScreen({ film }: { film: FilmDetail }) {
+type FilmScreenProps = { film: FilmDetail; preSaved?: boolean };
+
+export function FilmScreen({ film, preSaved = false }: FilmScreenProps) {
   const t = useTranslations("Film");
   const languages = useTranslations("Languages");
   const countries = useTranslations("Countries");
@@ -118,15 +120,20 @@ export function FilmScreen({ film }: { film: FilmDetail }) {
           {t("approved", { country })}
         </div>
 
-        {/* These open in MVP items 4 (sign in, needed to pre-save) and 5 (show times). */}
         <div className="mt-auto flex flex-col gap-2.5">
+          {preSaved && <Notice kind="success">{t("preSaved")}</Notice>}
+          {/* Show times open in MVP item 5. */}
           {canPledge && (
             <Button href={`/films/${film.slug}/show-times?city=${city.slug}`} prefetch={false}>
               {t("pledge")}
             </Button>
           )}
-          <Button variant="outline" href="/sign-in" prefetch={false}>
-            {t("preSave")}
+          <Button
+            variant="outline"
+            href={`/films/${film.slug}/pre-save?city=${city.slug}`}
+            prefetch={false}
+          >
+            {t(preSaved ? "changePreSave" : "preSave")}
           </Button>
         </div>
       </main>

@@ -5,6 +5,7 @@ import { cache } from "react";
 import { FanPage } from "@/components/fan/FanPage";
 import { FilmScreen } from "@/components/fan/FilmScreen";
 import { getFilm } from "@/lib/api";
+import { getPresave } from "@/lib/session";
 
 type Props = PageProps<"/films/[slug]">;
 
@@ -21,10 +22,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function FilmPage(props: Props) {
-  const film = await findFilm(props);
+  const { slug } = await props.params;
+  const [film, presave] = await Promise.all([findFilm(props), getPresave(slug)]);
   return (
     <FanPage>
-      <FilmScreen film={film} />
+      <FilmScreen film={film} preSaved={presave !== null} />
     </FanPage>
   );
 }

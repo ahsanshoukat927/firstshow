@@ -1,5 +1,6 @@
 """Builds rows for tests. Slugs are random, so rows never clash with local data."""
 
+import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -84,8 +85,12 @@ def make_show(db: Session, film_city: FilmCity, *, days: int = 30, **fields) -> 
     )
 
 
+def random_phone() -> str:
+    return f"+447400{secrets.randbelow(10**6):06d}"
+
+
 def make_user(db: Session) -> User:
-    return add(db, User(email=f"{uuid.uuid4()}@example.com", verified_at=NOW))
+    return add(db, User(phone_e164=random_phone(), phone_verified_at=NOW))
 
 
 def pledge(db: Session, show_time: ShowTime, seats: int, **fields) -> Pledge:

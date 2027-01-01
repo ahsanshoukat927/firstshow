@@ -66,7 +66,9 @@
     "closedNotice": "No show times are open in {city} right now.",
     "approved": "Approved by the {country} distributor for this city",
     "pledge": "Pledge to bring it here",
-    "preSave": "Pre-save"
+    "preSave": "Pre-save",
+    "preSaved": "You’ve pre-saved this film.",
+    "changePreSave": "Change your pre-save"
   },
   "Countries": {
     "GB": "UK"
@@ -79,5 +81,70 @@
     "errorText": "Your pledges, tickets and saved card are safe. Please try again in a moment.",
     "tryAgain": "Try again",
     "reference": "Reference {code} · quote it if you contact us"
+  },
+  "SignIn": {
+    "title": "Welcome back",
+    "titlePreSave": "Sign in to pre-save",
+    "titleAddPhone": "Add your phone",
+    "introPhone": "Sign in with the WhatsApp number you used to pre-save. There is no password to remember.",
+    "introEmail": "Sign in with the email address you used to pre-save. There is no password to remember.",
+    "introBoth": "Sign in with the WhatsApp number or email address you used to pre-save. There is no password to remember.",
+    "introPreSave": "We send you a code to sign in. New here? This also makes your account. There is no password to remember.",
+    "introAddPhone": "Verify your WhatsApp number to become a verified fan. Distributors look at how many verified fans a film has. They never see your number.",
+    "phone": "WhatsApp number",
+    "email": "Email address",
+    "phoneHint": "UK number, or start with + and your country code.",
+    "useEmail": "Use an email address instead",
+    "usePhone": "Use a WhatsApp number instead",
+    "send": "Send me a code",
+    "code": "Enter the 6-digit code",
+    "sentPhone": "Check your WhatsApp. We sent a 6-digit code to {contact}.",
+    "sentEmail": "Check your email. We sent a 6-digit code to {contact}.",
+    "lasts": "The code lasts 10 minutes. <again>Send it again</again>",
+    "resentPhone": "New code sent to your WhatsApp",
+    "resentEmail": "New code sent to your email",
+    "submit": "Sign in",
+    "submitAddPhone": "Verify number",
+    "browse": "New here? <films>Browse upcoming films</films>",
+    "problems": {
+      "invalid_phone": "Check the number. If it isn’t a UK number, start with + and the country code.",
+      "invalid_email": "Check the email address and try again.",
+      "wrong_code": "That code doesn’t match. {tries, plural, one {You have # try left.} other {You have # tries left.}}",
+      "wrong_code_help": "After 5 wrong tries, wait 15 minutes and ask for a new code.",
+      "expired_code": "That code has expired or was already used. Send a new one.",
+      "locked": "Too many wrong tries. {minutes, plural, one {Wait # minute} other {Wait # minutes}}, then ask for a new code.",
+      "too_many_codes": "You’ve asked for too many codes. {minutes, plural, one {Try again in # minute.} other {Try again in # minutes.}}",
+      "not_sent": "We couldn’t send the code. Check your details, or try again in a moment.",
+      "phone_has_account": "This number already has its own account. Sign out, then sign in with it.",
+      "failed": "Something went wrong on our side. Please try again."
+    }
+  },
+  "PreSave": {
+    "title": "Pre-save {film}",
+    "back": "Back to film",
+    "intro": "Tell us where you are and how you want to watch. We message you only about this film.",
+    "city": "Your city",
+    "format": "How do you want to watch?",
+    "cinema": "In a cinema",
+    "streaming": "Streaming",
+    "either": "Either",
+    "alertsPhone": "I agree to get WhatsApp alerts about this film. My number is never shown to anyone, and I can stop at any time.",
+    "alertsEmail": "I agree to get email alerts about this film. My email address is never shown to anyone, and I can stop at any time.",
+    "submit": "Pre-save",
+    "save": "Save changes",
+    "failed": "We couldn’t save that. Please try again."
+  },
+  "Account": {
+    "title": "Your account",
+    "link": "Account",
+    "signIn": "Sign in",
+    "back": "Back to discover",
+    "phone": "WhatsApp number",
+    "phoneEnding": "Ending in {digits}",
+    "email": "Email address",
+    "addPhone": "Add your phone",
+    "addPhoneText": "Become a verified fan. Your number is never shown to anyone.",
+    "signOut": "Sign out",
+    "goBack": "Back"
   }
 }
